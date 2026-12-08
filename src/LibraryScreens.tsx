@@ -760,6 +760,7 @@ export function Review() {
         title="Review"
         detail="Revisit kana and retry questions from past lessons."
       />
+      {Platform.OS === "web" && <ParticleClinic reviewTime={now} />}
       <View style={s.feature}>
         <Text accessibilityRole="header" style={s.featureTitle}>
           Understand your mistakes

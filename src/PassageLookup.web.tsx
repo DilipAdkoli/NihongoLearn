@@ -9,7 +9,9 @@ export default function PassageLookup({
   onLookup: (word: string) => void;
 }) {
   const [passage, setPassage] = useState("");
-  const [matches, setMatches] = useState<string[] | null>(null);
+  const [matches, setMatches] = useState<ReturnType<
+    typeof passageMatches
+  > | null>(null);
   return (
     <details
       style={{
@@ -30,7 +32,8 @@ export default function PassageLookup({
         }}
       >
         <label style={{ display: "block", margin: "12px 0" }}>
-          Paste up to 2,000 characters to find spellings in the lesson glossary.
+          Paste up to 2,000 characters. Find glossary words and common forms of
+          nine beginner verbs.
           <textarea
             lang="ja"
             style={{
@@ -59,14 +62,14 @@ export default function PassageLookup({
               ? "Choose a spelling to see its glossary entry below."
               : "No matching spellings in the lesson glossary."}
           </p>
-          {matches.map((word) => (
+          {matches.map(({ surface, spelling }) => (
             <button
-              key={word}
+              key={surface}
               lang="ja"
               style={{ minHeight: 44, margin: 2 }}
-              onClick={() => onLookup(word)}
+              onClick={() => onLookup(spelling)}
             >
-              {word}
+              {surface === spelling ? surface : surface + " → " + spelling}
             </button>
           ))}
         </div>

@@ -1,16 +1,33 @@
-import { useState } from "react";
+import { useRef, useState } from "react";
 import {
   particleClinic,
   particleOptions,
+  particleIds,
   readParticle,
 } from "./particlePrompts";
 
-export default function ParticleClinic() {
+import { useStudy } from "./study";
+import { reviewQueue } from "./review";
+import type { Attempt } from "./storage.types";
+
+export default function ParticleClinic({
+  reviewTime,
+}: {
+  reviewTime?: number;
+}) {
+  const { data, answer: recordAnswer } = useStudy();
+  const saving = useRef(false);
+  const pending = useRef<Attempt | null>(null);
+  const [saveFailed, setSaveFailed] = useState(false);
+  const review = reviewTime !== undefined;
+  const cards = review ? reviewQueue(data, particleIds, reviewTime) : [];
+  const due = cards.filter((card) => card.dueAt <= (reviewTime ?? 0));
+
   const [queue, setQueue] = useState<number[]>([]);
   const [index, setIndex] = useState(0);
   const [answer, setAnswer] = useState("");
   const [missed, setMissed] = useState<number[]>([]);
-  const [typed, setTyped] = useState(false);
+  const [typed, setTyped] = useState(review);
   const [draft, setDraft] = useState("");
   const question = particleClinic[queue[index]];
 
@@ -22,12 +39,34 @@ export default function ParticleClinic() {
     setAnswer("");
   }
 
-  function choose(value: string) {
-    if (answer) return;
+  async function choose(value: string) {
+    if (answer || saving.current) return;
+    saving.current = true;
+    setSaveFailed(false);
+    const attempt = pending.current ?? {
+      id: Date.now().toString(36) + "-" + Math.random().toString(36).slice(2),
+      kanaId: question[4],
+      mode: typed ? "recall" : "recognition",
+      answer: value,
+      correct: value === question[2],
+      at: Date.now(),
+    };
+    pending.current = attempt;
+    try {
+      await recordAnswer(attempt);
+    } catch {
+      setSaveFailed(true);
+      return;
+    } finally {
+      saving.current = false;
+    }
+    pending.current = null;
+    value = attempt.answer;
     setAnswer(value);
     if (value !== question[2]) setMissed([...missed, queue[index]]);
   }
 
+  if (review && !cards.length && !queue.length) return null;
   return (
     <section
       aria-label="Particle practice"
@@ -40,7 +79,17 @@ export default function ParticleClinic() {
         color: "#203730",
       }}
     >
-      <h2 style={{ marginTop: 0 }}>Particle practice</h2>
+      <h2 style={{ marginTop: 0 }}>
+        {review ? "Particle review" : "Particle practice"}
+      </h2>
+      {saveFailed && (
+        <p role="alert">
+          Couldn’t save your answer.{" "}
+          <button onClick={() => choose(pending.current!.answer)}>
+            Retry saving
+          </button>
+        </p>
+      )}
       {question ? (
         <>
           <p>
@@ -117,24 +166,48 @@ export default function ParticleClinic() {
           <p>
             {queue.length
               ? `You answered ${queue.length - missed.length} of ${queue.length} correctly this round.`
-              : "Choose the missing particle in 12 everyday sentences. Use the English meaning as a clue."}
+              : review
+                ? due.length
+                  ? `${due.length} sentences are ready for typed recall.`
+                  : `Next particle review: ${new Date(cards[0].dueAt).toLocaleString()}.`
+                : "Choose the missing particle in 12 everyday sentences. Use the English meaning as a clue."}
           </p>
-          <label style={{ display: "block", marginBottom: 12 }}>
-            <input
-              type="checkbox"
-              checked={typed}
-              onChange={(event) => setTyped(event.target.checked)}
-            />{" "}
-            Type answers from memory
-          </label>
+          {!review && (
+            <label style={{ display: "block", marginBottom: 12 }}>
+              <input
+                type="checkbox"
+                checked={typed}
+                onChange={(event) => setTyped(event.target.checked)}
+              />{" "}
+              Type answers from memory
+            </label>
+          )}
           {missed.length > 0 && (
             <button onClick={() => start(missed)}>
               Retry missed sentences ({missed.length})
             </button>
           )}
-          <button onClick={() => start(particleClinic.map((_, id) => id))}>
-            {queue.length ? "Practice all again" : "Start particle practice"}
-          </button>
+          {review ? (
+            due.length > 0 && (
+              <button
+                onClick={() =>
+                  start(
+                    due.map((card) =>
+                      particleClinic.findIndex(
+                        (question) => question[4] === card.id,
+                      ),
+                    ),
+                  )
+                }
+              >
+                Review due particles ({due.length})
+              </button>
+            )
+          ) : (
+            <button onClick={() => start(particleClinic.map((_, id) => id))}>
+              {queue.length ? "Practice all again" : "Start particle practice"}
+            </button>
+          )}
         </>
       )}
     </section>

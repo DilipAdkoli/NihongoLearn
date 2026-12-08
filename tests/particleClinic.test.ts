@@ -30,3 +30,43 @@ test("typed answers accept Japanese IME and common romanizations", () => {
     assert.equal(readParticle(input), expected);
   }
 });
+
+import { reviewQueue } from "../src/review.ts";
+import { particleIds } from "../src/particlePrompts.ts";
+import type { StudyData } from "../src/storage.types.ts";
+
+test("recognition unlocks particle recall and typed recall schedules its next review", () => {
+  assert.equal(new Set(particleIds).size, particleIds.length);
+  const at = Date.UTC(2026, 11, 8);
+  const data: StudyData = {
+    seen: [],
+    savedWords: [],
+    attempts: [],
+    dailyGoal: 0,
+    overviewPath: 0,
+    japaneseTextSize: 0,
+    sound: true,
+    romaji: true,
+    darkMode: false,
+  };
+  const id = particleIds[0];
+  assert.deepEqual(reviewQueue(data, particleIds, at), []);
+  data.attempts.push({
+    id: "first",
+    kanaId: id,
+    mode: "recognition",
+    answer: "に",
+    correct: false,
+    at,
+  });
+  assert.deepEqual(reviewQueue(data, particleIds, at), [{ id, dueAt: at }]);
+  data.attempts.push({
+    id: "second",
+    kanaId: id,
+    mode: "recall",
+    answer: "で",
+    correct: true,
+    at: at + 1,
+  });
+  assert.ok(reviewQueue(data, particleIds, at + 1)[0].dueAt > at + 1);
+});

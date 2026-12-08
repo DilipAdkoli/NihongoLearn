@@ -10,10 +10,31 @@ test("passage lookup favors the longest spelling and lists repeats once", () => 
       "営業時間",
       "時間",
     ]),
-    ["本屋", "営業時間", "本"],
+    ["本屋", "営業時間", "本"].map((surface) => ({
+      surface,
+      spelling: surface,
+    })),
   );
 });
 test("lookup handles width variants, empty entries and unmatched text", () => {
-  assert.deepEqual(passageMatches("ﾊﾞｽ", ["", "バス"]), ["バス"]);
+  assert.deepEqual(passageMatches("ﾊﾞｽ", ["", "バス"]), [
+    { surface: "バス", spelling: "バス" },
+  ]);
   assert.deepEqual(passageMatches("。", ["本"]), []);
+});
+
+test("matched verb forms open their available dictionary entry", () => {
+  const text =
+    "食べませんでした。飲んだ。行って。働かなかった。勉強して。食べませんでした。";
+  assert.deepEqual(
+    passageMatches(text, ["食べる", "飲む", "行く", "働く", "勉強する"]),
+    [
+      { surface: "食べませんでした", spelling: "食べる" },
+      { surface: "飲んだ", spelling: "飲む" },
+      { surface: "行って", spelling: "行く" },
+      { surface: "働かなかった", spelling: "働く" },
+      { surface: "勉強して", spelling: "勉強する" },
+    ],
+  );
+  assert.deepEqual(passageMatches("行った", ["飲む"]), []);
 });

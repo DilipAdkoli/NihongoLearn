@@ -5,6 +5,14 @@
 **Work branch:** `codex/nihongolearn`
 **Release branch:** `main` (older, do not assume it has branch features)
 
+## Persistent particle review and inflected passage lookup (December 8)
+
+- Web particle questions have stable identifiers. Learn saves recognition and recall attempts through the existing study store. Review offers due sentences in typed mode using the existing FSRS scheduler. Earlier session-only answers have no saved history.
+- The passage reader recognizes eight common forms for nine lesson verbs and shows the matched spelling alongside the dictionary form.
+- Changed files: `src/particlePrompts.ts`, `src/ParticleClinic.tsx`, `src/ParticleClinic.web.tsx`, `src/LibraryScreens.tsx`, `tests/particleClinic.test.ts`, `src/passageMatches.ts`, `src/PassageLookup.web.tsx`, `tests/passageMatches.test.ts`.
+- Verified npm ci, typecheck, 90 passing tests, repository formatting and web export with 338 offline assets. A phone-width Chromium test exercised recognition, typed review after navigation, scheduling after reload, and glossary lookup from 飲んだ.
+- Next: surface particle corrections in the mistake journal and extend reading coverage with tested kana-only variants.
+
 ## Web passage lookup and typed practice (December 8)
 
 - The lesson glossary accepts pasted Japanese text, matches the longest bundled spellings first, and opens entries for reading, meaning, and bookmarks. This is literal glossary lookup with session-only text.
