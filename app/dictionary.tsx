@@ -1,3 +1,4 @@
+import PassageLookup from "../src/PassageLookup";
 import { createThemedStyles, useThemeColor } from "../src/theme";
 import { glossaryEntries } from "../src/glossaryEntries";
 import { Link } from "expo-router";
@@ -78,6 +79,13 @@ export default function Dictionary() {
           </Link>
         </View>
       )}
+      <PassageLookup
+        onLookup={(word) => {
+          setSavedOnly(false);
+          setQuery(word);
+          setLimit(24);
+        }}
+      />
       <TextInput
         accessibilityLabel="Search lesson glossary"
         value={query}

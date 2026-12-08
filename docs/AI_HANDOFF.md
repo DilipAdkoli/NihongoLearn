@@ -5,6 +5,14 @@
 **Work branch:** `codex/nihongolearn`
 **Release branch:** `main` (older, do not assume it has branch features)
 
+## Web passage lookup and typed practice (December 8)
+
+- The lesson glossary accepts pasted Japanese text, matches the longest bundled spellings first, and opens entries for reading, meaning, and bookmarks. This is literal glossary lookup with session-only text.
+- Particle practice is searchable in Learn and supports typed kana and romaji, explanations and targeted retries.
+- Changed app/dictionary.tsx, src/PassageLookup platform components, src/passageMatches.ts, src/ParticleClinic.web.tsx, src/particlePrompts.ts, src/LibraryScreens.tsx and both focused test files.
+- npm ci, typecheck, all 88 tests and repository formatting passed. The web export prepared 338 offline assets. A 390px Chromium smoke test completed a 12-item round, retried its missed item by typing, and opened a matched glossary definition from pasted text.
+- Next: connect particle results to longitudinal review and expand the glossary beyond exact surface spellings. Full JLPT coverage, cloud sync and conversational AI are still open.
+
 ## Web particle practice (December 8)
 
 - Learn now offers a 12-question contextual particle drill. Learners see a completed sentence and an explanation after each answer and can retry missed prompts. Round results are session-only.

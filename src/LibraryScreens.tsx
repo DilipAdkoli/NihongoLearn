@@ -4,6 +4,7 @@ import { Link, router, type Href } from "expo-router";
 import { useRef, useState } from "react";
 import {
   Linking,
+  Platform,
   Pressable,
   Switch,
   Text,
@@ -490,6 +491,13 @@ export function Learn() {
   const [query, setQuery] = useState("");
   const terms = normalizeLessonSearch(query).split(/\s+/).filter(Boolean);
   const searching = terms.length > 0;
+  const showParticles =
+    Platform.OS === "web" &&
+    terms.every((term) =>
+      "particle practice grammar sentences typed recall で に を の と".includes(
+        term,
+      ),
+    );
   const courses = searching
     ? lessonSearchLinks.filter(({ searchable }) =>
         terms.every((term) => searchable.includes(term)),
@@ -521,7 +529,7 @@ export function Learn() {
         maxLength={100}
         style={s.search}
       />
-      {!searching && <ParticleClinic />}
+      {showParticles && <ParticleClinic />}
       {!searching && (
         <View style={s.feature}>
           <View style={s.iconLabel}>
@@ -633,11 +641,14 @@ export function Learn() {
           </View>
         </>
       )}
-      {searching && !courses.length && !visibleKana.length && (
-        <Text accessibilityLiveRegion="polite" style={s.detail}>
-          No lessons match this search.
-        </Text>
-      )}
+      {searching &&
+        !showParticles &&
+        !courses.length &&
+        !visibleKana.length && (
+          <Text accessibilityLiveRegion="polite" style={s.detail}>
+            No lessons match this search.
+          </Text>
+        )}
       {visibleKana.map(({ lesson, number }) => {
         const studied = lesson.ids.filter((id) =>
           data.seen.includes(id),
