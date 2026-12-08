@@ -1,3 +1,4 @@
+import ParticleClinic from "./ParticleClinic";
 import { createThemedStyles, useThemeColor } from "./theme";
 import { Link, router, type Href } from "expo-router";
 import { useRef, useState } from "react";
@@ -520,6 +521,7 @@ export function Learn() {
         maxLength={100}
         style={s.search}
       />
+      {!searching && <ParticleClinic />}
       {!searching && (
         <View style={s.feature}>
           <View style={s.iconLabel}>

@@ -1,9 +1,15 @@
 # NihongoLearn — AI development handoff
 
-**Last updated:** 2026-11-22 (Asia/Kolkata)
+**Last updated:** 2026-12-08 (Asia/Kolkata)
 **Repository:** DilipAdkoli/NihongoLearn
 **Work branch:** `codex/nihongolearn`
 **Release branch:** `main` (older, do not assume it has branch features)
+
+## Web particle practice (December 8)
+
+- Learn now offers a 12-question contextual particle drill. Learners see a completed sentence and an explanation after each answer and can retry missed prompts. Round results are session-only.
+- Files: src/ParticleClinic.web.tsx, src/ParticleClinic.tsx (native fallback), src/particlePrompts.ts, src/LibraryScreens.tsx and tests/particleClinic.test.ts.
+- The focused Node test passed. Full installation, typecheck, suite, formatting and export are unverified locally. Next: verify the preview and exercise the missed-answer flow on a narrow screen.
 
 ## Current sprint: guided kana paths
 
