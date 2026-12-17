@@ -1,3 +1,4 @@
+import { FocusControls } from "./FocusControls";
 import { Link } from "expo-router";
 import { useMemo, useState } from "react";
 import { useStudy } from "../study";
@@ -238,6 +239,7 @@ export function Planner() {
           </ToolLink>
         )}
       </div>
+      <FocusControls minutes={profile.minutes} />
       {blocks.map(([heading, href, reason], i) => (
         <div className="panel" key={href}>
           <div className="row spread">

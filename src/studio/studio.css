@@ -498,3 +498,32 @@
   color: var(--clay);
   border: 2px solid currentColor;
 }
+
+a.study-timer {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 40px;
+  padding: 5px 12px;
+  border-radius: 10px;
+  background: #215848;
+  color: white;
+  font:
+    15px DMSansBold,
+    sans-serif;
+  font-variant-numeric: tabular-nums;
+  text-decoration: none;
+}
+@media (max-width: 460px) {
+  a.study-timer {
+    font-size: 12px;
+    padding: 3px 6px;
+    min-height: 34px;
+  }
+}
+@media (max-width: 370px) {
+  div:has(> a.study-timer) {
+    flex-wrap: wrap !important;
+    gap: 3px;
+  }
+}

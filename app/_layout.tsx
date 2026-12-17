@@ -1,4 +1,5 @@
 import "../src/studio/styles";
+import { FocusBadge } from "../src/studio/FocusBadge";
 import { useProfileName } from "../src/studio/useProfileName";
 import { createThemedStyles, useThemeColor } from "../src/theme";
 import { Slot, router, usePathname, useLocalSearchParams } from "expo-router";
@@ -171,7 +172,7 @@ function Frame() {
               <View style={s.avatar}>
                 <CircleUserRound size={24} color={themeColor("#536348")} />
               </View>
-              <View>
+              <View style={{ flex: 1 }}>
                 <Text style={s.profileName} numberOfLines={1}>
                   {profileName}
                 </Text>
@@ -193,6 +194,7 @@ function Frame() {
               ) : (
                 <Brand />
               )}
+              <FocusBadge />
               <OfflineBadge />
             </View>
           )}

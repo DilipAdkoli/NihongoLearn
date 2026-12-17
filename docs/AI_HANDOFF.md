@@ -5,6 +5,11 @@
 **Work branch:** `codex/nihongolearn`
 **Release branch:** `main` (older, do not assume it has branch features)
 
+## Focus timer, optional calendar reminders and browser guide (December 18)
+
+- Personal plan now has a cross-page focus timer with pause, resume, five-minute breaks and a header link. A downloadable iCalendar file lets learners add a daily or weekday study event on their chosen calendar. The timer remains local to the current browser and is excluded from backups. No calendar is modified by the app.
+- Changed app/_layout.tsx, src/studio/{FocusBadge*,FocusControls,focus,Planner,studio.css}, tests/focus.test.ts and README.md. npm ci on the same lockfile, typecheck, 116 tests, formatting and web export passed. Playwright checked pause across a reload, navigation from Learn, breaks, 320px and 390px widths, downloaded weekday recurrence, and offline review. Real calendar alerts depend on the calendar app. Next, integrate image-to-text input for the reader using local OCR.
+
 ## Cross-tool review and offline checks (December 18)
 
 - Review, Mistake journal, Personal plan and Tools now open a combined list of missed study-tool items and due typed recall. The original IDs let correct retries resolve mistakes without modifying an earlier JLPT or challenge report. Rebuilt prompts use the saved deck and reference data, conjugation, guided units, culture, roleplay, tests, and guided reader dictation. Local imports are kept out of dictation history. The original core lesson journal remains available separately.
