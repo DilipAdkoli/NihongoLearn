@@ -64,3 +64,47 @@ test("A correct retry removes a multiple choice miss and schedules a typed revie
   assert.equal(after[0].missed, false);
   assert.ok(after[0].due > 4000);
 });
+
+test("A lesson miss uses the current answer key and leaves the queue after the lesson is removed", () => {
+  const pack = {
+    id: "x",
+    title: "Train",
+    introduction: "",
+    source: "",
+    revision: 1,
+    items: [
+      {
+        id: "q",
+        stem: "駅",
+        prompt: "Reading?",
+        answer: "えき",
+        b: "やま",
+        c: "さかな",
+        feedback: "Station",
+      },
+    ],
+  };
+  const attempts: Attempt[] = [
+    {
+      id: "a",
+      kanaId: "pack:x:q",
+      answer: "やま",
+      correct: false,
+      mode: "recognition",
+      at: 1000,
+    },
+  ];
+  const data = { attempts, seen: [] } as unknown as StudyData;
+  const [item] = revision(data, 2000, [], [], [], [pack]);
+  assert.equal(item.skill, "My lessons");
+  assert.ok(retryMatches(item, "えき"));
+  assert.equal(revision(data, 2000, [], [], [], []).length, 0);
+  attempts.push({
+    ...attempts[0],
+    answer: "えき",
+    correct: true,
+    at: 3000,
+    id: "b",
+  });
+  assert.equal(revision(data, 4000, [], [], [], [pack]).length, 0);
+});

@@ -5,6 +5,12 @@
 **Work branch:** `codex/nihongolearn`
 **Release branch:** `main` (older, do not assume it has branch features)
 
+## Measure delayed recall and forecast memory reviews (December 18)
+
+- Progress, Personal plan and the tool catalog now link to a local Memory report with period and skill filters, recognition, recall, listening, first versus repeat attempts, 24-hour and seven-day gaps, recurring misses and summary CSV export. Reused the FSRS replay logic for memory estimates. The forecast only models recorded recall attempts. It includes removed prompts and excludes new cards, so the actual study queues can differ. Review mistakes can now revisit current shared lesson questions and ignores removed lessons.
+- Changed src/{LibraryScreens,review}, src/studio/{Memory,retention,Planner,Revision,Studio.web,catalog,retryItems,studio.css}, tests/{retention,retryItems}.test.ts, scripts/check-web.mjs, scripts/browser/memory.mjs and README.md. npm ci on current dependencies, typecheck, 128 tests, format and export passed. The forms, paths, Sensei, memory and workshop Chromium journeys passed. Tested the CSV against two actual typed answers, verified the filtered skill link and checked 320px layout. The report infers time gaps from matching prompt IDs, not unlogged exposure or external study.
+- Next, add a way to find an unknown kanji by writing it or identifying its components. Rerun the full browser suite after integration and verify the protected branch deployment.
+
 ## Look up words in place and retest the exported app (December 18)
 
 - Added the header dictionary and / shortcut outside inputs. Highlight a word or use a search to inspect kana, English, romaji, common inflections and passage examples. Listen and add a chosen sense to My words without leaving the lesson. The full words reference shares the improved search. Edited app/_layout.tsx, src/studio/{QuickLookup,QuickLookup.web,lookup,Reference,studio.css}, tests/lookup.test.ts and README.md.

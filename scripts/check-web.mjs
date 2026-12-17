@@ -11,7 +11,7 @@ const groups = [
   ["particles", "tools"],
   ["focus", "revision", "offline"],
   ["speaking", "planner", "exam", "reader", "transfer"],
-  ["forms", "paths", "sensei"],
+  ["forms", "paths", "sensei", "memory"],
   ["quests"],
   ["visual"],
   ["ocr"],

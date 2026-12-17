@@ -8,6 +8,15 @@ export const catalog = [
     keywords: "weekly report streak XP goals calendar focus progress habits",
   },
   {
+    id: "retention",
+    label: "Memory report",
+    symbol: "憶",
+    summary:
+      "Compare recognition and delayed recall, then check your seven-day review forecast.",
+    keywords:
+      "FSRS performance progress statistics analytics history stability recall results accuracy retention",
+  },
+  {
     id: "revision",
     label: "Review mistakes",
     symbol: "復",

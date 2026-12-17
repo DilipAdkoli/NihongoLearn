@@ -1183,10 +1183,16 @@ export function Progress() {
         />
       </View>
       {Platform.OS === "web" && (
-        <ReviewLink
-          href="/studio?tool=plan"
-          label="Weekly report and milestones"
-        />
+        <>
+          <ReviewLink
+            href="/studio?tool=retention"
+            label="Memory report and recall forecast"
+          />
+          <ReviewLink
+            href="/studio?tool=plan"
+            label="Weekly report and milestones"
+          />
+        </>
       )}
       {!!particleAttempts.length && (
         <Score label="Particles" attempts={particleAttempts} />

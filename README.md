@@ -52,6 +52,7 @@ The current browser build is on [the development branch](https://github.com/Dili
 | Read | Reading & subtitles | Open 26 guided texts or import your own text and subtitles. Pair with local media, loop captions, look up words and save sentences. Readings are suggestions. |
 | Write | Writing journal | Use prompts, convert romaji into kana, check basic patterns, keep revisions and export your entries. |
 | Read a photo | Scan Japanese | Choose a photo, crop and rotate it, run local Japanese OCR and correct the result before saving text. |
+| See what sticks | Memory report | Filter by skill and period, compare first and delayed answers, download a CSV and see FSRS estimates for the coming week. |
 | Teach a friend | Lesson builder | Create a quiz or convert a custom deck, check the answer key, download a lesson file and import shared lessons. |
 | Move to another device | Browser backup | Save a private JSON file, inspect it on the destination and merge it there. The separate progress export in Settings excludes study-tool data. |
 

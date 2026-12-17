@@ -20,8 +20,10 @@ import { Guided } from "./Guided";
 import { Revision } from "./Revision";
 import { Scan } from "./Scan";
 import { Pronunciation } from "./Pronunciation";
+import { Memory } from "./Memory";
 import { Workshop } from "./Workshop";
 const views = {
+  retention: Memory,
   workshop: Workshop,
   voice: Pronunciation,
   scan: Scan,

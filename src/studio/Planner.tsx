@@ -86,6 +86,7 @@ export function Planner() {
     plan.push([
       "Revisit " + weak.name,
       [
+        "My lessons",
         "Conjugation",
         "Level paths",
         "Stories",
@@ -239,6 +240,7 @@ export function Planner() {
           </ToolLink>
         )}
       </div>
+      <ToolLink tool="retention">Explore memory and recall</ToolLink>
       <FocusControls minutes={profile.minutes} />
       {blocks.map(([heading, href, reason], i) => (
         <div className="panel" key={href}>

@@ -1,3 +1,4 @@
+import type { Pack } from "./packData";
 import { useState, useMemo } from "react";
 import { Link } from "expo-router";
 import { useStudy } from "../study";
@@ -14,6 +15,7 @@ import { TypeKana } from "./TypeKana";
 import { useData, Voice, ToolLink } from "./ui";
 import { Credits, type Word } from "./Reference";
 
+const emptyPacks: Pack[] = [];
 const empty: Card[] = [];
 function Retry({
   item,
@@ -151,6 +153,7 @@ function Retry({
 export function Revision() {
   const { data } = useStudy();
   const { now } = useReviewQueue(data);
+  const [packs] = useStored<Pack[]>("packs", emptyPacks);
   const [cards] = useStored<Card[]>("cards", empty);
   const [words, wordsStatus] = useData<Word[]>("words");
   const [glyphs, kanjiStatus] = useData<Glyph[]>("kanji");
@@ -160,8 +163,8 @@ export function Revision() {
   const [wrong, miss] = useState<Candidate[]>([]);
   const [take, limit] = useState(15);
   const all = useMemo(
-    () => revision(data, now, cards, words ?? [], glyphs ?? []),
-    [data, now, cards, words, glyphs],
+    () => revision(data, now, cards, words ?? [], glyphs ?? [], packs),
+    [data, now, cards, words, glyphs, packs],
   );
   const skills = [...new Set(all.map((i) => i.skill))];
   const active = skills.includes(filter) ? filter : "";

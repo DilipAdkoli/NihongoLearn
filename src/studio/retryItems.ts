@@ -1,3 +1,4 @@
+import { packExercises, type Pack } from "./packData.ts";
 import { lastTries, clean, type Card } from "./cards.ts";
 import { units } from "./tracks.ts";
 import { paradigms, forms, explain, formOrder } from "./inflections.ts";
@@ -31,7 +32,7 @@ export type Candidate = Retry & {
   due: number;
 };
 export const studioId =
-  /^(?:lex|character|verb|unit|roleplay|exam|story|culture|script-card|dictation|custom):/;
+  /^(?:lex|character|verb|unit|roleplay|exam|story|culture|script-card|dictation|custom|pack):/;
 function addText(
   map: Map<string, Retry>,
   id: string,
@@ -138,6 +139,7 @@ export function studioItems(
   cards: Card[],
   words: Word[],
   glyphs: Glyph[],
+  packs: Pack[] = [],
 ) {
   const index = new Map<string, Retry>();
   staticItems ??= makeIndex();
@@ -145,6 +147,9 @@ export function studioItems(
     const item = staticItems.get(id);
     if (item) index.set(id, item);
   }
+  for (const pack of packs)
+    for (const item of packExercises(pack))
+      if (ids.has(item.id)) index.set(item.id, item);
   for (const c of cards)
     if (ids.has(c.id)) {
       index.set(c.id, {
@@ -197,10 +202,17 @@ export function revision(
   cards: Card[],
   words: Word[],
   glyphs: Glyph[],
+  packs: Pack[] = [],
 ) {
   const attempts = data.attempts.filter((a) => studioId.test(a.kanaId));
   const latest = lastTries(attempts);
-  const index = studioItems(new Set(latest.keys()), cards, words, glyphs);
+  const index = studioItems(
+    new Set(latest.keys()),
+    cards,
+    words,
+    glyphs,
+    packs,
+  );
   const typed = new Set(
     attempts.filter((a) => a.mode === "recall").map((a) => a.kanaId),
   );

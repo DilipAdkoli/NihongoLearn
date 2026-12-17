@@ -638,3 +638,17 @@ dialog.nl.quick-lookup::backdrop {
 .quick-lookup .row .grow {
   flex-basis: 140px;
 }
+
+.nl .forecast-day {
+  display: grid;
+  grid-template-columns: minmax(65px, auto) 1fr minmax(31px, auto);
+  align-items: center;
+  gap: 12px;
+  font-variant-numeric: tabular-nums;
+}
+.nl .forecast-day strong {
+  text-align: right;
+}
+.nl .forecast-day progress {
+  min-width: 0;
+}
