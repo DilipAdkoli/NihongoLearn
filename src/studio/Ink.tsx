@@ -1,14 +1,99 @@
-import { useEffect, useRef, useState, type PointerEvent } from "react";
-type Point = { x: number; y: number };
+import {
+  useEffect,
+  useRef,
+  useState,
+  type ReactNode,
+  type PointerEvent,
+} from "react";
+import {
+  type Point,
+  type Stroke,
+  pathShape,
+  sampleStroke,
+} from "./handwriting";
+
+export function DrawingBoard({
+  lines,
+  change,
+  children,
+  label = "Kanji handwriting pad",
+}: {
+  lines: Stroke[];
+  change: (v: Stroke[]) => void;
+  children?: ReactNode;
+  label?: string;
+}) {
+  const [draft, setDraft] = useState<Point[]>([]);
+  const drawing = useRef<number | null>(null);
+  function point(e: PointerEvent<SVGSVGElement>) {
+    const rect = e.currentTarget.getBoundingClientRect();
+    return {
+      x: ((e.clientX - rect.left) * 109) / rect.width,
+      y: ((e.clientY - rect.top) * 109) / rect.height,
+    };
+  }
+  return (
+    <svg
+      className="ink"
+      viewBox="0 0 109 109"
+      aria-label={label}
+      role="img"
+      onPointerDown={(e) => {
+        if (drawing.current !== null || e.button !== 0 || lines.length >= 48)
+          return;
+        e.currentTarget.setPointerCapture(e.pointerId);
+        drawing.current = e.pointerId;
+
+        setDraft([point(e)]);
+      }}
+      onPointerMove={(e) => {
+        if (drawing.current === e.pointerId) {
+          const pt = point(e);
+          setDraft((prev) => (prev.length >= 1200 ? prev : [...prev, pt]));
+        }
+      }}
+      onPointerCancel={() => {
+        drawing.current = null;
+        setDraft([]);
+      }}
+      onPointerUp={(e) => {
+        if (drawing.current === e.pointerId) {
+          drawing.current = null;
+          change([...lines, [...draft, point(e)]]);
+          setDraft([]);
+        }
+      }}
+    >
+      <path
+        d="M54.5 0V109 M0 54.5H109"
+        stroke="var(--line)"
+        strokeDasharray="3 3"
+        strokeWidth="0.6"
+      />
+      {children}
+      {[...lines, draft].map((points, i) => (
+        <polyline
+          key={i}
+          points={points.map((p) => p.x + "," + p.y).join(" ")}
+          stroke="var(--clay)"
+          fill="none"
+          strokeWidth="2.8"
+          strokeLinecap="round"
+          strokeLinejoin="round"
+        />
+      ))}
+    </svg>
+  );
+}
 
 export function Ink({ paths }: { paths: string[] }) {
   const [visible, setVisible] = useState(paths.length);
   const [playing, setPlaying] = useState(false);
   const [guide, setGuide] = useState(true);
   const [lines, setLines] = useState<Point[][]>([]);
-  const [draft, setDraft] = useState<Point[]>([]);
+
   const [feedback, setFeedback] = useState("");
-  const drawing = useRef<number | null>(null);
+
   const model = useRef<SVGGElement>(null);
   useEffect(() => {
     if (!playing) return;
@@ -18,17 +103,11 @@ export function Ink({ paths }: { paths: string[] }) {
     }, 640);
     return () => clearTimeout(timer);
   }, [visible, playing, paths.length]);
-  function point(e: PointerEvent<SVGSVGElement>) {
-    const rect = e.currentTarget.getBoundingClientRect();
-    return {
-      x: ((e.clientX - rect.left) * 109) / rect.width,
-      y: ((e.clientY - rect.top) * 109) / rect.height,
-    };
-  }
   function compare() {
     const refs = model.current?.querySelectorAll("path");
     if (!refs || !lines.length) return;
     let mismatch = 0;
+    let shape = false;
     lines.slice(0, refs.length).forEach((line, i) => {
       const expected = refs[i];
       const start = expected.getPointAtLength(0),
@@ -41,17 +120,33 @@ export function Ink({ paths }: { paths: string[] }) {
           Math.hypot(last.x - end.x, last.y - end.y) > 18)
       )
         mismatch = i + 1;
+      if (!mismatch) {
+        const model = pathShape(expected);
+        const user = sampleStroke(line);
+        if (
+          user.some(
+            (pt, n) => Math.hypot(pt.x - model[n].x, pt.y - model[n].y) > 17,
+          )
+        ) {
+          mismatch = i + 1;
+          shape = true;
+        }
+      }
     });
     setFeedback(
       mismatch
-        ? "Compare the start and end of stroke " + mismatch + " with the guide."
+        ? (shape
+            ? "Compare the shape of stroke "
+            : "Compare the start and end of stroke ") +
+            mismatch +
+            " with the guide."
         : lines.length !== refs.length
           ? "You drew " +
             lines.length +
             " strokes. The guide has " +
             refs.length +
             "."
-          : "Stroke count and endpoints match the guide. Compare the shapes by eye.",
+          : "Stroke count and sampled points match the guide. Compare the shapes by eye.",
     );
     setVisible(mismatch || paths.length);
     setGuide(true);
@@ -60,42 +155,13 @@ export function Ink({ paths }: { paths: string[] }) {
   if (!paths.length) return <p>No stroke guide for this character.</p>;
   return (
     <div className="stack">
-      <svg
-        className="ink"
-        viewBox="0 0 109 109"
-        aria-label="Kanji handwriting pad"
-        role="img"
-        onPointerDown={(e) => {
-          if (drawing.current !== null || e.button !== 0) return;
-          e.currentTarget.setPointerCapture(e.pointerId);
-          drawing.current = e.pointerId;
+      <DrawingBoard
+        lines={lines}
+        change={(next) => {
+          setLines(next);
           setFeedback("");
-          setDraft([point(e)]);
-        }}
-        onPointerMove={(e) => {
-          if (drawing.current === e.pointerId) {
-            const pt = point(e);
-            setDraft((prev) => [...prev, pt]);
-          }
-        }}
-        onPointerCancel={() => {
-          drawing.current = null;
-          setDraft([]);
-        }}
-        onPointerUp={(e) => {
-          if (drawing.current === e.pointerId) {
-            drawing.current = null;
-            setLines([...lines, [...draft, point(e)]]);
-            setDraft([]);
-          }
         }}
       >
-        <path
-          d="M54.5 0V109 M0 54.5H109"
-          stroke="var(--line)"
-          strokeDasharray="3 3"
-          strokeWidth="0.6"
-        />
         <g
           ref={model}
           fill="none"
@@ -108,13 +174,7 @@ export function Ink({ paths }: { paths: string[] }) {
               key={i}
               d={d}
               pathLength="1"
-              opacity={
-                !guide || visible <= i
-                  ? 0
-                  : lines.length || draft.length
-                    ? 0.32
-                    : 1
-              }
+              opacity={!guide || visible <= i ? 0 : lines.length ? 0.32 : 1}
               className={playing && i === visible - 1 ? "writing" : ""}
               stroke={
                 i === visible - 1 && visible < paths.length
@@ -124,18 +184,8 @@ export function Ink({ paths }: { paths: string[] }) {
             />
           ))}
         </g>
-        {[...lines, draft].map((points, i) => (
-          <polyline
-            key={i}
-            points={points.map((p) => p.x + "," + p.y).join(" ")}
-            stroke="var(--clay)"
-            fill="none"
-            strokeWidth="2.8"
-            strokeLinecap="round"
-            strokeLinejoin="round"
-          />
-        ))}
-      </svg>
+      </DrawingBoard>
+
       <div className="row">
         <button
           onClick={() => {

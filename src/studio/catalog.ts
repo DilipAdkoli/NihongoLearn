@@ -64,7 +64,8 @@ export const catalog = [
     symbol: "字",
     summary:
       "Follow stroke order, write from memory and study by grade or JLPT band.",
-    keywords: "animation grade kanji strokes trace drawing JLPT",
+    keywords:
+      "animation grade kanji handwriting recognition strokes trace drawing JLPT components radicals find sketch",
   },
   {
     id: "words",

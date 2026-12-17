@@ -64,6 +64,8 @@ The first scan requires a connection for the recognition runtime and Japanese la
 
 Use the header magnifier or press `/` outside a text field to look up a highlighted word without leaving a lesson. Type a word in Japanese, romaji or English, inspect a common conjugation or choose a meaning to save to **My words**.
 
+In **Kanji explorer**, open **Find by drawing or component** to draw a character in stroke order or combine familiar parts from a curated sample. The local shape comparison suggests up to 12 candidates and can allow a one-stroke difference.
+
 Open **Tools** to explore stroke order, browse kanji by grade or approximate JLPT band, look up word senses, make decks, and practice saved cards. Use **My decks** to import tab-separated Japanese, reading and English fields. The reading is optional for two-column imports. Browser speech uses available Japanese voices.
 
 **Personal plan** adapts the next session to your focus, time budget, review queue and recent mistakes. See your activity calendar and download a weekly report. **JLPT practice** includes 80 original draft questions across N5–N1, a short placement check, section practice, optional timers, flagging, automatic submission, scores and retries. These are unofficial exercises. A practice result cannot predict an official score. Plans, decks and test sessions are local to this browser and site.

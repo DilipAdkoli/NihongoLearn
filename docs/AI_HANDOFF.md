@@ -5,6 +5,12 @@
 **Work branch:** `codex/nihongolearn`
 **Release branch:** `main` (older, do not assume it has branch features)
 
+## Find unfamiliar kanji by drawing or components (December 18)
+
+- Kanji explorer now accepts drawn queries, compares normalized strokes in order, and offers up to twelve candidate characters. A one-stroke tolerance can recover near misses. Picking a candidate shows its readings, guide and words. A separate filter intersects examples for 38 common components. Trace feedback now checks points along each stroke as well as endpoints. Neither drawings nor raw strokes are stored or uploaded.
+- Edited src/studio/{Ink,KanjiFinder,Reference,catalog,handwriting}, tests/handwriting.test.ts, scripts/check-web.mjs, scripts/browser/finder.mjs and README.md. npm ci on current dependencies, typecheck, 131 tests, format and export passed. Chromium ran particles, tools and finder. With the network off, 日 plus 月 led to 明, a three-stroke drawing placed 三 first, and undo plus one-stroke tolerance still suggested 三. Tested using a simulated pointer, not a physical touch screen. Component groups are selected visual examples, and the geometry heuristic relies on conventional stroke order.
+- Next, add interest-based reading and vocabulary packs, improve navigation among the growing list of tools and rerun all journeys. Vercel and both GitHub checks had passed for 7c72b87.
+
 ## Measure delayed recall and forecast memory reviews (December 18)
 
 - Progress, Personal plan and the tool catalog now link to a local Memory report with period and skill filters, recognition, recall, listening, first versus repeat attempts, 24-hour and seven-day gaps, recurring misses and summary CSV export. Reused the FSRS replay logic for memory estimates. The forecast only models recorded recall attempts. It includes removed prompts and excludes new cards, so the actual study queues can differ. Review mistakes can now revisit current shared lesson questions and ignores removed lessons.

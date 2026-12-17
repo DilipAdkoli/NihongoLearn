@@ -18,6 +18,7 @@ const groups = [
   ["voice"],
   ["workshop"],
   ["lookup"],
+  ["finder"],
 ];
 const tasks = process.argv.slice(2);
 for (const name of tasks)

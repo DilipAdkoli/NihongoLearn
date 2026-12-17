@@ -6,6 +6,7 @@ import { clean, lastTries, type Card } from "./cards";
 import { AddCard, ToolLink, useData, Voice } from "./ui";
 import { Practice } from "./Practice";
 import { searchWords, type Word } from "./lookup";
+import { KanjiFinder, ComponentNotes } from "./KanjiFinder";
 import { Ink } from "./Ink";
 
 type Character = {
@@ -212,6 +213,26 @@ export function Characters() {
             </select>
           </label>
         </div>
+        {diagrams && (
+          <KanjiFinder
+            index={index}
+            diagrams={diagrams}
+            choose={(g) => {
+              setQuery(g);
+              setGrade("");
+              setLevel("");
+              setCount("");
+              setOnly("All");
+              setGlyph(g);
+              setLimit(60);
+              requestAnimationFrame(() =>
+                document
+                  .getElementById("current-kanji")
+                  ?.scrollIntoView({ block: "start" }),
+              );
+            }}
+          />
+        )}
         <div className="row spread">
           <span>
             {list.length.toLocaleString()} characters · {completed} latest
@@ -231,7 +252,7 @@ export function Characters() {
         </small>
       </div>
       {active ? (
-        <section className="split">
+        <section className="split" id="current-kanji">
           <div className="panel">
             <div className="row spread">
               <div>
@@ -271,6 +292,7 @@ export function Characters() {
           <div className="stack">
             <div className="panel">
               <h2>Readings</h2>
+              <ComponentNotes glyph={active.glyph} />
               <p>
                 On’yomi　<span lang="ja">{active.on.join("、") || "—"}</span>
               </p>
