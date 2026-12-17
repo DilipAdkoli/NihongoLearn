@@ -1,4 +1,5 @@
 import "../src/studio/styles";
+import { QuickLookup } from "../src/studio/QuickLookup";
 import { FocusBadge } from "../src/studio/FocusBadge";
 import { useProfileName } from "../src/studio/useProfileName";
 import { createThemedStyles, useThemeColor } from "../src/theme";
@@ -58,7 +59,7 @@ function Brand() {
           に
         </Text>
       </View>
-      <Text style={s.brandText}>
+      <Text nativeID="brand-name" style={s.brandText}>
         Nihongo<Text style={{ color: themeColor("#a94128") }}>Learn</Text>
       </Text>
     </View>
@@ -194,6 +195,7 @@ function Frame() {
               ) : (
                 <Brand />
               )}
+              <QuickLookup />
               <FocusBadge />
               <OfflineBadge />
             </View>
@@ -334,7 +336,12 @@ const useStyles = createThemedStyles({
     alignItems: "center",
     justifyContent: "space-between",
   },
-  topMobile: { paddingHorizontal: 19, minHeight: 60 },
+  topMobile: {
+    paddingHorizontal: 15,
+    minHeight: 60,
+    flexWrap: "wrap",
+    rowGap: 3,
+  },
   crumb: { flexDirection: "row", alignItems: "center", gap: 10 },
   muted: { fontFamily: "DMSans", fontSize: 13, color: "#737a6d" },
   crumbName: { fontFamily: "DMSansBold", fontSize: 13, color: "#485748" },

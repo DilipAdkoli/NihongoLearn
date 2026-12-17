@@ -5,6 +5,12 @@
 **Work branch:** `codex/nihongolearn`
 **Release branch:** `main` (older, do not assume it has branch features)
 
+## Look up words in place and retest the exported app (December 18)
+
+- Added the header dictionary and / shortcut outside inputs. Highlight a word or use a search to inspect kana, English, romaji, common inflections and passage examples. Listen and add a chosen sense to My words without leaving the lesson. The full words reference shares the improved search. Edited app/_layout.tsx, src/studio/{QuickLookup,QuickLookup.web,lookup,Reference,studio.css}, tests/lookup.test.ts and README.md.
+- Added Playwright as a development dependency, a check:web command, scripts/check-web.mjs and 19 browser journeys in scripts/browser. Each group uses an isolated local Chromium context. npm ci, typecheck, all 124 tests, format and export passed. All 19 journeys passed across two batches, including a journal selection, saving a card, offline romaji lookup, restored journal, 320px width, backup merge, fake microphone, OCR and a stubbed LanguageModel. These do not cover real devices, genuine model inference or other browser engines.
+- The Windows launch probe timed out on 31fbcfe after web checks passed. scripts/serve-web.mjs now accepts IPv4 and IPv6 loopback while retaining localhost and the existing port. The final server passed GET /reading on 127.0.0.1, localhost and [::1], followed by the layout and dictionary journeys. Recheck the remote Windows workflow. Next add delayed recall and memory estimates to Progress, and include shared lesson misses in the review queue.
+
 ## Create and exchange Japanese lessons (December 18)
 
 - Lesson builder can turn a deck into a practice quiz or take a teacher’s own examples, prompts, distractors, explanations and credits. The editor supports revisions, retries, lesson-only JSON exchange and local backup. Strict schemas reject duplicate questions, ambiguous choices, unexpected fields and invalid versions. The exported lesson excludes learning history.

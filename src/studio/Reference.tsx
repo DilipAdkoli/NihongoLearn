@@ -5,6 +5,7 @@ import { useStored } from "./browser";
 import { clean, lastTries, type Card } from "./cards";
 import { AddCard, ToolLink, useData, Voice } from "./ui";
 import { Practice } from "./Practice";
+import { searchWords, type Word } from "./lookup";
 import { Ink } from "./Ink";
 
 type Character = {
@@ -17,12 +18,7 @@ type Character = {
   strokes: number;
   rank: number | null;
 };
-export type Word = {
-  spelling: string;
-  kana: string;
-  meaning: string;
-  common: boolean;
-};
+export type { Word } from "./lookup";
 function dictionaryCard(entry: Word): Card {
   return {
     id: "lex:" + entry.spelling + "-" + entry.kana,
@@ -367,30 +363,10 @@ export function Words() {
   const [limit, setLimit] = useState(16);
   const [only, setOnly] = useState(false);
   const [round, setRound] = useState<Card[]>();
-  const list = useMemo(() => {
-    if (!words) return [];
-    const term = clean(query);
-    const tokens = term.split(/\s+/);
-    const exact: Word[] = [],
-      partial: Word[] = [];
-    for (const word of words) {
-      if (only && !word.common) continue;
-      const reading = clean(word.kana);
-      const text =
-        word.spelling + " " + reading + " " + word.meaning.toLowerCase();
-      if (tokens.every((token) => text.includes(token))) {
-        if (
-          term &&
-          (word.spelling === term ||
-            reading === term ||
-            word.meaning.toLowerCase().split(" / ").includes(term))
-        )
-          exact.push(word);
-        else partial.push(word);
-      }
-    }
-    return [...exact, ...partial];
-  }, [words, query, only]);
+  const list = useMemo(
+    () => (words ? searchWords(words, query, only) : []),
+    [words, query, only],
+  );
   if (!words) return status;
   if (round)
     return (

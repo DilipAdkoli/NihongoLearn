@@ -9,6 +9,7 @@
     "preweb": "node scripts/prepare-reference.mjs",
     "preexport:web": "node scripts/prepare-reference.mjs",
     "web": "expo start --web",
+    "check:web": "node scripts/check-web.mjs",
     "preview:web": "node dist/serve.mjs",
     "typecheck": "tsc --noEmit",
     "test": "node --test tests/*.test.ts",
@@ -53,6 +54,7 @@
     "@types/node": "^24.19.2",
     "@types/react": "~19.3.0",
     "kanji-data": "1.1.0",
+    "playwright": "1.62.1",
     "prettier": "^3.10.1",
     "tesseract.js": "7.0.0",
     "typescript": "~6.0.3"

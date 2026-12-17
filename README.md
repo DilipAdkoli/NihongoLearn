@@ -30,6 +30,8 @@ When a newer offline build downloads, use **Update app** in the header to reload
 
 Run `npm start` for Expo Go with SDK 58. Android stores study data in SQLite. The web version uses browser local storage and shares updates across tabs open to the same local URL. Run `npm run typecheck` and `npm test` for the learning and persistence checks.
 
+For the browser checks, run `npm run export:web`, install Chromium once with `npx playwright install chromium`, then run `npm run check:web`. Provide a Japanese font such as Noto Sans CJK JP for the printed OCR samples. Set `CHROMIUM_EXECUTABLE_PATH` to use a local Chromium binary. Each group runs against the exported app in a fresh profile with a simulated microphone and no access to your regular study data. To run a specific group, use e.g. `npm run check:web -- offline`. The AI connector test uses an explicit stub.
+
 To try a prebuilt copy, download `NihongoLearn-web` from **Artifacts** on the latest successful App checks run for `codex/nihongolearn`. Unzip it, open the folder containing `index.html` in VS Code, and run `node serve.mjs` in its terminal. Open the local URL it prints. [Web builds](https://github.com/DilipAdkoli/NihongoLearn/actions/workflows/checks.yml?query=branch%3Acodex%2Fnihongolearn)
 
 The Android test APK workflow builds an ARM64 APK with the JavaScript and audio bundled. Sign in to GitHub and download `NihongoLearn-test-arm64` from **Artifacts** on a successful run. Unzip it, transfer `app-release.apk` to the phone, and open it on the phone. The APK uses the test signing key. New builds also include `SHA256SUMS.txt` with the APK’s checksum and `BUILD.txt` with the source commit. [Android test APK runs](https://github.com/DilipAdkoli/NihongoLearn/actions/workflows/android-apk.yml)
@@ -58,6 +60,8 @@ Imported material, decks, writing and scores are stored in the current browser. 
 The first scan requires a connection for the recognition runtime and Japanese language data. The service worker caches the files the device uses. The browser never uploads the photo. OCR uses [Tesseract.js](https://github.com/naptha/tesseract.js) with Japanese and vertical Japanese models via @tesseract.js-data. See [trained data](https://github.com/tesseract-ocr/tessdata_fast) and [Apache 2.0](https://www.apache.org/licenses/LICENSE-2.0). The web export contains license notices in the reference directory.
 
 ## Browser reference and practice
+
+Use the header magnifier or press `/` outside a text field to look up a highlighted word without leaving a lesson. Type a word in Japanese, romaji or English, inspect a common conjugation or choose a meaning to save to **My words**.
 
 Open **Tools** to explore stroke order, browse kanji by grade or approximate JLPT band, look up word senses, make decks, and practice saved cards. Use **My decks** to import tab-separated Japanese, reading and English fields. The reading is optional for two-column imports. Browser speech uses available Japanese voices.
 
