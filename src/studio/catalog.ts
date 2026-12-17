@@ -82,6 +82,15 @@ export const catalog = [
       "diary notebook writing prompts typing hiragana katakana keyboard composition",
   },
   {
+    id: "challenges",
+    label: "Challenges",
+    symbol: "挑",
+    summary:
+      "Try a daily mix, race the clock or learn culture and everyday etiquette.",
+    keywords:
+      "culture register keigo signs daily weekly quests sprint timed challenges phrases restaurant work",
+  },
+  {
     id: "backup",
     label: "Browser backup",
     symbol: "保",

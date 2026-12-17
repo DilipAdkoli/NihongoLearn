@@ -287,6 +287,7 @@ export function Planner() {
           Weekly challenge · {Math.min(week, weeklyGoal)} / {weeklyGoal}
           <progress max={weeklyGoal} value={Math.min(week, weeklyGoal)} />
         </label>
+        <ToolLink tool="challenges">Daily and weekly challenges</ToolLink>
         <button onClick={() => setReport(!report)}>
           {report ? "Hide weekly report" : "View weekly report"}
         </button>

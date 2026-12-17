@@ -5,6 +5,11 @@
 **Work branch:** `codex/nihongolearn`
 **Release branch:** `main` (older, do not assume it has branch features)
 
+## Culture, daily quests and timed practice (December 17)
+
+- Challenges adds 24 Japanese culture and everyday language questions in four themes. Each includes situational feedback and a browseable explanation. The mixed bank contains 170 questions spanning culture, grammar, particle practice and roleplay. Daily and weekly sets are deterministic in local time. Resume and review use stable attempt IDs. Retrying a question updates study skills without changing the original challenge result. Added untimed rounds, a 60-second sprint, corrections and downloadable results.
+- Changed src/studio/{Challenges,quests,culture,catalog,Studio.web,Planner,insights} and tests/quests.test.ts. Current lockfile verified with npm ci. Typecheck, 111 tests, formatting and export passed. Playwright covered a partial daily challenge, reload, completion, results, weekly entry, a culture question and a simulated 60-second expiry. Questions remain drafts. Next, expand the guided paths within each practice band and give learners a revision plan and downloadable progress record.
+
 ## Offline grammar finder and optional on-device Sensei (December 17)
 
 - Sensei searches the 77 existing grammar examples, resolves common question wording, compares patterns and offers a scored quiz, saved cards and practice links. Recent journal errors and a weak skill summary are available without a model. Study tools and Learn search now use the same catalog. The main Learn list starts with the original paths again.

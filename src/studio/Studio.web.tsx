@@ -15,7 +15,9 @@ import { Transfer } from "./Transfer";
 import { Sensei } from "./Sensei";
 import { catalog } from "./catalog";
 import { useState } from "react";
+import { Challenges } from "./Challenges";
 const views = {
+  challenges: Challenges,
   sensei: Sensei,
   backup: Transfer,
   journal: Journal,

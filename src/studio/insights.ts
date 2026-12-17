@@ -49,6 +49,7 @@ export const activities: Record<string, string> = {
   Writing: "/writing",
   Conversation: "/conversation",
   Roleplay: "/studio?tool=speak",
+  Culture: "/studio?tool=challenges",
   JLPT: "/studio?tool=exam",
   Dictionary: "/studio?tool=words",
   "My decks": "/studio?tool=decks",
@@ -56,7 +57,10 @@ export const activities: Record<string, string> = {
 };
 export function skillOf(attempt: Attempt) {
   const prefix = attempt.kanaId.split(":")[0];
-  return scripts.get(attempt.kanaId) ?? categories[prefix] ?? "Other lessons";
+  return (
+    scripts.get(attempt.kanaId) ??
+    (Object.hasOwn(categories, prefix) ? categories[prefix] : "Other lessons")
+  );
 }
 export function dayKey(date: Date) {
   return [
