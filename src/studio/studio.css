@@ -376,3 +376,47 @@
 .nl details.panel:not([open]) {
   display: block;
 }
+
+@media print {
+  body:has(main.nl),
+  body:has(main.nl) #root,
+  body:has(main.nl) #root div:has(main.nl) {
+    display: block !important;
+    overflow: visible !important;
+    height: auto !important;
+    max-height: none !important;
+    position: static !important;
+  }
+  body:has(main.nl) #root div:has(main.nl) > div:not(:has(main.nl)),
+  main.nl button,
+  main.nl a {
+    display: none !important;
+  }
+  main.nl .panel {
+    break-inside: avoid;
+  }
+  main.nl {
+    --paper: white;
+    --ink: black;
+    --sub: black;
+    --accent: black;
+  }
+}
+
+.nl .activity-days {
+  display: grid;
+  grid-template-columns: repeat(14, 1fr);
+  gap: 4px;
+}
+.nl .activity-days span {
+  display: grid;
+  place-items: center;
+  min-height: 35px;
+  border-radius: 5px;
+  font-size: 13px;
+}
+@media (max-width: 620px) {
+  .nl .activity-days {
+    grid-template-columns: repeat(7, 1fr);
+  }
+}

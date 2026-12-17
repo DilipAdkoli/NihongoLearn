@@ -19,9 +19,23 @@ function subscribe(update: () => void) {
 }
 export function useStored<T>(key: string, initial: T) {
   const name = studioPrefix + key;
-  const read = () => localStorage.getItem(name);
+  const read = () => {
+    try {
+      return localStorage.getItem(name);
+    } catch {
+      return null;
+    }
+  };
   const raw = useSyncExternalStore(subscribe, read, () => null);
-  const value: T = raw === null ? initial : JSON.parse(raw);
+  let value: T = initial;
+  let damaged = false;
+  if (raw !== null) {
+    try {
+      value = JSON.parse(raw);
+    } catch {
+      damaged = true;
+    }
+  }
   const [error, setError] = useState("");
   function save(next: T | ((old: T) => T)) {
     try {
@@ -43,7 +57,12 @@ export function useStored<T>(key: string, initial: T) {
       return false;
     }
   }
-  return [value, save, error] as const;
+  return [
+    value,
+    save,
+    error ||
+      (damaged ? "Can’t read this saved item. Restore it from a backup." : ""),
+  ] as const;
 }
 
 export function useRecorder() {

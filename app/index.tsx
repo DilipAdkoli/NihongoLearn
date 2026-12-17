@@ -231,6 +231,9 @@ export default function Home() {
           <Link style={s.pathLink} href="/studio?tool=words">
             Dictionary ›
           </Link>
+          <Link style={s.pathLink} href="/studio?tool=exam">
+            JLPT practice ›
+          </Link>
           <Link style={s.pathLink} href="/studio?tool=decks">
             My decks ›
           </Link>

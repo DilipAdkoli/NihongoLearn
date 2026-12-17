@@ -1,4 +1,5 @@
 import "../src/studio/styles";
+import { useProfileName } from "../src/studio/useProfileName";
 import { createThemedStyles, useThemeColor } from "../src/theme";
 import { Slot, router, usePathname, useLocalSearchParams } from "expo-router";
 import { useFonts } from "expo-font";
@@ -131,6 +132,7 @@ function OfflineBadge() {
 }
 
 function Frame() {
+  const profileName = useProfileName();
   const s = useStyles();
   const themeColor = useThemeColor();
   const { darkMode } = useStudy().data;
@@ -170,7 +172,9 @@ function Frame() {
                 <CircleUserRound size={24} color={themeColor("#536348")} />
               </View>
               <View>
-                <Text style={s.profileName}>Guest learner</Text>
+                <Text style={s.profileName} numberOfLines={1}>
+                  {profileName}
+                </Text>
                 <Text style={s.profileMeta}>Local profile</Text>
               </View>
             </View>

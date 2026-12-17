@@ -5,6 +5,13 @@
 **Work branch:** `codex/nihongolearn`
 **Release branch:** `main` (older, do not assume it has branch features)
 
+## Personal study plans and unofficial level practice (December 17)
+
+- Added 80 original draft questions across N5–N1. Learners can take a placement check or timed and untimed practice, flag or skip questions, resume after reload, view section scores and explanations, print results and retry misses. Up to 30 previous tests are stored on this site.
+- The personal plan uses a time budget, preferred focus, existing queues and recent attempts to suggest the next session. Added a 28-day activity calendar, weekly report, optional streak display, XP and milestones. Display name also updates the web sidebar.
+- Changes span app/{_layout,daily-plan,index}.tsx, src/LibraryScreens.tsx, src/studio/{Studio.web,Exams,Planner,examBank,examScoring,insights,browser,useProfileName*,studio.css}, README.md and tests/{exams,insights}.test.ts.
+- npm ci completed for the current lockfile. Typecheck, 97 tests, formatting and web export passed. Chromium exercised timed interruption, expiry, flags, retry, transcript, placement, plan customization and route persistence at phone width. Deck and particle smoke tests passed. No physical device or human language review. The placement suggestion is a small sample, not certification. Study tool preferences and paper histories need a portable backup. Next, add verb and adjective transformations, linked reading and media practice.
+
 ## Offline reference, handwriting and decks (December 17)
 
 - Verified d4524ad3 on the Vercel branch alias. /learn, /mistakes and /offline-assets.json each returned HTTP 200.

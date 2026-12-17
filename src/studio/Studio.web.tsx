@@ -5,7 +5,25 @@ import { japaneseTextSizes } from "../japaneseTextSize";
 import { Characters, Words } from "./Reference";
 import { Decks } from "./Decks";
 
+import { Exams } from "./Exams";
+import { Planner } from "./Planner";
 const tools = [
+  {
+    id: "plan",
+    label: "Personal plan",
+    symbol: "歩",
+    summary:
+      "Choose a daily pace, review weak skills and track your streak and milestones.",
+    View: Planner,
+  },
+  {
+    id: "exam",
+    label: "JLPT practice",
+    symbol: "試",
+    summary:
+      "Take a placement check or practice N5–N1 with a timer and section reports.",
+    View: Exams,
+  },
   {
     id: "kanji",
     label: "Kanji explorer",

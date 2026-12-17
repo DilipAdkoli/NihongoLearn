@@ -173,6 +173,27 @@ const lessonLinks = [
   ...(Platform.OS === "web"
     ? ([
         {
+          href: "/studio?tool=plan",
+          title: "Personal plan",
+          detail: "Weekly report, streak, XP, level and study goals",
+          icon: BookOpen,
+        },
+      ] as const)
+    : []),
+  ...(Platform.OS === "web"
+    ? ([
+        {
+          href: "/studio?tool=exam",
+          title: "JLPT practice",
+          detail:
+            "N5 N4 N3 N2 N1 vocabulary grammar reading listening timed mock tests and placement",
+          icon: BookOpen,
+        },
+      ] as const)
+    : []),
+  ...(Platform.OS === "web"
+    ? ([
+        {
           href: "/studio",
           title: "Study tools",
           detail: "Explore practice and study tools",
@@ -1186,6 +1207,12 @@ export function Progress() {
           attempts={kanaAttempts.filter((a) => a.mode === "listening")}
         />
       </View>
+      {Platform.OS === "web" && (
+        <ReviewLink
+          href="/studio?tool=plan"
+          label="Weekly report and milestones"
+        />
+      )}
       {!!particleAttempts.length && (
         <Score label="Particles" attempts={particleAttempts} />
       )}

@@ -44,6 +44,11 @@ export default function DailyPlan() {
         {forecast.dueNow} due now · {forecast.dueNext24Hours} due in the next 24
         hours
       </Text>
+      {Platform.OS === "web" && (
+        <Link style={s.back} href="/studio?tool=plan">
+          Plan a 5–30 minute session ›
+        </Link>
+      )}
       <Link href="/mistakes" style={s.back}>
         See explanations for mistakes ›
       </Link>
