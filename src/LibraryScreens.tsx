@@ -173,6 +173,28 @@ const lessonLinks = [
   ...(Platform.OS === "web"
     ? ([
         {
+          href: "/studio?tool=reader",
+          title: "Reading & subtitles",
+          detail:
+            "Text reader Japanese annotated stories listening video audio captions subtitles immersion dictation",
+          icon: BookOpen,
+        },
+      ] as const)
+    : []),
+  ...(Platform.OS === "web"
+    ? ([
+        {
+          href: "/studio?tool=forms",
+          title: "Conjugation",
+          detail:
+            "Japanese verbs adjectives tenses negative て past potential passive conditional causative conjugation",
+          icon: BookOpen,
+        },
+      ] as const)
+    : []),
+  ...(Platform.OS === "web"
+    ? ([
+        {
           href: "/studio?tool=plan",
           title: "Personal plan",
           detail: "Weekly report, streak, XP, level and study goals",

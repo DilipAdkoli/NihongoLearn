@@ -7,7 +7,25 @@ import { Decks } from "./Decks";
 
 import { Exams } from "./Exams";
 import { Planner } from "./Planner";
+import { Conjugation } from "./Conjugation";
+import { Reader } from "./Reader";
 const tools = [
+  {
+    id: "reader",
+    label: "Reading & subtitles",
+    symbol: "読",
+    summary:
+      "Read with furigana, tap words, shadow local media and save sentences.",
+    View: Reader,
+  },
+  {
+    id: "forms",
+    label: "Conjugation",
+    symbol: "変",
+    summary:
+      "Compare verb and adjective endings, then type the form from memory.",
+    View: Conjugation,
+  },
   {
     id: "plan",
     label: "Personal plan",

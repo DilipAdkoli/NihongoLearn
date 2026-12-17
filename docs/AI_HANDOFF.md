@@ -5,6 +5,12 @@
 **Work branch:** `codex/nihongolearn`
 **Release branch:** `main` (older, do not assume it has branch features)
 
+## Inflections, guided reading and local subtitles (December 17)
+
+- Added a searchable reference and typed recall for 84 verbs and adjectives with 1,356 written/reading targets. Groups include godan, ichidan, irregular verbs and both adjective types. Explanations, retries, audio and saving to decks are available.
+- Reading & subtitles brings 11 course texts and the 15 exam passages into a reader with comprehension checks, suggested furigana, word lookup including conjugated forms, dictation, card creation and saved positions. Learners can import text or SRT/VTT, pair captions with local audio or video, change speed, replay and loop a line. Re-select media after reload. Automatic word boundaries and readings are approximations. No media is uploaded or stored. Human review is still needed.
+- Changed src/studio/{Conjugation,inflections,Reader,immersion,Studio.web,studio.css,insights}, src/LibraryScreens.tsx, tests/{inflections,immersion}.test.ts and this handoff. The lockfile is unchanged since npm ci. Typecheck, formatting, 101 tests and web export passed. Chromium at 390px checked inflected lookup, conjugation responses, retries, bookmarks and notes across a reload, custom text, dictation, SRT playback, caption looping and advancing with a generated local WAV. Next, expand roleplay, culture and composition and back up study tool data.
+
 ## Personal study plans and unofficial level practice (December 17)
 
 - Added 80 original draft questions across N5–N1. Learners can take a placement check or timed and untimed practice, flag or skip questions, resume after reload, view section scores and explanations, print results and retry misses. Up to 30 previous tests are stored on this site.
