@@ -1,3 +1,4 @@
+import { catalog } from "./studio/catalog";
 import ParticleClinic from "./ParticleClinic";
 import { createThemedStyles, useThemeColor } from "./theme";
 import { particleOptions } from "./particlePrompts";
@@ -170,112 +171,6 @@ function KanaChart({
 }
 
 const lessonLinks = [
-  ...(Platform.OS === "web"
-    ? ([
-        {
-          href: "/studio?tool=backup",
-          title: "Browser backup",
-          detail:
-            "Transfer data import export progress history backup restore cross-device study",
-          icon: BookOpen,
-        },
-      ] as const)
-    : []),
-  ...(Platform.OS === "web"
-    ? ([
-        {
-          href: "/studio?tool=journal",
-          title: "Writing journal",
-          detail:
-            "Japanese diary notebook prompts typing hiragana katakana keyboard composition",
-          icon: BookOpen,
-        },
-      ] as const)
-    : []),
-  ...(Platform.OS === "web"
-    ? ([
-        {
-          href: "/studio?tool=speak",
-          title: "Roleplay",
-          detail:
-            "Cultural notes polite casual dialogue voice recorder Japanese conversation shadowing speaking roleplay",
-          icon: BookOpen,
-        },
-      ] as const)
-    : []),
-  ...(Platform.OS === "web"
-    ? ([
-        {
-          href: "/studio?tool=reader",
-          title: "Reading & subtitles",
-          detail:
-            "Text reader Japanese annotated stories listening video audio captions subtitles immersion dictation",
-          icon: BookOpen,
-        },
-      ] as const)
-    : []),
-  ...(Platform.OS === "web"
-    ? ([
-        {
-          href: "/studio?tool=forms",
-          title: "Conjugation",
-          detail:
-            "Japanese verbs adjectives tenses negative て past potential passive conditional causative conjugation",
-          icon: BookOpen,
-        },
-      ] as const)
-    : []),
-  ...(Platform.OS === "web"
-    ? ([
-        {
-          href: "/studio?tool=plan",
-          title: "Personal plan",
-          detail: "Weekly report, streak, XP, level and study goals",
-          icon: BookOpen,
-        },
-      ] as const)
-    : []),
-  ...(Platform.OS === "web"
-    ? ([
-        {
-          href: "/studio?tool=exam",
-          title: "JLPT practice",
-          detail:
-            "N5 N4 N3 N2 N1 vocabulary grammar reading listening timed mock tests and placement",
-          icon: BookOpen,
-        },
-      ] as const)
-    : []),
-  ...(Platform.OS === "web"
-    ? ([
-        {
-          href: "/studio",
-          title: "Study tools",
-          detail: "Explore practice and study tools",
-          icon: LibraryBig,
-        },
-        {
-          href: "/studio?tool=kanji",
-          title: "Kanji explorer",
-          detail:
-            "Kanji strokes, animation, tracing, meanings and readings by grade or JLPT level",
-          icon: BookOpen,
-        },
-        {
-          href: "/studio?tool=words",
-          title: "Word dictionary",
-          detail: "Search word readings and English meanings",
-          icon: BookOpen,
-        },
-        {
-          href: "/studio?tool=decks",
-          title: "My decks",
-          detail:
-            "Custom flashcards, imports, matching pairs, true or false and listening",
-          icon: BookOpen,
-        },
-      ] as const)
-    : []),
   {
     href: "/getting-started",
     title: "Choose a study path",
@@ -565,6 +460,28 @@ const searchableTopics = [
 ];
 
 const lessonSearchLinks = [
+  ...(Platform.OS === "web"
+    ? [
+        ...catalog.map((t) => ({
+          href: ("/studio?tool=" + t.id) as `/studio?tool=${string}`,
+          title: t.label,
+          detail: t.summary,
+          icon: BookOpen,
+          key: t.id,
+          searchable: normalizeLessonSearch(
+            [t.label, t.summary, t.keywords].join(" "),
+          ),
+        })),
+        {
+          href: "/studio" as const,
+          title: "Study tools",
+          detail: "Open your study tools",
+          icon: LibraryBig,
+          key: "tools",
+          searchable: "study tools",
+        },
+      ]
+    : []),
   ...courseLinks,
   ...searchableTopics.map(
     ({ id, pathname, title, detail, icon, keywords }) => ({

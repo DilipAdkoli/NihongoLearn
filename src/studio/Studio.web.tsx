@@ -12,89 +12,36 @@ import { Reader } from "./Reader";
 import { Roleplay } from "./Roleplay";
 import { Journal } from "./Journal";
 import { Transfer } from "./Transfer";
-const tools = [
-  {
-    id: "backup",
-    label: "Browser backup",
-    symbol: "保",
-    summary:
-      "Move progress, decks, writing, reading notes and tests between browsers.",
-    View: Transfer,
-  },
-  {
-    id: "journal",
-    label: "Writing journal",
-    symbol: "記",
-    summary:
-      "Use prompts, convert romaji to kana and keep your drafts and revisions.",
-    View: Journal,
-  },
-  {
-    id: "speak",
-    label: "Roleplay",
-    symbol: "話",
-    summary: "Choose, type or record your replies in 17 everyday situations.",
-    View: Roleplay,
-  },
-  {
-    id: "reader",
-    label: "Reading & subtitles",
-    symbol: "読",
-    summary:
-      "Read with furigana, tap words, shadow local media and save sentences.",
-    View: Reader,
-  },
-  {
-    id: "forms",
-    label: "Conjugation",
-    symbol: "変",
-    summary:
-      "Compare verb and adjective endings, then type the form from memory.",
-    View: Conjugation,
-  },
-  {
-    id: "plan",
-    label: "Personal plan",
-    symbol: "歩",
-    summary:
-      "Choose a daily pace, review weak skills and track your streak and milestones.",
-    View: Planner,
-  },
-  {
-    id: "exam",
-    label: "JLPT practice",
-    symbol: "試",
-    summary:
-      "Take a placement check or practice N5–N1 with a timer and section reports.",
-    View: Exams,
-  },
-  {
-    id: "kanji",
-    label: "Kanji explorer",
-    symbol: "字",
-    summary:
-      "Follow stroke order, write from memory and study by grade or JLPT band.",
-    View: Characters,
-  },
-  {
-    id: "words",
-    label: "Word dictionary",
-    symbol: "語",
-    summary: "Look up common words, listen and save a specific meaning.",
-    View: Words,
-  },
-  {
-    id: "decks",
-    label: "My decks",
-    symbol: "札",
-    summary: "Create or import cards. Review them with six practice modes.",
-    View: Decks,
-  },
-] as const;
-
+import { Sensei } from "./Sensei";
+import { catalog } from "./catalog";
+import { useState } from "react";
+const views = {
+  sensei: Sensei,
+  backup: Transfer,
+  journal: Journal,
+  speak: Roleplay,
+  reader: Reader,
+  forms: Conjugation,
+  plan: Planner,
+  exam: Exams,
+  kanji: Characters,
+  words: Words,
+  decks: Decks,
+};
+const tools = catalog.map((t) => ({ ...t, View: views[t.id] }));
 export default function Studio() {
   const params = useLocalSearchParams<{ tool?: string }>();
   const { data } = useStudy();
+  const [query, search] = useState("");
+  const terms = query.trim().toLowerCase().split(/\s+/);
+  const visible = tools.filter((tool) =>
+    terms.every((term) =>
+      [tool.label, tool.summary, tool.keywords, tool.symbol]
+        .join(" ")
+        .toLowerCase()
+        .includes(term),
+    ),
+  );
   const active = tools.find((t) => t.id === params.tool);
   return (
     <main
@@ -121,23 +68,41 @@ export default function Studio() {
         {active ? (
           <active.View />
         ) : (
-          <div className="grid">
-            {tools.map((tool) => (
-              <Link
-                key={tool.id}
-                href={{ pathname: "/studio", params: { tool: tool.id } }}
-                asChild
-              >
-                <a className="panel tool">
-                  <span className="seal" lang="ja">
-                    {tool.symbol}
-                  </span>
-                  <h2>{tool.label}</h2>
-                  <span className="sub">{tool.summary}</span>
-                </a>
-              </Link>
-            ))}
-          </div>
+          <>
+            <input
+              type="search"
+              placeholder="Find a tool or skill…"
+              aria-label="Find a tool"
+              value={query}
+              maxLength={100}
+              onChange={(e) => search(e.target.value)}
+            />
+            {!visible.length && (
+              <p role="status">
+                No matching tool.{" "}
+                <Link href="/learn" asChild>
+                  <a>Search all lessons</a>
+                </Link>
+              </p>
+            )}
+            <div className="grid">
+              {visible.map((tool) => (
+                <Link
+                  key={tool.id}
+                  href={{ pathname: "/studio", params: { tool: tool.id } }}
+                  asChild
+                >
+                  <a className="panel tool">
+                    <span className="seal" lang="ja">
+                      {tool.symbol}
+                    </span>
+                    <h2>{tool.label}</h2>
+                    <span className="sub">{tool.summary}</span>
+                  </a>
+                </Link>
+              ))}
+            </div>
+          </>
         )}
       </div>
     </main>

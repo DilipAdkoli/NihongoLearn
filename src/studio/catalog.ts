@@ -1,0 +1,92 @@
+export const catalog = [
+  {
+    id: "plan",
+    label: "Personal plan",
+    symbol: "歩",
+    summary:
+      "Choose a daily pace, review weak skills and track your streak and milestones.",
+    keywords: "weekly report streak XP goals calendar focus progress habits",
+  },
+  {
+    id: "sensei",
+    label: "Sensei",
+    symbol: "先",
+    summary:
+      "Search grammar examples, revisit weak skills and try optional on-device AI.",
+    keywords: "grammar explain questions corrections AI tutor",
+  },
+  {
+    id: "exam",
+    label: "JLPT practice",
+    symbol: "試",
+    summary:
+      "Take a placement check or practice N5–N1 with a timer and section reports.",
+    keywords: "N5 N4 N3 N2 N1 timed placement mock test listening JLPT",
+  },
+  {
+    id: "forms",
+    label: "Conjugation",
+    symbol: "変",
+    summary:
+      "Compare verb and adjective endings, then type the form from memory.",
+    keywords:
+      "verbs adjectives tenses negative て past potential passive conditional causative",
+  },
+  {
+    id: "kanji",
+    label: "Kanji explorer",
+    symbol: "字",
+    summary:
+      "Follow stroke order, write from memory and study by grade or JLPT band.",
+    keywords: "animation grade kanji strokes trace drawing JLPT",
+  },
+  {
+    id: "words",
+    label: "Word dictionary",
+    symbol: "語",
+    summary: "Look up common words, listen and save a specific meaning.",
+    keywords: "search word Japanese meaning dictionary readings examples",
+  },
+  {
+    id: "decks",
+    label: "My decks",
+    symbol: "札",
+    summary: "Create or import cards. Review them with six practice modes.",
+    keywords:
+      "flashcards import export spaced repetition matching listening pairs",
+  },
+  {
+    id: "reader",
+    label: "Reading & subtitles",
+    symbol: "読",
+    summary:
+      "Read with furigana, tap words, shadow local media and save sentences.",
+    keywords:
+      "furigana Japanese annotated stories listening video audio captions subtitles immersion dictation",
+  },
+  {
+    id: "speak",
+    label: "Roleplay",
+    symbol: "話",
+    summary: "Choose, type or record your replies in 17 everyday situations.",
+    keywords:
+      "cultural notes polite casual dialogue voice recorder Japanese conversation shadowing speaking roleplay",
+  },
+  {
+    id: "journal",
+    label: "Writing journal",
+    symbol: "記",
+    summary:
+      "Use prompts, convert romaji to kana and keep your drafts and revisions.",
+    keywords:
+      "diary notebook writing prompts typing hiragana katakana keyboard composition",
+  },
+  {
+    id: "backup",
+    label: "Browser backup",
+    symbol: "保",
+    summary:
+      "Move progress, decks, writing, reading notes and tests between browsers.",
+    keywords: "transfer restore save browser data JSON cross-device",
+  },
+] as const;

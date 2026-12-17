@@ -5,6 +5,12 @@
 **Work branch:** `codex/nihongolearn`
 **Release branch:** `main` (older, do not assume it has branch features)
 
+## Offline grammar finder and optional on-device Sensei (December 17)
+
+- Sensei searches the 77 existing grammar examples, resolves common question wording, compares patterns and offers a scored quiz, saved cards and practice links. Recent journal errors and a weak skill summary are available without a model. Study tools and Learn search now use the same catalog. The main Learn list starts with the original paths again.
+- Optional Device AI requests a browser LanguageModel session for English and Japanese only after a learner chooses to ask. Modes include explanations, corrections, roleplay, quiz, reading and study advice. A learner can insert a draft or opt into a skill summary. Only bounded context is provided. Sessions are disposed and chat is not saved. No paid endpoint or keys.
+- Changes in src/studio/{Sensei,tutor,catalog,Studio.web}, src/LibraryScreens.tsx and tests/tutor.test.ts. npm ci on the current lockfile, typecheck, 109 tests, formatting and web export passed. Playwright verified search from Tools and Learn, a scored lesson, unsupported-browser fallbacks, and chat cleanup with a simulated LanguageModel interface. Actual on-device generation and model quality are unverified. Next, add situational culture exercises and persistent daily and weekly challenges.
+
 ## Portable browser backups (December 17)
 
 - Settings and Tools open Browser backup. Downloads include lesson answers plus decks, kanji notes, profile, test history and in-progress test, books, captions, reading positions, journal and draft. Plain JSON is private. No media, microphone clips or tutor sessions are exported. The older progress-only Settings format remains compatible.
