@@ -812,6 +812,9 @@ export function Review() {
             : "When you miss a question, its correction will appear in your personal journal."}
         </Text>
         <ReviewLink href="/mistakes" label="Open mistake journal" />
+        {Platform.OS === "web" && (
+          <ReviewLink href="/studio?tool=revision" label="Review study tools" />
+        )}
       </View>
       <View style={s.feature}>
         <View style={s.iconLabel}>

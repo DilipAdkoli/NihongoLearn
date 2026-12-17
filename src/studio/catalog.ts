@@ -8,6 +8,14 @@ export const catalog = [
     keywords: "weekly report streak XP goals calendar focus progress habits",
   },
   {
+    id: "revision",
+    label: "Review mistakes",
+    symbol: "復",
+    summary: "Correct mistakes and review answers due across your study tools.",
+    keywords:
+      "retry missed exercises spaced repetition answers mistakes correction cards",
+  },
+  {
     id: "sensei",
     label: "Sensei",
     symbol: "先",

@@ -5,6 +5,11 @@
 **Work branch:** `codex/nihongolearn`
 **Release branch:** `main` (older, do not assume it has branch features)
 
+## Cross-tool review and offline checks (December 18)
+
+- Review, Mistake journal, Personal plan and Tools now open a combined list of missed study-tool items and due typed recall. The original IDs let correct retries resolve mistakes without modifying an earlier JLPT or challenge report. Rebuilt prompts use the saved deck and reference data, conjugation, guided units, culture, roleplay, tests, and guided reader dictation. Local imports are kept out of dictation history. The original core lesson journal remains available separately.
+- Changed app/mistakes.tsx, src/LibraryScreens.tsx, src/studio/{Revision,retryItems,Planner,Studio.web,catalog,browser} and tests/retryItems.test.ts. npm ci on the same dependencies, typecheck, 114 tests, format and export passed. With the browser network disabled after the service worker installed, Playwright opened the mistake journal, corrected 飲む → 飲んだ, reloaded, checked the later review, opened the word dictionary, kanji diagram, N4 path and reader. Voice availability remains device-dependent. Next, add focus timers and calendar reminders, then verify all major flows on the same build.
+
 ## Guided study paths for N5–N1 (December 18)
 
 - Added 25 short sample units, five per practice band. Each has four word cards, a usage note, a sentence with a reading, building from chunks and typed reproduction. Band-specific reading, kanji and practice links use the same selected band. Paths connect to Goals and exam reports. Latest answers update the 41-item checklist per band and a printable or downloadable personal study record. This is a draft learning aid, not certification or a complete JLPT syllabus.

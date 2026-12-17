@@ -84,7 +84,20 @@ export function Planner() {
   if (weak)
     plan.push([
       "Revisit " + weak.name,
-      activities[weak.name] ?? "/mistakes",
+      [
+        "Conjugation",
+        "Level paths",
+        "Stories",
+        "Dictation",
+        "Culture",
+        "Roleplay",
+        "JLPT",
+        "Dictionary",
+        "My decks",
+        "Kana cards",
+      ].includes(weak.name)
+        ? "/studio?tool=revision"
+        : (activities[weak.name] ?? "/mistakes"),
       weak.total -
         weak.correct +
         " of " +
@@ -287,6 +300,7 @@ export function Planner() {
           Weekly challenge · {Math.min(week, weeklyGoal)} / {weeklyGoal}
           <progress max={weeklyGoal} value={Math.min(week, weeklyGoal)} />
         </label>
+        <ToolLink tool="revision">Review study tools</ToolLink>
         <ToolLink tool="challenges">Daily and weekly challenges</ToolLink>
         <button onClick={() => setReport(!report)}>
           {report ? "Hide weekly report" : "View weekly report"}

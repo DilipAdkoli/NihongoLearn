@@ -1,4 +1,4 @@
-import { useEffect, useState, useSyncExternalStore } from "react";
+import { useEffect, useState, useSyncExternalStore, useMemo } from "react";
 import { useStudy } from "../study";
 import type { Attempt } from "../storage.types";
 
@@ -27,15 +27,16 @@ export function useStored<T>(key: string, initial: T) {
     }
   };
   const raw = useSyncExternalStore(subscribe, read, () => null);
-  let value: T = initial;
-  let damaged = false;
-  if (raw !== null) {
+  const parsed = useMemo(() => {
+    if (raw === null) return;
     try {
-      value = JSON.parse(raw);
+      return { value: JSON.parse(raw) as T };
     } catch {
-      damaged = true;
+      return;
     }
-  }
+  }, [raw]);
+  const value = parsed ? parsed.value : initial;
+  const damaged = raw !== null && !parsed;
   const [error, setError] = useState("");
   function save(next: T | ((old: T) => T)) {
     try {

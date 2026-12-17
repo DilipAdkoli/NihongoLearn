@@ -1,6 +1,6 @@
 import { Link } from "expo-router";
 import { useState } from "react";
-import { Pressable, Text, View } from "react-native";
+import { Platform, Pressable, Text, View } from "react-native";
 import { JapaneseText } from "../src/JapaneseText";
 import { kana } from "../src/learning";
 import { mistakeJournal, mistakeSkillCounts } from "../src/mistakeJournal";
@@ -29,9 +29,14 @@ export default function Mistakes() {
       </Text>
       <Text style={s.detail}>
         {entries.length === 0
-          ? "No unanswered mistakes in your practice history."
+          ? "No outstanding mistakes in your core lessons."
           : `${entries.length} questions to revisit. A correct retry clears each mistake from this journal.`}
       </Text>
+      {Platform.OS === "web" && (
+        <Link style={s.back} href="/studio?tool=revision">
+          Review mistakes from study tools ›
+        </Link>
+      )}
       {entries.length > 0 && (
         <View style={s.filters}>
           <Pressable
