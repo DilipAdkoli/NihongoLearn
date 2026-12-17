@@ -1,3 +1,4 @@
+import { TypeKana } from "./TypeKana";
 import { useEffect, useRef, useState } from "react";
 import { useRecorder, useSpeech, uniqueId } from "./browser";
 import {
@@ -293,7 +294,7 @@ function RoundView({
               }}
             >
               <h2>{card.back}</h2>
-              {card.note && <p className="sub">{card.note}</p>}
+
               <label>
                 Type the Japanese word or reading
                 <input
@@ -305,6 +306,7 @@ function RoundView({
                   autoComplete="off"
                 />
               </label>
+              {!result && <TypeKana value={typed} change={setTyped} />}
               {!result && (
                 <button className="primary" disabled={saving || !typed.trim()}>
                   Check

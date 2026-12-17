@@ -48,6 +48,7 @@ export const activities: Record<string, string> = {
   Listening: "/passage-listening",
   Writing: "/writing",
   Conversation: "/conversation",
+  Roleplay: "/studio?tool=speak",
   JLPT: "/studio?tool=exam",
   Dictionary: "/studio?tool=words",
   "My decks": "/studio?tool=decks",

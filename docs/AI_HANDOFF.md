@@ -5,6 +5,12 @@
 **Work branch:** `codex/nihongolearn`
 **Release branch:** `main` (older, do not assume it has branch features)
 
+## Roleplay, romaji typing and a private writing journal (December 17)
+
+- Roleplay covers 17 situations and 49 turns. Learners can select an answer, type and compare against a model, or record and self-assess. Bundled reply clips are reused where available. New replies use device speech and include kana, etiquette and usage notes. Recordings expire when leaving a turn. Speech quality is self-assessed.
+- Added 13 guided composition prompts plus free writing, sample texts, a manuscript grid, kana conversion, script counts, basic pattern warnings, draft recovery, editing, download and sentence cards. Added a WanaKana converter to typed deck, conjugation, roleplay and dictation practice. Hide card context until after recall. Speaking and writing goals now open the new activities.
+- Changed package*.json, src/LibraryScreens.tsx, src/studio/{Roleplay,scenarios,TypeKana,Journal,composition,Practice,Conjugation,Reader,Decks,Planner,insights,Studio.web,studio.css}, tests/production.test.ts. npm ci after WanaKana, typecheck, 103 tests, formatting and web export passed. Chromium phone-width tests covered typed comparison, weak replies, speaking self-check with browser media handling, adding cards, kana conversion, draft reload, editing, and the reader and conjugation flows. Physical mic quality and native language review are unverified. Next, add portable browser data, an opt-in local tutor and a searchable tool catalog.
+
 ## Inflections, guided reading and local subtitles (December 17)
 
 - Added a searchable reference and typed recall for 84 verbs and adjectives with 1,356 written/reading targets. Groups include godan, ichidan, irregular verbs and both adjective types. Explanations, retries, audio and saving to decks are available.

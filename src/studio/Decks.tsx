@@ -49,6 +49,7 @@ export function Decks() {
   const decks = [
     ...new Set([
       defaultDeck,
+      ...(deck ? [deck] : []),
       ...custom.map((c) => c.deck),
       all,
       saved,

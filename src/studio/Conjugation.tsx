@@ -1,3 +1,4 @@
+import { TypeKana } from "./TypeKana";
 import { useState } from "react";
 import { useStudy } from "../study";
 import { useRecorder } from "./browser";
@@ -139,6 +140,7 @@ export function Conjugation() {
                 onChange={(e) => setGuess(e.target.value)}
               />
             </label>
+            <TypeKana value={guess} change={setGuess} />
             <div className="row">
               <button
                 className="primary"

@@ -173,6 +173,28 @@ const lessonLinks = [
   ...(Platform.OS === "web"
     ? ([
         {
+          href: "/studio?tool=journal",
+          title: "Writing journal",
+          detail:
+            "Japanese diary notebook prompts typing hiragana katakana keyboard composition",
+          icon: BookOpen,
+        },
+      ] as const)
+    : []),
+  ...(Platform.OS === "web"
+    ? ([
+        {
+          href: "/studio?tool=speak",
+          title: "Roleplay",
+          detail:
+            "Cultural notes polite casual dialogue voice recorder Japanese conversation shadowing speaking roleplay",
+          icon: BookOpen,
+        },
+      ] as const)
+    : []),
+  ...(Platform.OS === "web"
+    ? ([
+        {
           href: "/studio?tool=reader",
           title: "Reading & subtitles",
           detail:

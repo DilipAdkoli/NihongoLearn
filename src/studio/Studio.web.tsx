@@ -9,7 +9,24 @@ import { Exams } from "./Exams";
 import { Planner } from "./Planner";
 import { Conjugation } from "./Conjugation";
 import { Reader } from "./Reader";
+import { Roleplay } from "./Roleplay";
+import { Journal } from "./Journal";
 const tools = [
+  {
+    id: "journal",
+    label: "Writing journal",
+    symbol: "記",
+    summary:
+      "Use prompts, convert romaji to kana and keep your drafts and revisions.",
+    View: Journal,
+  },
+  {
+    id: "speak",
+    label: "Roleplay",
+    symbol: "話",
+    summary: "Choose, type or record your replies in 17 everyday situations.",
+    View: Roleplay,
+  },
   {
     id: "reader",
     label: "Reading & subtitles",

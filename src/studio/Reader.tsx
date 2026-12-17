@@ -1,3 +1,4 @@
+import { TypeKana } from "./TypeKana";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { reading } from "../reading";
 import { glossaryEntries } from "../glossaryEntries";
@@ -636,6 +637,7 @@ function Passage({ book, mark, update, lexicon }: PassageProps) {
             Match the written transcript, including kanji. Punctuation, spacing
             and kana script are ignored.
           </small>
+          {dictation === undefined && <TypeKana value={guess} change={edit} />}
           {dictation === undefined ? (
             <div className="row">
               <button

@@ -20,8 +20,8 @@ const focusOptions: Record<string, [string, string]> = {
   Kana: ["Practice a kana row", "/hiragana-path"],
   Reading: ["Read a short passage", "/reading"],
   JLPT: ["Practice your exam band", "/studio?tool=exam"],
-  Speaking: ["Listen and repeat", "/repeat-phrases"],
-  Writing: ["Write from memory", "/write-japanese"],
+  Speaking: ["Practice a spoken reply", "/studio?tool=speak"],
+  Writing: ["Try a writing prompt", "/studio?tool=journal"],
   Kanji: ["Study a character", "/studio?tool=kanji"],
   Vocabulary: ["Practice your deck", "/studio?tool=decks"],
 };
