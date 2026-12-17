@@ -167,6 +167,7 @@ export function Decks() {
           >
             Practice deck
           </button>
+          <ToolLink tool="workshop">Build a lesson</ToolLink>
           {!!due.length && (
             <button onClick={() => setRound(due.slice(0, 20))}>
               Review now ({Math.min(20, due.length)})

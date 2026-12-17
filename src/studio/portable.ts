@@ -1,3 +1,4 @@
+import { packSchema } from "./packData.ts";
 import { z } from "zod";
 import { parseBackup } from "../backup.ts";
 import { bank } from "./examScoring.ts";
@@ -128,6 +129,7 @@ const tools = z
     ),
     entries: z.array(entry.refine((e) => !!e.id)),
     draft: entry,
+    packs: z.array(packSchema),
     voiceLog: z
       .array(
         z.object({ id: name, key: name, at: stamp, confident: z.boolean() }),
@@ -180,6 +182,7 @@ export function mergeTools(local: ToolData, incoming: ToolData): ToolData {
     chosen.voiceLog = mergeRows(local.voiceLog, incoming.voiceLog)
       .sort((a, b) => a.at - b.at)
       .slice(-250);
+  if (incoming.packs) chosen.packs = mergeRows(local.packs, incoming.packs);
   if (incoming.cards) chosen.cards = mergeRows(local.cards, incoming.cards);
   if (incoming.books) chosen.books = mergeRows(local.books, incoming.books);
   if (incoming.entries)

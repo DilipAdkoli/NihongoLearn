@@ -14,11 +14,13 @@ type Round = {
   prior: Score[];
   deadline?: number;
 };
-function Quiz({
+export function Quiz({
+  exitLabel = "All challenges",
   round,
   close,
   repeat,
 }: {
+  exitLabel?: string;
   round: Round;
   close: () => void;
   repeat: (items: Exercise[]) => void;
@@ -78,7 +80,7 @@ function Quiz({
               Practice misses
             </button>
           )}
-          <button onClick={close}>All challenges</button>
+          <button onClick={close}>{exitLabel}</button>
           <button
             onClick={() =>
               download(
@@ -142,7 +144,9 @@ function Quiz({
       <p className="jp" lang="ja">
         {item.stem}
       </p>
-      {item.id.startsWith("culture:") && <Voice text={item.stem} />}
+      {(item.id.startsWith("culture:") || item.id.startsWith("pack:")) && (
+        <Voice text={item.stem} />
+      )}
       <h3>{item.prompt}</h3>
       <div className="choices">
         {options.map((o) => (

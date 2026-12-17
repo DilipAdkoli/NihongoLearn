@@ -5,6 +5,12 @@
 **Work branch:** `codex/nihongolearn`
 **Release branch:** `main` (older, do not assume it has branch features)
 
+## Create and exchange Japanese lessons (December 18)
+
+- Lesson builder can turn a deck into a practice quiz or take a teacher’s own examples, prompts, distractors, explanations and credits. The editor supports revisions, retries, lesson-only JSON exchange and local backup. Strict schemas reject duplicate questions, ambiguous choices, unexpected fields and invalid versions. The exported lesson excludes learning history.
+- Changed src/studio/{Workshop,packData,Challenges,Decks,Studio.web,catalog,insights,portable,Transfer}, tests/packData.test.ts and README.md. npm ci on current dependencies, typecheck, 122 tests, format and export passed. Chromium at 390px rejected duplicate distractors, saved a corrected lesson, retried a miss, downloaded a pack, removed it, imported it, reloaded and saved a second revision. No public sharing server is involved. Review the answers in imported or generated lessons for accuracy before use.
+- Next, make the browser journeys reproducible in the repo and connect quick dictionary lookup across screens. The previous commit aecc6ca passed both GitHub checks and Vercel. An earlier Windows launcher check on a8767eb timed out after web checks passed.
+
 ## Pronunciation, timing and local speech support (December 18)
 
 - Added 25 bundled words and dialogue replies, adjustable playback and a mora guide that separates long vowels, ん and small っ. The learner can record and replay an example, compare estimated relative pitch and volume curves, inspect clip duration and quiet gaps, and log self-confidence. Recordings are discarded. The last 250 ratings can travel in the browser backup. Optional, explicitly started transcription requires on-device Japanese recognition and never falls back to a remote speech service.

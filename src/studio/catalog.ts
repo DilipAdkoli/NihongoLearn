@@ -126,6 +126,15 @@ export const catalog = [
       "image OCR camera Japanese photo signs translation scan vertical text",
   },
   {
+    id: "workshop",
+    label: "Lesson builder",
+    symbol: "作",
+    summary:
+      "Write a quiz or turn a deck into a lesson to share with a study partner.",
+    keywords:
+      "author classroom workshop create teacher group partner course shared quiz assignment file JSON",
+  },
+  {
     id: "backup",
     label: "Browser backup",
     symbol: "保",
