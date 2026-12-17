@@ -173,6 +173,17 @@ const lessonLinks = [
   ...(Platform.OS === "web"
     ? ([
         {
+          href: "/studio?tool=backup",
+          title: "Browser backup",
+          detail:
+            "Transfer data import export progress history backup restore cross-device study",
+          icon: BookOpen,
+        },
+      ] as const)
+    : []),
+  ...(Platform.OS === "web"
+    ? ([
+        {
           href: "/studio?tool=journal",
           title: "Writing journal",
           detail:
@@ -1550,6 +1561,21 @@ export function Settings() {
               </View>
             </View>
           </View>
+          {Platform.OS === "web" && (
+            <View style={[s.row, s.rule]}>
+              <HardDrive size={22} color={themeColor(green)} />
+              <View style={s.grow}>
+                <Text style={s.rowTitle}>Study tools and progress</Text>
+                <Text style={s.detail}>
+                  Move answers, cards, writing, notes and tests to another
+                  browser. The progress-only options below exclude study tools.
+                </Text>
+                <Link href="/studio?tool=backup" style={s.rowTitle}>
+                  Open browser backup ›
+                </Link>
+              </View>
+            </View>
+          )}
           <View style={[s.row, s.rule]}>
             <HardDrive size={22} color={themeColor(green)} />
             <View style={s.grow}>

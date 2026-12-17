@@ -5,6 +5,12 @@
 **Work branch:** `codex/nihongolearn`
 **Release branch:** `main` (older, do not assume it has branch features)
 
+## Portable browser backups (December 17)
+
+- Settings and Tools open Browser backup. Downloads include lesson answers plus decks, kanji notes, profile, test history and in-progress test, books, captions, reading positions, journal and draft. Plain JSON is private. No media, microphone clips or tutor sessions are exported. The older progress-only Settings format remains compatible.
+- Files include package*.json for Zod, src/LibraryScreens.tsx, src/studio/{Studio.web,Transfer,portable}, tests/portable.test.ts. Incoming data is validated before a preview and an explicit merge. Local entries win conflicts by ID. Test history is capped at 30. Tool writes are rolled back on quota errors. Existing core progress merges are idempotent and may be retried after a quota failure.
+- npm ci, typecheck, 106 tests, formatting and web export passed. Playwright populated a disposable browser with answers, cards, writing, exams and imported texts. Exported a file, cleared that sandbox, rejected an invalid file, merged twice, reloaded and checked counts and a saved journal entry. No account or automatic sync. Next, build an offline grammar finder and optional device model tutor, and simplify tool discovery.
+
 ## Roleplay, romaji typing and a private writing journal (December 17)
 
 - Roleplay covers 17 situations and 49 turns. Learners can select an answer, type and compare against a model, or record and self-assess. Bundled reply clips are reused where available. New replies use device speech and include kana, etiquette and usage notes. Recordings expire when leaving a turn. Speech quality is self-assessed.

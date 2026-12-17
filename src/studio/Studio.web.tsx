@@ -11,7 +11,16 @@ import { Conjugation } from "./Conjugation";
 import { Reader } from "./Reader";
 import { Roleplay } from "./Roleplay";
 import { Journal } from "./Journal";
+import { Transfer } from "./Transfer";
 const tools = [
+  {
+    id: "backup",
+    label: "Browser backup",
+    symbol: "保",
+    summary:
+      "Move progress, decks, writing, reading notes and tests between browsers.",
+    View: Transfer,
+  },
   {
     id: "journal",
     label: "Writing journal",
