@@ -3,7 +3,7 @@ import { createThemedStyles, useThemeColor } from "../src/theme";
 import { glossaryEntries } from "../src/glossaryEntries";
 import { Link } from "expo-router";
 import { useState } from "react";
-import { Pressable, Text, TextInput, View } from "react-native";
+import { Platform, Pressable, Text, TextInput, View } from "react-native";
 import { playClip } from "../src/audio";
 import { JapaneseText } from "../src/JapaneseText";
 import {
@@ -78,6 +78,11 @@ export default function Dictionary() {
             Recall saved words
           </Link>
         </View>
+      )}
+      {Platform.OS === "web" && (
+        <Link href="/studio?tool=words" style={s.back}>
+          Open the full word dictionary ›
+        </Link>
       )}
       <PassageLookup
         onLookup={(word) => {

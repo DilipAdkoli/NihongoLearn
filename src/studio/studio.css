@@ -295,3 +295,84 @@
     transition: none !important;
   }
 }
+
+.nl .tool {
+  text-decoration: none;
+  min-height: 175px;
+  transition: transform 0.15s;
+}
+.nl .tool:hover {
+  border-color: var(--accent);
+  transform: translateY(-2px);
+}
+.nl .seal {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 12px;
+  font-size: 25px;
+  background: var(--tint);
+  color: var(--accent);
+}
+.nl .tool:nth-child(3n + 2) .seal {
+  background: var(--warn);
+  color: var(--clay);
+}
+.nl .ink {
+  width: min(100%, 280px);
+  align-self: center;
+  aspect-ratio: 1;
+  touch-action: none;
+  border-radius: 10px;
+  background: var(--muted);
+  outline: 1px solid var(--line);
+}
+.nl .writing {
+  stroke-dasharray: 1;
+  animation: inkStroke 0.55s linear;
+}
+@keyframes inkStroke {
+  from {
+    stroke-dashoffset: 1;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+.nl .glyphs {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(48px, 1fr));
+  gap: 5px;
+}
+.nl .glyphs button {
+  font-size: 23px;
+  padding: 6px;
+}
+.nl .glyphs .known:not([aria-pressed="true"]) {
+  background: var(--tint);
+}
+.nl .glyphs .again:not([aria-pressed="true"]) {
+  background: var(--warn);
+}
+.nl .pair {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+  margin: 8px 0;
+}
+.nl .pair button {
+  overflow-wrap: anywhere;
+}
+.nl .pair button[lang="ja"] {
+  font-size: 20px;
+}
+.nl details[open] > summary {
+  margin-bottom: 13px;
+}
+.nl details[open] > div {
+  margin-top: 9px;
+}
+.nl details.panel:not([open]) {
+  display: block;
+}

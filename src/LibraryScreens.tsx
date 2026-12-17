@@ -19,6 +19,7 @@ import {
   ChevronRight,
   CircleHelp,
   ExternalLink,
+  LibraryBig,
   HardDrive,
   RotateCcw,
   Sprout,
@@ -169,6 +170,36 @@ function KanaChart({
 }
 
 const lessonLinks = [
+  ...(Platform.OS === "web"
+    ? ([
+        {
+          href: "/studio",
+          title: "Study tools",
+          detail: "Explore practice and study tools",
+          icon: LibraryBig,
+        },
+        {
+          href: "/studio?tool=kanji",
+          title: "Kanji explorer",
+          detail:
+            "Kanji strokes, animation, tracing, meanings and readings by grade or JLPT level",
+          icon: BookOpen,
+        },
+        {
+          href: "/studio?tool=words",
+          title: "Word dictionary",
+          detail: "Search word readings and English meanings",
+          icon: BookOpen,
+        },
+        {
+          href: "/studio?tool=decks",
+          title: "My decks",
+          detail:
+            "Custom flashcards, imports, matching pairs, true or false and listening",
+          icon: BookOpen,
+        },
+      ] as const)
+    : []),
   {
     href: "/getting-started",
     title: "Choose a study path",
@@ -531,6 +562,15 @@ export function Learn() {
         maxLength={100}
         style={s.search}
       />
+      {Platform.OS === "web" && !searching && (
+        <View style={s.featureFooter}>
+          <Action label="Study tools" onPress={() => router.push("/studio")} />
+          <Action
+            label="My decks"
+            onPress={() => router.push("/studio?tool=decks")}
+          />
+        </View>
+      )}
       {showParticles && <ParticleClinic key={particle} retryId={particle} />}
       {!searching && (
         <View style={s.feature}>
@@ -546,6 +586,12 @@ export function Learn() {
             familiar kanji words.
           </Text>
           <View style={s.featureFooter}>
+            {Platform.OS === "web" && (
+              <Action
+                label="Kanji explorer"
+                onPress={() => router.push("/studio?tool=kanji")}
+              />
+            )}
             <Action label="First kanji" onPress={() => router.push("/kanji")} />
             <Action
               label="Read kanji"

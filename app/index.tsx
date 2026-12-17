@@ -12,6 +12,7 @@ import {
   type LucideIcon,
 } from "lucide-react-native";
 import {
+  Platform,
   Image,
   Pressable,
   Text,
@@ -219,6 +220,22 @@ export default function Home() {
           />
         </View>
       </View>
+      {Platform.OS === "web" && (
+        <View style={s.shortcuts}>
+          <Link style={s.pathLink} href="/studio">
+            Study tools ›
+          </Link>
+          <Link style={s.pathLink} href="/studio?tool=kanji">
+            Kanji explorer ›
+          </Link>
+          <Link style={s.pathLink} href="/studio?tool=words">
+            Dictionary ›
+          </Link>
+          <Link style={s.pathLink} href="/studio?tool=decks">
+            My decks ›
+          </Link>
+        </View>
+      )}
       {!!due.length && (
         <View style={s.reviewCard}>
           <View style={s.reviewCopy}>
@@ -371,6 +388,7 @@ export default function Home() {
   );
 }
 const useStyles = createThemedStyles({
+  shortcuts: { flexDirection: "row", gap: 16, flexWrap: "wrap", marginTop: 16 },
   headerActions: {
     flexDirection: "row",
     alignItems: "center",

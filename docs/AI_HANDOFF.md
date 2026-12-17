@@ -5,6 +5,14 @@
 **Work branch:** `codex/nihongolearn`
 **Release branch:** `main` (older, do not assume it has branch features)
 
+## Offline reference, handwriting and decks (December 17)
+
+- Verified d4524ad3 on the Vercel branch alias. /learn, /mistakes and /offline-assets.json each returned HTTP 200.
+- The new web Tools tab includes kanji and word search, animated stroke guides, a handwriting pad, a character map and mnemonics. Web startup/export extracts 2,387 kanji and diagrams and 28,185 word readings from pinned kanji-data and KanjiVG packages. See README and in-app sources for data terms.
+- My decks includes manual editing, TSV import/export, kana and glossary collections, FSRS reviews, six practice modes, timed rounds and mistake retries. Custom cards and notes use separate local storage. Automatic handwriting feedback compares start/end points and stroke count only. Japanese speech depends on available voices.
+- Changed app layout, Overview, Dictionary, Learn, app/studio.tsx, src/studio, tests/studioCards.test.ts, build scripts, package files, .gitignore and README. npm ci, typecheck, 94 tests, formatting, and web export with 345 offline assets passed. Chromium exercised the drawing pad, saving a word, deck import/reload, choice and matching rounds at phone width and desktop navigation.
+- Next: timed JLPT-style practice, listening support, study reports and backup coverage for browser tools.
+
 ## Browser routing and particle corrections (December 17)
 
 - The previous preview served / but returned HTTP 404 for a fresh /learn visit. vercel.json sends single-segment Expo routes to the app shell. The web UI now uses themed, touch-sized forms in Learn and Dictionary.

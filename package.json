@@ -6,6 +6,8 @@
   "scripts": {
     "start": "expo start",
     "android": "expo run:android",
+    "preweb": "node scripts/prepare-reference.mjs",
+    "preexport:web": "node scripts/prepare-reference.mjs",
     "web": "expo start --web",
     "preview:web": "node dist/serve.mjs",
     "typecheck": "tsc --noEmit",
@@ -43,8 +45,10 @@
     "ts-fsrs": "6.0.0"
   },
   "devDependencies": {
+    "@madcat/kanjivg": "5.0.0",
     "@types/node": "^24.19.2",
     "@types/react": "~19.3.0",
+    "kanji-data": "1.1.0",
     "prettier": "^3.10.1",
     "typescript": "~6.0.3"
   },

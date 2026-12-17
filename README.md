@@ -34,6 +34,12 @@ To try a prebuilt copy, download `NihongoLearn-web` from **Artifacts** on the la
 
 The Android test APK workflow builds an ARM64 APK with the JavaScript and audio bundled. Sign in to GitHub and download `NihongoLearn-test-arm64` from **Artifacts** on a successful run. Unzip it, transfer `app-release.apk` to the phone, and open it on the phone. The APK uses the test signing key. New builds also include `SHA256SUMS.txt` with the APK’s checksum and `BUILD.txt` with the source commit. [Android test APK runs](https://github.com/DilipAdkoli/NihongoLearn/actions/workflows/android-apk.yml)
 
+## Browser reference and practice
+
+Open **Tools** to explore stroke order, browse kanji by grade or approximate JLPT band, look up word senses, make decks, and practice saved cards. Use **My decks** to import tab-separated Japanese, reading and English fields. The reading is optional for two-column imports. Browser speech uses available Japanese voices.
+
+The web build filters and reformats JMdict/EDICT and KANJIDIC2 via kanjiapi.dev and kanji-data. Dictionary data © James William Breen and the Electronic Dictionary Research and Development Group is distributed under [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). See [EDRDG terms](https://www.edrdg.org/edrdg/licence.html), [JMdict documentation](https://www.edrdg.org/wiki/index.php/JMdict-EDICT_Dictionary_Project), [KANJIDIC documentation](https://www.edrdg.org/wiki/index.php/KANJIDIC_Project) and [kanji-data](https://github.com/sepTN/kanji-data). Study bands use Jonathan Waller’s JLPT Resources via kanji-data. Stroke paths extracted from [KanjiVG](https://kanjivg.tagaini.net/) © Ulrich Apel via @madcat/kanjivg are distributed under [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/). Adapted data retains these respective terms including attribution and share-alike for redistribution and commercial use. The exported reference directory includes the MIT notice and KanjiVG license.
+
 ## Current build
 
 Search Learn by lesson title, topic, or kana. Search by grammar pattern, vocabulary spelling or meaning, dialogue phrase, or text from a reading or listening passage.

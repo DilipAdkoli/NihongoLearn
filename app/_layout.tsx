@@ -1,6 +1,6 @@
 import "../src/studio/styles";
 import { createThemedStyles, useThemeColor } from "../src/theme";
-import { Slot, router, usePathname } from "expo-router";
+import { Slot, router, usePathname, useLocalSearchParams } from "expo-router";
 import { useFonts } from "expo-font";
 import { StatusBar } from "expo-status-bar";
 import { useEffect } from "react";
@@ -16,6 +16,7 @@ import {
   type LucideIcon,
 } from "lucide-react-native";
 import {
+  Platform,
   Pressable,
   ScrollView,
   Text,
@@ -37,6 +38,9 @@ const offlineLabels = {
 const tabs = [
   { path: "/", name: "Overview", icon: House },
   { path: "/learn", name: "Learn", icon: BookOpen },
+  ...(Platform.OS === "web"
+    ? [{ path: "/studio", name: "Tools", icon: LibraryBig } as const]
+    : []),
   { path: "/review", name: "Review", icon: RotateCcw },
   { path: "/progress", name: "Progress", icon: ChartNoAxesColumn },
   { path: "/settings", name: "Settings", icon: Settings2 },
@@ -131,6 +135,7 @@ function Frame() {
   const themeColor = useThemeColor();
   const { darkMode } = useStudy().data;
   const path = usePathname();
+  const { tool } = useLocalSearchParams<{ tool?: string }>();
   const { width } = useWindowDimensions();
   const wide = width >= 960;
   const session = path === "/session";
@@ -191,7 +196,7 @@ function Frame() {
             <Slot />
           ) : (
             <ScrollView
-              key={path}
+              key={path === "/studio" ? path + (tool ?? "") : path}
               keyboardShouldPersistTaps="handled"
               style={{ flex: 1 }}
               contentContainerStyle={s.scroll}
