@@ -1,3 +1,4 @@
+import { useLocalSearchParams } from "expo-router";
 import { TypeKana } from "./TypeKana";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { reading } from "../reading";
@@ -112,6 +113,12 @@ function Comprehension({ item }: { item: Quiz }) {
 export function Reader() {
   const [books, saveBooks, bookError] = useStored<Book[]>("books", []);
   const [current, select] = useStored("book", shelf[0].id);
+  const { band } = useLocalSearchParams<{ band?: string }>();
+  useEffect(() => {
+    if (!band) return;
+    const entry = shelf.find((b) => b.id.startsWith("exam:" + band + ":"));
+    if (entry && !current.startsWith("exam:" + band + ":")) select(entry.id);
+  }, [band]);
   const [marks, saveMarks, markError] = useStored<Record<string, Bookmark>>(
     "bookmarks",
     {},

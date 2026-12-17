@@ -16,6 +16,15 @@ export const catalog = [
     keywords: "grammar explain questions corrections AI tutor",
   },
   {
+    id: "path",
+    label: "Level paths",
+    symbol: "道",
+    summary:
+      "Learn 25 sentence patterns and 100 vocabulary cards in five sample bands.",
+    keywords:
+      "N5 N4 N3 N2 N1 practice JLPT tracks Japanese course grammar words build sentence lessons vocabulary certificate",
+  },
+  {
     id: "exam",
     label: "JLPT practice",
     symbol: "試",

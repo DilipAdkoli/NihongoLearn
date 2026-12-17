@@ -1,9 +1,15 @@
 # NihongoLearn — AI development handoff
 
-**Last updated:** 2026-12-17 (Asia/Kolkata)
+**Last updated:** 2026-12-18 (Asia/Kolkata)
 **Repository:** DilipAdkoli/NihongoLearn
 **Work branch:** `codex/nihongolearn`
 **Release branch:** `main` (older, do not assume it has branch features)
+
+## Guided study paths for N5–N1 (December 18)
+
+- Added 25 short sample units, five per practice band. Each has four word cards, a usage note, a sentence with a reading, building from chunks and typed reproduction. Band-specific reading, kanji and practice links use the same selected band. Paths connect to Goals and exam reports. Latest answers update the 41-item checklist per band and a printable or downloadable personal study record. This is a draft learning aid, not certification or a complete JLPT syllabus.
+- Changed src/studio/{Guided,tracks,Exams,Planner,Reader,Studio.web,catalog,insights,studio.css}, tests/tracks.test.ts and this handoff. npm ci verified for this lockfile. TypeScript, 112 tests, formatting and web export passed. Playwright at phone width checked N5 sentence building, a typing mistake, changing units, N2 vocabulary, N1 record and a jump to the corresponding reading. Rechecked Sensei and paths after the workspace resumed.
+- Next, add optional reminder export, offline navigation checks and a review surface for any missed study-tool questions that the classic journal omits. The original English and Japanese content still needs independent review.
 
 ## Culture, daily quests and timed practice (December 17)
 

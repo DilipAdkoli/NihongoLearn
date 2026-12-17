@@ -19,7 +19,7 @@ const focusOptions: Record<string, [string, string]> = {
   Travel: ["Continue the travel path", "/travel-path"],
   Kana: ["Practice a kana row", "/hiragana-path"],
   Reading: ["Read a short passage", "/reading"],
-  JLPT: ["Practice your exam band", "/studio?tool=exam"],
+  JLPT: ["Continue your practice band", "/studio?tool=path"],
   Speaking: ["Practice a spoken reply", "/studio?tool=speak"],
   Writing: ["Try a writing prompt", "/studio?tool=journal"],
   Kanji: ["Study a character", "/studio?tool=kanji"],

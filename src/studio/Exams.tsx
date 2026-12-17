@@ -356,6 +356,11 @@ export function Exams() {
             >
               Back to tests
             </button>
+            {recommended && (
+              <ToolLink tool="path" params={{ band: recommended }}>
+                Learn {recommended} patterns
+              </ToolLink>
+            )}
             <button
               onClick={() => download(reportText, "nihongo-practice.txt")}
             >
@@ -483,6 +488,9 @@ export function Exams() {
       </div>
       <div className="panel">
         <h2>{activeLevel} study plan</h2>
+        <ToolLink tool="path" params={{ band: activeLevel }}>
+          Learn {activeLevel} words and patterns
+        </ToolLink>
         <label>
           Target date
           <input

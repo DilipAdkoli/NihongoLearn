@@ -16,7 +16,9 @@ import { Sensei } from "./Sensei";
 import { catalog } from "./catalog";
 import { useState } from "react";
 import { Challenges } from "./Challenges";
+import { Guided } from "./Guided";
 const views = {
+  path: Guided,
   challenges: Challenges,
   sensei: Sensei,
   backup: Transfer,

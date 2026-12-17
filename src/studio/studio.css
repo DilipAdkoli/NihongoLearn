@@ -481,3 +481,20 @@
   border: 1px solid var(--line);
   vertical-align: top;
 }
+
+.nl .achievement {
+  padding: clamp(20px, 6vw, 70px);
+  align-items: center;
+  text-align: center;
+  gap: 22px;
+  outline: 1px solid var(--accent);
+  outline-offset: -8px;
+}
+.nl .achievement .row {
+  justify-content: center;
+}
+.nl .achievement .seal {
+  font-size: 28px;
+  color: var(--clay);
+  border: 2px solid currentColor;
+}
