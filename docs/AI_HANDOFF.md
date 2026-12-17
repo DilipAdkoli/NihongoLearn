@@ -5,6 +5,12 @@
 **Work branch:** `codex/nihongolearn`
 **Release branch:** `main` (older, do not assume it has branch features)
 
+## Read short stories with a daily word and topic quizzes (December 18)
+
+- Story library adds 12 original four-line stories, line translations, 72 context cards and 84 comprehension and missing-word exercises. All stories open in Reading & subtitles, including dictionary annotations and dictation. Matching prompt IDs let a correct answer in the reader resolve a story miss. A local-date rotation covers each word once per 72 days. The topic URL tracks story navigation across reloads.
+- Changed src/studio/{Stories,stories,Reader,Studio.web,catalog,insights,retryItems}, tests/stories.test.ts, scripts/check-web.mjs, scripts/browser/stories.mjs and README.md. npm ci on the current lockfile, typecheck, 133 tests, format and export passed. Chromium tested a gaming story, a wrong answer, the six-card round, furigana view, corrected comprehension, saving a word, and returning to all topics after reload. Tests verify 204 review IDs, choices, cloze reconstruction and rotation. Text and translations are drafts awaiting human review.
+- Next, organize navigation and home shortcuts, run all journeys on the final export and verify Vercel and GitHub. Both GitHub checks and Vercel passed for d9ce119.
+
 ## Find unfamiliar kanji by drawing or components (December 18)
 
 - Kanji explorer now accepts drawn queries, compares normalized strokes in order, and offers up to twelve candidate characters. A one-stroke tolerance can recover near misses. Picking a candidate shows its readings, guide and words. A separate filter intersects examples for 38 common components. Trace feedback now checks points along each stroke as well as endpoints. Neither drawings nor raw strokes are stored or uploaded.

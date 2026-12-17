@@ -35,6 +35,7 @@ const categories: Record<string, string> = {
   verb: "Conjugation",
   dictation: "Dictation",
   story: "Stories",
+  context: "Stories",
 };
 export const activities: Record<string, string> = {
   Hiragana: "/hiragana-path",
@@ -45,7 +46,7 @@ export const activities: Record<string, string> = {
   Conjugation: "/studio?tool=forms",
   Vocabulary: "/vocabulary",
   Reading: "/reading",
-  Stories: "/studio?tool=reader",
+  Stories: "/studio?tool=stories",
   Dictation: "/studio?tool=reader",
   Listening: "/passage-listening",
   Writing: "/writing",

@@ -83,6 +83,15 @@ export const catalog = [
       "flashcards import export spaced repetition matching listening pairs",
   },
   {
+    id: "stories",
+    label: "Story library",
+    symbol: "物",
+    summary:
+      "Read 12 short stories, learn a daily word and fill in missing words.",
+    keywords:
+      "gaming manga anime music sports songs coding programming technology college campus work travel trains shopping festivals cooking interest packs comprehension story vocabulary",
+  },
+  {
     id: "reader",
     label: "Reading & subtitles",
     symbol: "読",

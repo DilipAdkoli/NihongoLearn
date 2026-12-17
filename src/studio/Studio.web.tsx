@@ -20,9 +20,11 @@ import { Guided } from "./Guided";
 import { Revision } from "./Revision";
 import { Scan } from "./Scan";
 import { Pronunciation } from "./Pronunciation";
+import { Stories } from "./Stories";
 import { Memory } from "./Memory";
 import { Workshop } from "./Workshop";
 const views = {
+  stories: Stories,
   retention: Memory,
   workshop: Workshop,
   voice: Pronunciation,

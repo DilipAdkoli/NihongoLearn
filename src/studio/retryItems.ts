@@ -1,3 +1,4 @@
+import { stories } from "./stories.ts";
 import { packExercises, type Pack } from "./packData.ts";
 import { lastTries, clean, type Card } from "./cards.ts";
 import { units } from "./tracks.ts";
@@ -32,7 +33,7 @@ export type Candidate = Retry & {
   due: number;
 };
 export const studioId =
-  /^(?:lex|character|verb|unit|roleplay|exam|story|culture|script-card|dictation|custom|pack):/;
+  /^(?:lex|character|verb|unit|roleplay|exam|story|culture|script-card|dictation|custom|pack|context):/;
 function addText(
   map: Map<string, Retry>,
   id: string,
@@ -117,6 +118,19 @@ function makeIndex() {
       map.set(id, { ...item, id });
       addText(map, q.id, q.passage!, q.level + " reading");
     }
+  }
+  for (const s of stories) {
+    addText(map, s.book.id, s.lines.map(([line]) => line).join("\n"), s.title);
+    for (const q of [...s.gaps, s.check]) map.set(q.id, q);
+    for (const c of s.cards)
+      map.set(c.id, {
+        id: c.id,
+        prompt: c.back,
+        stem: s.topic,
+        answer: c.front,
+        kana: c.reading,
+        feedback: c.note ?? "",
+      });
   }
   for (const t of reading)
     addText(map, t.id, t.passage.standardJapanese, t.title);

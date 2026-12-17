@@ -1,4 +1,5 @@
 import { useLocalSearchParams } from "expo-router";
+import { stories, storyWords } from "./stories";
 import { TypeKana } from "./TypeKana";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { reading } from "../reading";
@@ -34,6 +35,7 @@ const shelf: Book[] = [
     cues: parseDocument(r.passage.standardJapanese),
     translation: r.passage.english,
   })),
+  ...stories.map((story) => story.book),
   ...questions
     .filter((q) => q.section === "Reading")
     .map((q, i) => ({
@@ -50,6 +52,9 @@ type Quiz = {
   feedback: string;
 };
 function exercises(book: Book): Quiz[] {
+  const story = stories.find((s) => s.book.id === book.id);
+  if (story)
+    return [{ ...story.check, choices: shuffled(story.check.choices) }];
   const r = reading.find((v) => v.id === book.id);
   if (r)
     return r.lessons.map((l) => ({
@@ -113,7 +118,14 @@ function Comprehension({ item }: { item: Quiz }) {
 export function Reader() {
   const [books, saveBooks, bookError] = useStored<Book[]>("books", []);
   const [current, select] = useStored("book", shelf[0].id);
-  const { band } = useLocalSearchParams<{ band?: string }>();
+  const { band, topic } = useLocalSearchParams<{
+    band?: string;
+    topic?: string;
+  }>();
+  useEffect(() => {
+    const pick = stories.find((s) => s.id === topic);
+    if (pick) select(pick.book.id);
+  }, [topic]);
   useEffect(() => {
     if (!band) return;
     const entry = shelf.find((b) => b.id.startsWith("exam:" + band + ":"));
@@ -128,7 +140,10 @@ export function Reader() {
   const [issue, warn] = useState("");
   const [confirm, setConfirm] = useState(false);
   const [words, status] = useData<Word[]>("words");
-  const index = useMemo(() => wordIndex(glossaryEntries, words ?? []), [words]);
+  const index = useMemo(
+    () => wordIndex([...glossaryEntries, ...storyWords], words ?? []),
+    [words],
+  );
   const book = [...books, ...shelf].find((b) => b.id === current) ?? shelf[0];
   const mark = marks[book.id] ?? { index: 0, notes: "", completed: false };
   const questions = useMemo(() => exercises(book), [book.id]);
@@ -199,7 +214,16 @@ export function Reader() {
             </optgroup>
           </select>
         </label>
-        <ToolLink tool="scan">Scan a photo</ToolLink>
+        <div className="row">
+          <ToolLink tool="scan">Scan a photo</ToolLink>
+          {stories.some((s) => s.book.id === book.id) ? (
+            <ToolLink tool="stories" params={{ topic: book.id.slice(6) }}>
+              Story vocabulary and quiz
+            </ToolLink>
+          ) : (
+            <ToolLink tool="stories">Browse short stories</ToolLink>
+          )}
+        </div>
         <details ref={upload}>
           <summary>Add text or subtitles</summary>
           <div className="stack">
