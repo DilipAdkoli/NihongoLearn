@@ -527,3 +527,14 @@ a.study-timer {
     gap: 3px;
   }
 }
+
+.nl canvas.scan {
+  width: 100%;
+  max-height: 340px;
+  object-fit: contain;
+  background: var(--muted);
+  border-radius: 10px;
+}
+.nl [hidden] {
+  display: none !important;
+}

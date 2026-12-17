@@ -108,6 +108,15 @@ export const catalog = [
       "culture register keigo signs daily weekly quests sprint timed challenges phrases restaurant work",
   },
   {
+    id: "scan",
+    symbol: "写",
+    label: "Scan Japanese",
+    summary:
+      "Extract printed text from a photo, correct it and open it in the reader.",
+    keywords:
+      "image OCR camera Japanese photo signs translation scan vertical text",
+  },
+  {
     id: "backup",
     label: "Browser backup",
     symbol: "保",

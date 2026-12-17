@@ -5,6 +5,12 @@
 **Work branch:** `codex/nihongolearn`
 **Release branch:** `main` (older, do not assume it has branch features)
 
+## Japanese photo reader with on-device OCR (December 18)
+
+- Scan Japanese supports a local image or mobile camera file, crop and rotation, horizontal blocks, a single line, scattered text and vertical Japanese. Review and edit the result before sending plain text to your bookshelf or dictionary. The page does not upload or persist the image. OCR uses same-origin Tesseract.js and Japanese models, loaded only when requested and cached after a successful first scan. The service worker skips the optional runtime on initial install.
+- Changed package*.json, scripts/prepare-reference.mjs, public/service-worker.js, src/studio/{Scan,scanning,Reader,Studio.web,catalog,studio.css}, tests/scanning.test.ts and README.md. Included notices for OCR and the keyboard and schema libraries. npm ci, typecheck, 118 tests, formatting and web export passed. Headless Chromium recognized 日本語を勉強します in horizontal and vertical printed test images, opened the result in Reader and scanned horizontally again offline without sending an image. The engine logged warnings about unrecognized legacy training parameters. Real-world camera conditions and handwriting remain unverified.
+- Next, improve pronunciation and listening feedback, add shareable practice material and retain repeatable browser regression checks. Keep the branch preview protected and the main branch unchanged.
+
 ## Focus timer, optional calendar reminders and browser guide (December 18)
 
 - Personal plan now has a cross-page focus timer with pause, resume, five-minute breaks and a header link. A downloadable iCalendar file lets learners add a daily or weekday study event on their chosen calendar. The timer remains local to the current browser and is excluded from backups. No calendar is modified by the app.

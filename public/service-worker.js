@@ -14,7 +14,9 @@ self.addEventListener("install", (event) => {
         throw new Error("Offline asset list changed during install");
       const cache = await caches.open(activeCache);
       await cache.addAll(
-        catalog.assets.map((path) => new URL(path, self.registration.scope)),
+        catalog.assets
+          .filter((path) => !path.startsWith("reference/ocr-"))
+          .map((path) => new URL(path, self.registration.scope)),
       );
     })(),
   );
@@ -115,7 +117,23 @@ self.addEventListener("fetch", (event) => {
     (async () => {
       const cache = await caches.open(activeCache);
       const cached = await findAsset(cache, request);
-      if (!cached) return fetch(request);
+      if (!cached) {
+        const response = await fetch(request);
+        if (
+          url.pathname.startsWith("/reference/ocr-") &&
+          !url.search &&
+          response.status === 200 &&
+          !response.redirected &&
+          !response.headers.get("content-type")?.includes("text/html")
+        ) {
+          try {
+            await cache.put(request, response.clone());
+          } catch {
+            /* Remain usable online if storage is full. */
+          }
+        }
+        return response;
+      }
       const range = request.headers.get("Range");
       return range && url.pathname.endsWith(".mp3")
         ? audioRange(cached, range)

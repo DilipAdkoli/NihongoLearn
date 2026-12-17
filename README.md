@@ -48,9 +48,12 @@ The current browser build is on [the development branch](https://github.com/Dili
 | Listen and speak | Roleplay | Choose, type or record replies in 17 situations. Self-assess speech. Recording needs microphone permission on a secure page. |
 | Read | Reading & subtitles | Open 26 guided texts or import your own text and subtitles. Pair with local media, loop captions, look up words and save sentences. Readings are suggestions. |
 | Write | Writing journal | Use prompts, convert romaji into kana, check basic patterns, keep revisions and export your entries. |
+| Read a photo | Scan Japanese | Choose a photo, crop and rotate it, run local Japanese OCR and correct the result before saving text. |
 | Move to another device | Browser backup | Save a private JSON file, inspect it on the destination and merge it there. The separate progress export in Settings excludes study-tool data. |
 
 Imported material, decks, writing and scores are stored in the current browser. Back up before clearing site data. The JSON is unencrypted and can contain personal writing. Media files, recordings, AI chat and running timers are excluded. Reopen your own media files after reloading. Keyboard conversion uses [WanaKana](https://github.com/WaniKani/WanaKana).
+
+The first scan requires a connection for the recognition runtime and Japanese language data. The service worker caches the files the device uses. The browser never uploads the photo. OCR uses [Tesseract.js](https://github.com/naptha/tesseract.js) with Japanese and vertical Japanese models via @tesseract.js-data. See [trained data](https://github.com/tesseract-ocr/tessdata_fast) and [Apache 2.0](https://www.apache.org/licenses/LICENSE-2.0). The web export contains license notices in the reference directory.
 
 ## Browser reference and practice
 

@@ -18,7 +18,9 @@ import { useState } from "react";
 import { Challenges } from "./Challenges";
 import { Guided } from "./Guided";
 import { Revision } from "./Revision";
+import { Scan } from "./Scan";
 const views = {
+  scan: Scan,
   revision: Revision,
   path: Guided,
   challenges: Challenges,

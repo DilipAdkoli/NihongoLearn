@@ -106,3 +106,37 @@ console.log(
   vocabulary.length,
   "word readings.",
 );
+
+// Serve OCR from the app's origin. The service worker caches just the runtime
+// variant and language that a learner explicitly uses.
+const ocr = output + "/ocr-v7";
+await mkdir(ocr, { recursive: true });
+for (const name of [
+  "tesseract.min.js",
+  "worker.min.js",
+  "tesseract.min.js.LICENSE.txt",
+  "worker.min.js.LICENSE.txt",
+]) {
+  await copyFile("node_modules/tesseract.js/dist/" + name, ocr + "/" + name);
+}
+for (const variant of ["", "-simd", "-relaxedsimd"]) {
+  const name = "tesseract-core" + variant + "-lstm.wasm.js";
+  await copyFile("node_modules/tesseract.js-core/" + name, ocr + "/" + name);
+}
+for (const language of ["jpn", "jpn_vert"]) {
+  const file = language + ".traineddata.gz";
+  await copyFile(
+    "node_modules/@tesseract.js-data/" + language + "/4.0.0_best_int/" + file,
+    ocr + "/" + file,
+  );
+}
+await copyFile("node_modules/tesseract.js/LICENSE.md", ocr + "/license.txt");
+await copyFile(
+  "node_modules/tesseract.js-core/LICENSE",
+  ocr + "/core-license.txt",
+);
+await copyFile(
+  "node_modules/wanakana/LICENSE",
+  output + "/wanakana-license.txt",
+);
+await copyFile("node_modules/zod/LICENSE", output + "/zod-license.txt");

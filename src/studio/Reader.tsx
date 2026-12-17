@@ -199,6 +199,7 @@ export function Reader() {
             </optgroup>
           </select>
         </label>
+        <ToolLink tool="scan">Scan a photo</ToolLink>
         <details ref={upload}>
           <summary>Add text or subtitles</summary>
           <div className="stack">
