@@ -83,11 +83,91 @@ export const particleClinic = [
     "と joins the two nouns in the list.",
     "particle:animals",
   ],
+  [
+    "私＿学生です。",
+    "As for me, I’m a student. Mark the topic.",
+    "は",
+    "は introduces what the sentence is about. Read it as wa.",
+    "particle:topic",
+  ],
+  [
+    "だれ＿来ましたか。",
+    "Who came? Mark the unknown subject.",
+    "が",
+    "が marks the subject when you ask who did something.",
+    "particle:subject",
+  ],
+  [
+    "東京＿ようこそ。",
+    "Welcome to Tokyo.",
+    "へ",
+    "へ points toward a destination. As a particle it sounds like e.",
+    "particle:welcome",
+  ],
+  [
+    "私＿行きます。",
+    "I am going too.",
+    "も",
+    "も adds the speaker to the people who are going.",
+    "particle:also",
+  ],
+  [
+    "授業は九時＿です。",
+    "Class starts at nine. Mark the starting point.",
+    "から",
+    "から marks the starting time.",
+    "particle:from",
+  ],
+  [
+    "図書館は六時＿です。",
+    "The library is open until six.",
+    "まで",
+    "まで marks the endpoint in time.",
+    "particle:until",
+  ],
+  [
+    "学生です＿。",
+    "Are you a student? Complete a polite question.",
+    "か",
+    "か turns a polite statement into a question.",
+    "particle:question",
+  ],
+  [
+    "姉は私＿背が高いです。",
+    "My older sister is taller than me.",
+    "より",
+    "より follows the person you are comparing against.",
+    "particle:comparison",
+  ],
 ] as const;
 
-export const particleOptions = ["で", "に", "を", "の", "と"] as const;
+export const particleOptions = [
+  "で",
+  "に",
+  "を",
+  "の",
+  "と",
+  "は",
+  "が",
+  "へ",
+  "も",
+  "から",
+  "まで",
+  "か",
+  "より",
+] as const;
 
 const romanized: Record<string, string> = {
+  wa: "は",
+  ha: "は",
+  ga: "が",
+  e: "へ",
+  he: "へ",
+  mo: "も",
+  kara: "から",
+  made: "まで",
+  ka: "か",
+  yori: "より",
   de: "で",
   ni: "に",
   wo: "を",
@@ -102,5 +182,27 @@ export function readParticle(input: string) {
     ? romanized[normalized]
     : normalized;
 }
+
+export const particleJournal = {
+  skill: "Particles",
+  href: "/learn",
+  groups: [
+    {
+      lessons: particleClinic.map(([prompt, title, answer, feedback, key]) => ({
+        id: key.slice("particle:".length),
+        title,
+        prompt,
+        answer,
+        feedback,
+        explanation: feedback,
+        stem: prompt,
+        japanese: prompt.replace("＿", answer),
+        english: title,
+        choices: particleOptions,
+        retry: { pathname: "/learn", params: { particle: key } } as const,
+      })),
+    },
+  ],
+} as const;
 
 export const particleIds = particleClinic.map((question) => question[4]);

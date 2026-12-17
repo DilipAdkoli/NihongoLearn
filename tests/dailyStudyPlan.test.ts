@@ -170,3 +170,15 @@ test("focus uses the lowest latest score across distinct known questions and cle
   attempts.push(answer("beginner-check:writing-water-permission", false, 10));
   assert.deepEqual(plan({ attempts })[0].action, { href: "/write-japanese" });
 });
+
+test("particle recall is counted in the daily plan and advance forecast", () => {
+  const queues = {
+    ...noReviews,
+    particles: [{ dueAt: now }, { dueAt: now + 1 }],
+  };
+  assert.deepEqual(reviewForecast(queues, now), {
+    dueNow: 1,
+    dueNext24Hours: 1,
+  });
+  assert.deepEqual(plan({}, queues)[0].action, { href: "/review" });
+});

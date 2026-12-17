@@ -59,6 +59,7 @@ type Queue = readonly { dueAt: number }[];
 export type PlanQueues = {
   kana: readonly { id: string; dueAt: number }[];
   vocabulary: Queue;
+  particles?: Queue;
   saved: Queue;
 };
 
@@ -77,6 +78,16 @@ function dueReviews(
     .filter((card) => card.dueAt <= now)
     .sort((a, b) => a.dueAt - b.dueAt);
   const candidates: { firstDue: number; item: PlanItem }[] = [];
+  const particles = queues.particles?.filter((card) => card.dueAt <= now) ?? [];
+  if (particles.length)
+    candidates.push({
+      firstDue: Math.min(...particles.map((card) => card.dueAt)),
+      item: {
+        title: "Review particles",
+        reason: `${particles.length} ${particles.length === 1 ? "sentence is" : "sentences are"} ready for typed recall.`,
+        action: { href: "/review" },
+      },
+    });
   if (kana.length)
     candidates.push({
       firstDue: kana[0].dueAt,
@@ -118,7 +129,12 @@ export function reviewForecast(queues: PlanQueues, now: number) {
   const nextDay = now + 24 * 60 * 60 * 1000;
   let dueNow = 0;
   let dueNext24Hours = 0;
-  for (const queue of [queues.kana, queues.vocabulary, queues.saved]) {
+  for (const queue of [
+    queues.kana,
+    queues.vocabulary,
+    queues.saved,
+    queues.particles ?? [],
+  ]) {
     for (const card of queue) {
       if (card.dueAt <= now) dueNow++;
       else if (card.dueAt <= nextDay) dueNext24Hours++;

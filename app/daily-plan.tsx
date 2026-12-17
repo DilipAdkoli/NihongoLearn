@@ -1,5 +1,7 @@
 import { Link } from "expo-router";
-import { Text, View, Pressable } from "react-native";
+import { particleIds } from "../src/particlePrompts";
+import { reviewQueue } from "../src/review";
+import { Platform, Text, View, Pressable } from "react-native";
 import { dailyGoalProgress } from "../src/dailyGoal";
 import {
   dailyStudyPlan,
@@ -23,6 +25,7 @@ export default function DailyPlan() {
   const { queue, now } = useReviewQueue(data);
   const queues = {
     kana: queue,
+    particles: Platform.OS === "web" ? reviewQueue(data, particleIds, now) : [],
     vocabulary: vocabularyReviewQueue(data, vocabularyWordIds, now),
     saved: savedWordRecallQueue(data, glossaryEntries, now),
   };

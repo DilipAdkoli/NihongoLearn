@@ -1,0 +1,5 @@
+{
+  "rewrites": [
+    { "source": "/:route([a-zA-Z0-9-]+)", "destination": "/index.html" }
+  ]
+}

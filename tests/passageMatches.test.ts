@@ -38,3 +38,21 @@ test("matched verb forms open their available dictionary entry", () => {
   );
   assert.deepEqual(passageMatches("行った", ["飲む"]), []);
 });
+
+test("lookup links kana-only inflections and prefers an exact dictionary spelling", () => {
+  assert.deepEqual(
+    passageMatches("のみました。べんきょうして、ねる。", [
+      "飲む",
+      "勉強する",
+      "寝る",
+    ]),
+    [
+      { surface: "のみました", spelling: "飲む" },
+      { surface: "べんきょうして", spelling: "勉強する" },
+      { surface: "ねる", spelling: "寝る" },
+    ],
+  );
+  assert.deepEqual(passageMatches("かえる", ["帰る", "かえる"]), [
+    { surface: "かえる", spelling: "かえる" },
+  ]);
+});

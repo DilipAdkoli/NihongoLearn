@@ -1,3 +1,4 @@
+import { particleJournal } from "./particlePrompts";
 import { beginnerCheck, beginnerCheckCourse } from "./beginnerCheck";
 import { datePractice } from "./calendar";
 import { counterPractice } from "./counters";
@@ -15,6 +16,7 @@ import { writingTasks } from "./writing";
 // Add the other everyday lessons so their mistakes can be explained as well.
 export const journalCourses = {
   ...reviewCourses,
+  particle: particleJournal,
   [beginnerCheckCourse]: {
     skill: "Placement",
     href: "/beginner-check",

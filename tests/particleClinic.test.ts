@@ -25,7 +25,8 @@ test("typed answers accept Japanese IME and common romanizations", () => {
     ["o", "を"],
     ["に", "に"],
     ["to", "と"],
-    ["ka", "ka"],
+    ["ka", "か"],
+    ["zzz", "zzz"],
   ]) {
     assert.equal(readParticle(input), expected);
   }
@@ -69,4 +70,44 @@ test("recognition unlocks particle recall and typed recall schedules its next re
     at: at + 1,
   });
   assert.ok(reviewQueue(data, particleIds, at + 1)[0].dueAt > at + 1);
+});
+
+import { mistakeJournal } from "../src/mistakeJournal.ts";
+import { particleJournal } from "../src/particlePrompts.ts";
+
+test("particle mistakes include a sentence-specific retry and clear after correction", () => {
+  const miss = {
+    id: "a",
+    kanaId: particleIds[1],
+    mode: "recognition" as const,
+    at: 1,
+    answer: "で",
+    correct: false,
+  };
+  const course = { particle: particleJournal };
+  const [entry] = mistakeJournal([miss], course);
+  assert.equal(entry.correctAnswer, "に");
+  assert.deepEqual(entry.href, {
+    pathname: "/learn",
+    params: { particle: miss.kanaId },
+  });
+  assert.equal(
+    mistakeJournal(
+      [
+        miss,
+        {
+          ...miss,
+          id: "b",
+          at: 2,
+          mode: "recall",
+          answer: "に",
+          correct: true,
+        },
+      ],
+      course,
+    ).length,
+    0,
+  );
+  assert.equal(readParticle("Wa"), "は");
+  assert.equal(readParticle("e"), "へ");
 });

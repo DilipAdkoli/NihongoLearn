@@ -1,3 +1,4 @@
+import "../src/studio/styles";
 import { createThemedStyles, useThemeColor } from "../src/theme";
 import { Slot, router, usePathname } from "expo-router";
 import { useFonts } from "expo-font";

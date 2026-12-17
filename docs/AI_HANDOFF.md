@@ -1,9 +1,16 @@
 # NihongoLearn — AI development handoff
 
-**Last updated:** 2026-12-08 (Asia/Kolkata)
+**Last updated:** 2026-12-17 (Asia/Kolkata)
 **Repository:** DilipAdkoli/NihongoLearn
 **Work branch:** `codex/nihongolearn`
 **Release branch:** `main` (older, do not assume it has branch features)
+
+## Browser routing and particle corrections (December 17)
+
+- The previous preview served / but returned HTTP 404 for a fresh /learn visit. vercel.json sends single-segment Expo routes to the app shell. The web UI now uses themed, touch-sized forms in Learn and Dictionary.
+- Expanded particle practice to 20 prompts, wired individual retries to the mistake journal, and included due particles in the daily plan, forecast, and Progress. Kana-only inflected forms resolve to the same lesson entries.
+- Changed app/_layout.tsx, app/daily-plan.tsx, src/studio styles, LibraryScreens, particle components and data, passage lookup, dailyStudyPlan, journal course and mapping, plus regression tests.
+- npm ci, typecheck, 93 tests, format check and web export passed. A 390px browser opened a correction, cleared it with typed recall, and looked up のみました. Next verify deep links on Vercel and add the larger kanji reference.
 
 ## Persistent particle review and inflected passage lookup (December 8)
 

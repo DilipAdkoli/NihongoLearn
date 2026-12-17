@@ -1,6 +1,7 @@
 import ParticleClinic from "./ParticleClinic";
 import { createThemedStyles, useThemeColor } from "./theme";
-import { Link, router, type Href } from "expo-router";
+import { particleOptions } from "./particlePrompts";
+import { Link, router, useLocalSearchParams, type Href } from "expo-router";
 import { useRef, useState } from "react";
 import {
   Linking,
@@ -491,10 +492,11 @@ export function Learn() {
   const [query, setQuery] = useState("");
   const terms = normalizeLessonSearch(query).split(/\s+/).filter(Boolean);
   const searching = terms.length > 0;
+  const { particle } = useLocalSearchParams<{ particle?: string }>();
   const showParticles =
     Platform.OS === "web" &&
     terms.every((term) =>
-      "particle practice grammar sentences typed recall で に を の と".includes(
+      `particles practice grammar sentences typed recall ${particleOptions.join(" ")}`.includes(
         term,
       ),
     );
@@ -529,7 +531,7 @@ export function Learn() {
         maxLength={100}
         style={s.search}
       />
-      {showParticles && <ParticleClinic />}
+      {showParticles && <ParticleClinic key={particle} retryId={particle} />}
       {!searching && (
         <View style={s.feature}>
           <View style={s.iconLabel}>
@@ -1019,6 +1021,9 @@ export function Progress() {
   const themeColor = useThemeColor();
   const { data } = useStudy();
   const studied = kana.filter((item) => data.seen.includes(item.id)).length;
+  const particleAttempts = data.attempts.filter((a) =>
+    a.kanaId.startsWith("particle:"),
+  );
   const grammarAttempts = data.attempts.filter((a) =>
     a.kanaId.startsWith("grammar:"),
   );
@@ -1135,6 +1140,9 @@ export function Progress() {
           attempts={kanaAttempts.filter((a) => a.mode === "listening")}
         />
       </View>
+      {!!particleAttempts.length && (
+        <Score label="Particles" attempts={particleAttempts} />
+      )}
       {!!grammarAttempts.length && (
         <Score label="Grammar" attempts={grammarAttempts} />
       )}

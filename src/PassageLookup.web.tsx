@@ -1,3 +1,4 @@
+import { useStudy } from "./study";
 import { useState } from "react";
 import { glossaryEntries } from "./glossaryEntries";
 import { passageMatches } from "./passageMatches";
@@ -8,20 +9,13 @@ export default function PassageLookup({
 }: {
   onLookup: (word: string) => void;
 }) {
+  const { data } = useStudy();
   const [passage, setPassage] = useState("");
   const [matches, setMatches] = useState<ReturnType<
     typeof passageMatches
   > | null>(null);
   return (
-    <details
-      style={{
-        fontFamily: "system-ui",
-        padding: 14,
-        background: "#f6faf7",
-        color: "#203730",
-        borderRadius: 12,
-      }}
-    >
+    <details className="nl panel" data-dark={data.darkMode}>
       <summary style={{ cursor: "pointer" }}>
         Read your own Japanese text
       </summary>
@@ -33,7 +27,7 @@ export default function PassageLookup({
       >
         <label style={{ display: "block", margin: "12px 0" }}>
           Paste up to 2,000 characters. Find glossary words and common forms of
-          nine beginner verbs.
+          nine beginner verbs in kana or kanji.
           <textarea
             lang="ja"
             style={{

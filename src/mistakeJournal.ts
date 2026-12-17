@@ -6,7 +6,7 @@ import type { Attempt } from "./storage.types";
 type JournalCourse = {
   skill: string;
   href: Href;
-  groups: readonly { lessons: readonly ChoiceLesson[] }[];
+  groups: readonly { lessons: readonly (ChoiceLesson & { retry?: Href })[] }[];
 };
 
 export type MistakeEntry = {
@@ -43,7 +43,7 @@ export function mistakeJournal(
           kind: "lesson",
           lesson,
           skill,
-          href,
+          href: lesson.retry ?? href,
         });
       }
     }

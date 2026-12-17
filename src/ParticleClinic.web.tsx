@@ -12,7 +12,9 @@ import type { Attempt } from "./storage.types";
 
 export default function ParticleClinic({
   reviewTime,
+  retryId,
 }: {
+  retryId?: string;
   reviewTime?: number;
 }) {
   const { data, answer: recordAnswer } = useStudy();
@@ -23,11 +25,14 @@ export default function ParticleClinic({
   const cards = review ? reviewQueue(data, particleIds, reviewTime) : [];
   const due = cards.filter((card) => card.dueAt <= (reviewTime ?? 0));
 
-  const [queue, setQueue] = useState<number[]>([]);
+  const retryIndex = particleIds.findIndex((id) => id === retryId);
+  const [queue, setQueue] = useState<number[]>(
+    retryIndex >= 0 ? [retryIndex] : [],
+  );
   const [index, setIndex] = useState(0);
   const [answer, setAnswer] = useState("");
   const [missed, setMissed] = useState<number[]>([]);
-  const [typed, setTyped] = useState(review);
+  const [typed, setTyped] = useState(review || retryIndex >= 0);
   const [draft, setDraft] = useState("");
   const question = particleClinic[queue[index]];
 
@@ -40,7 +45,7 @@ export default function ParticleClinic({
   }
 
   async function choose(value: string) {
-    if (answer || saving.current) return;
+    if (answer || saving.current || !value) return;
     saving.current = true;
     setSaveFailed(false);
     const attempt = pending.current ?? {
@@ -61,23 +66,16 @@ export default function ParticleClinic({
       saving.current = false;
     }
     pending.current = null;
-    value = attempt.answer;
-    setAnswer(value);
-    if (value !== question[2]) setMissed([...missed, queue[index]]);
+    setAnswer(attempt.answer);
+    if (!attempt.correct) setMissed([...missed, queue[index]]);
   }
 
   if (review && !cards.length && !queue.length) return null;
   return (
     <section
-      aria-label="Particle practice"
-      style={{
-        padding: 18,
-        border: "1px solid #80998c",
-        borderRadius: 14,
-        fontFamily: "system-ui",
-        background: "#f6faf7",
-        color: "#203730",
-      }}
+      className="nl panel"
+      data-dark={data.darkMode}
+      aria-label={review ? "Particle review" : "Particle practice"}
     >
       <h2 style={{ marginTop: 0 }}>
         {review ? "Particle review" : "Particle practice"}
@@ -95,6 +93,11 @@ export default function ParticleClinic({
           <p>
             Question {index + 1} of {queue.length}
           </p>
+          <progress
+            max={queue.length}
+            value={index + (answer ? 1 : 0)}
+            aria-label="Round progress"
+          />
           <p lang="ja" style={{ fontSize: 24 }}>
             {question[0]}
           </p>
@@ -111,12 +114,14 @@ export default function ParticleClinic({
                 <input
                   value={draft}
                   onChange={(event) => setDraft(event.target.value)}
-                  disabled={!!answer}
+                  disabled={!!answer || saveFailed}
                   autoComplete="off"
                   maxLength={12}
                 />
               </label>
-              <button disabled={!!answer || !draft.trim()}>Check answer</button>
+              <button disabled={!!answer || saveFailed || !draft.trim()}>
+                Check answer
+              </button>
             </form>
           ) : (
             <div aria-label="Choose the missing particle" role="group">
@@ -124,7 +129,7 @@ export default function ParticleClinic({
                 <button
                   key={value}
                   lang="ja"
-                  disabled={!!answer}
+                  disabled={!!answer || saveFailed}
                   onClick={() => choose(value)}
                   style={{
                     minWidth: 44,
@@ -170,7 +175,7 @@ export default function ParticleClinic({
                 ? due.length
                   ? `${due.length} sentences are ready for typed recall.`
                   : `Next particle review: ${new Date(cards[0].dueAt).toLocaleString()}.`
-                : "Choose the missing particle in 12 everyday sentences. Use the English meaning as a clue."}
+                : `Choose the missing particle in ${particleClinic.length} everyday sentences. Use the English meaning as a clue.`}
           </p>
           {!review && (
             <label style={{ display: "block", marginBottom: 12 }}>
@@ -181,6 +186,9 @@ export default function ParticleClinic({
               />{" "}
               Type answers from memory
             </label>
+          )}
+          {retryIndex >= 0 && (
+            <a href="/mistakes">Back to the mistake journal</a>
           )}
           {missed.length > 0 && (
             <button onClick={() => start(missed)}>
