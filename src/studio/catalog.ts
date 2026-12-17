@@ -82,6 +82,15 @@ export const catalog = [
       "furigana Japanese annotated stories listening video audio captions subtitles immersion dictation",
   },
   {
+    id: "voice",
+    label: "Pronunciation",
+    symbol: "声",
+    summary:
+      "Follow mora beats, record yourself and compare timing and relative pitch.",
+    keywords:
+      "morae pronunciation rhythm voice recording microphone sound tempo speaking transcript shadowing audio",
+  },
+  {
     id: "speak",
     label: "Roleplay",
     symbol: "話",

@@ -45,6 +45,7 @@ The current browser build is on [the development branch](https://github.com/Dili
 | Review | Review mistakes and Challenges | Redo missed prompts and scheduled typed recall. Resume daily and weekly sets or try the one-minute sprint. Study 24 culture and etiquette questions. |
 | Ask a grammar question | Sensei | Search 77 examples offline and test your answer. The optional device model needs a compatible browser. The model may be unavailable or inaccurate and never awards scores. |
 | Form sentences | Conjugation | Look up forms of 84 verbs and adjectives, study exceptions and practice from memory. |
+| Pronunciation | Pronunciation | Follow mora timing, compare two pitch and volume traces, and keep a self-rating log across 25 phrases. Optional transcription needs a compatible on-device Japanese speech pack. |
 | Listen and speak | Roleplay | Choose, type or record replies in 17 situations. Self-assess speech. Recording needs microphone permission on a secure page. |
 | Read | Reading & subtitles | Open 26 guided texts or import your own text and subtitles. Pair with local media, loop captions, look up words and save sentences. Readings are suggestions. |
 | Write | Writing journal | Use prompts, convert romaji into kana, check basic patterns, keep revisions and export your entries. |

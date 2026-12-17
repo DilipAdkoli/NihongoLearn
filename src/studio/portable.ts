@@ -128,6 +128,11 @@ const tools = z
     ),
     entries: z.array(entry.refine((e) => !!e.id)),
     draft: entry,
+    voiceLog: z
+      .array(
+        z.object({ id: name, key: name, at: stamp, confident: z.boolean() }),
+      )
+      .max(250),
   })
   .partial()
   .strict();
@@ -171,6 +176,10 @@ export function mergeTools(local: ToolData, incoming: ToolData): ToolData {
     !local.paper
   )
     chosen.paper = null;
+  if (incoming.voiceLog)
+    chosen.voiceLog = mergeRows(local.voiceLog, incoming.voiceLog)
+      .sort((a, b) => a.at - b.at)
+      .slice(-250);
   if (incoming.cards) chosen.cards = mergeRows(local.cards, incoming.cards);
   if (incoming.books) chosen.books = mergeRows(local.books, incoming.books);
   if (incoming.entries)

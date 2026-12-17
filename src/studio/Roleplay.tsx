@@ -7,7 +7,7 @@ import { TypeKana } from "./TypeKana";
 import { lastTries, shuffled } from "./cards";
 import { scenarios, type Turn, matchesModel, replyDiff } from "./scenarios";
 import { useRecorder, useSpeech, download } from "./browser";
-import { AddCard, Voice } from "./ui";
+import { ToolLink, AddCard, Voice } from "./ui";
 
 const audio = new Map<string, number>(
   dialogueGroups.flatMap((g) =>
@@ -284,6 +284,7 @@ export function Roleplay() {
     return (
       <section className="panel">
         <h2>Practice a conversation</h2>
+        <ToolLink tool="voice">Practice rhythm and pronunciation</ToolLink>
         <label>
           Situation
           <select value={scene} onChange={(e) => select(e.target.value)}>

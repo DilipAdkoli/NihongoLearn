@@ -27,6 +27,7 @@ function Summary({
     ["imported texts", studio.books?.length ?? 0],
     ["reading positions", Object.keys(studio.bookmarks ?? {}).length],
     ["journal entries", studio.entries?.length ?? 0],
+    ["speaking ratings", studio.voiceLog?.length ?? 0],
     ["saved tests", studio.papers?.length ?? 0],
   ];
   return (

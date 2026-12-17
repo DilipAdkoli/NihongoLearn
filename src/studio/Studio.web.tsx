@@ -19,7 +19,9 @@ import { Challenges } from "./Challenges";
 import { Guided } from "./Guided";
 import { Revision } from "./Revision";
 import { Scan } from "./Scan";
+import { Pronunciation } from "./Pronunciation";
 const views = {
+  voice: Pronunciation,
   scan: Scan,
   revision: Revision,
   path: Guided,

@@ -5,6 +5,12 @@
 **Work branch:** `codex/nihongolearn`
 **Release branch:** `main` (older, do not assume it has branch features)
 
+## Pronunciation, timing and local speech support (December 18)
+
+- Added 25 bundled words and dialogue replies, adjustable playback and a mora guide that separates long vowels, ん and small っ. The learner can record and replay an example, compare estimated relative pitch and volume curves, inspect clip duration and quiet gaps, and log self-confidence. Recordings are discarded. The last 250 ratings can travel in the browser backup. Optional, explicitly started transcription requires on-device Japanese recognition and never falls back to a remote speech service.
+- Changed src/studio/{Pronunciation,Transcribe,soundAnalysis,Roleplay,portable,Transfer,Studio.web,catalog,studio.css}, tests/soundAnalysis.test.ts and README.md. npm ci on current dependencies, typecheck, 120 tests, format and export passed. Chromium checked two and three mora examples, slow playback, recording with a synthetic microphone, both graphs and saved self-ratings after reload. A generated 200 Hz test with a known quiet gap checked the estimator. This is visual feedback, not an accent or pronunciation score. Physical microphones and genuine Japanese speech-pack availability remain unverified.
+- Next, add study partners’ ability to build and exchange practice packs without accounts, then run and document the combined browser regression checks.
+
 ## Japanese photo reader with on-device OCR (December 18)
 
 - Scan Japanese supports a local image or mobile camera file, crop and rotation, horizontal blocks, a single line, scattered text and vertical Japanese. Review and edit the result before sending plain text to your bookshelf or dictionary. The page does not upload or persist the image. OCR uses same-origin Tesseract.js and Japanese models, loaded only when requested and cached after a successful first scan. The service worker skips the optional runtime on initial install.
