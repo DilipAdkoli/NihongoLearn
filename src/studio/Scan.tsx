@@ -135,9 +135,10 @@ export function Scan() {
           text when you’re ready.
         </p>
         <small>
-          The first scan downloads a recognition engine and language files.
-          Handwriting and decorative fonts may be unreliable.
+          The first scan downloads any missing recognition files. Handwriting
+          and decorative fonts may be unreliable.
         </small>
+        <ToolLink tool="offline">Prepare for offline scanning</ToolLink>
         <div className="grid">
           <label>
             Choose a photo

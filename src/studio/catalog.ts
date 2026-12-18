@@ -154,6 +154,15 @@ export const catalog = [
       "author classroom workshop create teacher group partner course shared quiz assignment file JSON",
   },
   {
+    id: "offline",
+    label: "Offline downloads",
+    symbol: "旅",
+    summary:
+      "Check saved lessons and audio, prepare the scanner for travel and update the app.",
+    keywords:
+      "cache storage downloads network install home screen PWA offline camera",
+  },
+  {
     id: "backup",
     label: "Browser backup",
     symbol: "保",

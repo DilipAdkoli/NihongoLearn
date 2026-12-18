@@ -21,5 +21,23 @@
       "type": "image/png",
       "purpose": "any"
     }
+  ],
+  "shortcuts": [
+    {
+      "name": "Today’s study plan",
+      "url": "/daily-plan"
+    },
+    {
+      "name": "Review answers",
+      "url": "/review"
+    },
+    {
+      "name": "Word dictionary",
+      "url": "/studio?tool=words"
+    },
+    {
+      "name": "Scan Japanese",
+      "url": "/studio?tool=scan"
+    }
   ]
 }

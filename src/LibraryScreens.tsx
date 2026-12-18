@@ -1499,6 +1499,9 @@ export function Settings() {
                 <Link href="/studio?tool=backup" style={s.rowTitle}>
                   Open browser backup ›
                 </Link>
+                <Link href="/studio?tool=offline" style={s.rowTitle}>
+                  Manage offline downloads ›
+                </Link>
               </View>
             </View>
           )}

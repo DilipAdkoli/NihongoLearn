@@ -5,6 +5,12 @@
 **Work branch:** `codex/nihongolearn`
 **Release branch:** `main` (older, do not assume it has branch features)
 
+## Prepare an offline browser before travelling (December 18)
+
+- Offline downloads is the twentieth browser tool. It checks the active app cache for lessons, dictionary data, 250 audio clips and stroke guides, checks for updates and offers advance downloads for the seven optional Japanese scanner files. Pause, resume or remove the optional files without touching study data. The worker carries matching versioned scanner files across updates. The install manifest now includes shortcuts to the daily plan, review, dictionary and scanner. The Settings screen and scanner link to the new tool.
+- Updated public/{manifest.webmanifest,service-worker.js}, src/LibraryScreens.tsx, src/studio/{Offline,offlineFiles,Scan,Studio.web,catalog,directory}, tests/offlineFiles.test.ts, scripts/check-web.mjs, scripts/browser/downloads.mjs and README.md. npm ci on this lockfile, typecheck, all 137 tests, formatting, export (358 catalog entries) and 25 Chromium journeys passed in two batches. Downloaded all seven files before scanning, recognized horizontal and vertical samples offline, removed the scanner download and reopened the saved text offline. An additional local upgrade check switched from the previous worker to this one and verified one saved scanner pack plus a journal draft survived. Both GitHub jobs and Vercel passed for the preceding commit a8678af.
+- The optional scanner is about 16 MB and cache capacity is browser-dependent. Home-screen installation, Japanese speech packs, camera conditions, actual model inference and a physical microphone still need device testing. New lessons and synthesized audio need human review. Next test the latest preview on a physical phone, expand reviewed level content, and add browser-engine coverage. Work is restricted to the web development preview. No scheduled or background changes have been configured.
+
 ## Filter study activities and pin favorites to Overview (December 18)
 
 - Added activity filters, favorites, home shortcuts, compact mobile rows and portable favorite lists. Fixed an intermittent dictionary issue where a delayed close event could clear a newly opened search. Changed app/index.tsx, src/studio/{directory,DirectoryView,HomeTools,HomeTools.web,Studio.web,QuickLookup.web,portable,Transfer,studio.css}, tests/directory.test.ts, scripts/check-web.mjs, scripts/browser/{directory,beginner,lookup,visual}.mjs and README.md.

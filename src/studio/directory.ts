@@ -4,7 +4,7 @@ export const sections = {
   Study: ["path", "sensei", "decks", "kanji", "words", "forms"],
   "Read & speak": ["stories", "reader", "scan", "voice", "speak", "journal"],
   Practice: ["challenges", "exam", "revision", "workshop"],
-  "My progress": ["plan", "retention", "backup"],
+  "My progress": ["plan", "retention", "backup", "offline"],
 } as const satisfies Record<string, readonly ToolId[]>;
 export const categories = Object.keys(sections) as (keyof typeof sections)[];
 export function favoriteTools(favorites: readonly string[]) {

@@ -22,8 +22,10 @@ import { Scan } from "./Scan";
 import { Pronunciation } from "./Pronunciation";
 import { Stories } from "./Stories";
 import { Memory } from "./Memory";
+import { Offline } from "./Offline";
 import { Workshop } from "./Workshop";
 const views = {
+  offline: Offline,
   stories: Stories,
   retention: Memory,
   workshop: Workshop,

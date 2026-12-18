@@ -18,11 +18,29 @@ self.addEventListener("install", (event) => {
           .filter((path) => !path.startsWith("reference/ocr-"))
           .map((path) => new URL(path, self.registration.scope)),
       );
+      // Carry forward optional scanner assets from the same versioned path.
+      // Low storage should never prevent the core lessons from installing.
+      for (const path of catalog.assets.filter((path) =>
+        path.startsWith("reference/ocr-"),
+      )) {
+        try {
+          const url = new URL(path, self.registration.scope);
+          for (const key of (await olderCaches()).reverse()) {
+            const prior = await caches.match(url, { cacheName: key });
+            if (prior) {
+              await cache.put(url, prior);
+              break;
+            }
+          }
+        } catch {}
+      }
     })(),
   );
 });
 
 self.addEventListener("message", (event) => {
+  if (event.data?.type === "current-cache")
+    event.ports[0]?.postMessage(activeCache);
   if (event.data?.type === "activate-update")
     event.waitUntil(self.skipWaiting());
 });
@@ -62,6 +80,7 @@ async function findAsset(cache, request) {
   const key = request.mode === "navigate" ? indexUrl : request;
   const cached = await cache.match(key, { ignoreSearch: true });
   if (cached || request.mode === "navigate") return cached;
+  if (new URL(request.url).pathname.startsWith("/reference/ocr-")) return;
   for (const name of (await olderCaches()).reverse()) {
     const previous = await caches.match(key, {
       cacheName: name,

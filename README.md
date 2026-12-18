@@ -49,17 +49,18 @@ The current browser build is on [the development branch](https://github.com/Dili
 | Form sentences | Conjugation | Look up forms of 84 verbs and adjectives, study exceptions and practice from memory. |
 | Pronunciation | Pronunciation | Follow mora timing, compare two pitch and volume traces, and keep a self-rating log across 25 phrases. Optional transcription needs a compatible on-device Japanese speech pack. |
 | Listen and speak | Roleplay | Choose, type or record replies in 17 situations. Self-assess speech. Recording needs microphone permission on a secure page. |
-| Read | Reading & subtitles | Open 26 guided texts or import your own text and subtitles. Pair with local media, loop captions, look up words and save sentences. Readings are suggestions. |
+| Read | Reading & subtitles | Open 38 guided texts, including the 12 short stories, or import your own text and subtitles. Pair with local media, loop captions, look up words and save sentences. Readings are suggestions. |
 | Write | Writing journal | Use prompts, convert romaji into kana, check basic patterns, keep revisions and export your entries. |
 | Read a photo | Scan Japanese | Choose a photo, crop and rotate it, run local Japanese OCR and correct the result before saving text. |
 | See what sticks | Memory report | Filter by skill and period, compare first and delayed answers, download a CSV and see FSRS estimates for the coming week. |
 | Read for fun | Story library | Try 12 short stories, 72 word cards, 84 comprehension and missing-word questions, dictation and a rotating word of the day. |
 | Teach a friend | Lesson builder | Create a quiz or convert a custom deck, check the answer key, download a lesson file and import shared lessons. |
+| Study on a trip | Offline downloads | Inspect saved audio, dictionary and kanji data. Download, resume or remove the optional scanner and check for updates. |
 | Move to another device | Browser backup | Save a private JSON file, inspect it on the destination and merge it there. The separate progress export in Settings excludes study-tool data. |
 
 Imported material, decks, writing and scores are stored in the current browser. Back up before clearing site data. The JSON is unencrypted and can contain personal writing. Media files, recordings, AI chat and running timers are excluded. Reopen your own media files after reloading. Keyboard conversion uses [WanaKana](https://github.com/WaniKani/WanaKana).
 
-The first scan requires a connection for the recognition runtime and Japanese language data. The service worker caches the files the device uses. The browser never uploads the photo. OCR uses [Tesseract.js](https://github.com/naptha/tesseract.js) with Japanese and vertical Japanese models via @tesseract.js-data. See [trained data](https://github.com/tesseract-ocr/tessdata_fast) and [Apache 2.0](https://www.apache.org/licenses/LICENSE-2.0). The web export contains license notices in the reference directory.
+Choose **Offline downloads** to check locally saved lessons and audio, look for updates or prepare horizontal and vertical Japanese scanning before leaving Wi-Fi. Without an advance download, the first scan in each orientation needs a connection for missing files. The service worker caches the files the device uses. The browser never uploads the photo. OCR uses [Tesseract.js](https://github.com/naptha/tesseract.js) with Japanese and vertical Japanese models via @tesseract.js-data. See [trained data](https://github.com/tesseract-ocr/tessdata_fast) and [Apache 2.0](https://www.apache.org/licenses/LICENSE-2.0). The web export contains license notices in the reference directory.
 
 ## Browser reference and practice
 
