@@ -1,3 +1,5 @@
+import { Coach } from "./Coach";
+import { WebTutor, erase, type Size } from "./localModel";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { Link } from "expo-router";
 import { useStudy } from "../study";
@@ -119,7 +121,7 @@ function Lesson({
     </section>
   );
 }
-type Page = "Find a lesson" | "My mistakes" | "Device AI";
+type Page = "Coach" | "Find a lesson" | "My mistakes" | "Device AI";
 type Source = { text: string; task: Task };
 export function Sensei() {
   const { data } = useStudy();
@@ -146,12 +148,15 @@ export function Sensei() {
   return (
     <div className="stack">
       <div className="row">
-        {(["Find a lesson", "My mistakes", "Device AI"] as const).map((t) => (
-          <button key={t} aria-pressed={tab === t} onClick={() => open(t)}>
-            {t}
-          </button>
-        ))}
+        {(["Find a lesson", "Coach", "My mistakes", "Device AI"] as const).map(
+          (t) => (
+            <button key={t} aria-pressed={tab === t} onClick={() => open(t)}>
+              {t}
+            </button>
+          ),
+        )}
       </div>
+      {tab === "Coach" && <Coach ask={(text) => ask(text, "Quiz me")} />}
       {tab === "Find a lesson" && (
         <>
           <section className="panel">
@@ -323,6 +328,12 @@ function DeviceTutor({
   weak: string;
   leave: () => void;
 }) {
+  const [local, selectLocal] = useState(false);
+  const [size, selectSize] = useState<Size>("Compact");
+  const [engine] = useState(() => new WebTutor());
+  const [erasing, setErasing] = useState(false);
+  const [removed, setRemoved] = useState("");
+  const supported = typeof navigator !== "undefined" && "gpu" in navigator;
   const [state, setState] = useState("checking");
   const [message, warn] = useState("");
   const [mode, select] = useState<Task>(source.task);
@@ -350,6 +361,7 @@ function DeviceTutor({
     void check();
     return () => {
       alive = false;
+      void engine.release();
       controller.current?.abort();
     };
   }, []);
@@ -364,7 +376,7 @@ function DeviceTutor({
     attach(false);
   }
   async function send() {
-    if (!api || pending || !question.trim()) return;
+    if ((!local && !api) || pending || !question.trim()) return;
     const ctrl = new AbortController();
     controller.current = ctrl;
     const prompt = makePrompt(
@@ -378,16 +390,21 @@ function DeviceTutor({
     busy(true);
     warn("");
     try {
-      const reply = await generate(api, prompt, ctrl.signal, update);
+      setRemoved("");
+      const reply = local
+        ? await engine.reply(size, prompt, ctrl.signal, update)
+        : await generate(api!, prompt, ctrl.signal, update);
       if (!ctrl.signal.aborted) {
         setHistory([...history, { prompt: question, reply }].slice(-10));
         edit("");
-        setState("available");
+        if (!local) setState("available");
       }
     } catch {
       if (!ctrl.signal.aborted)
         warn(
-          "The device model couldn’t answer. Try a shorter question or use offline lessons.",
+          local
+            ? "The downloaded tutor couldn’t start or answer. Check WebGPU support, storage, connection and available memory. Try Compact or offline practice."
+            : "The device model couldn’t answer. Try a shorter question or use offline lessons.",
         );
     } finally {
       if (controller.current === ctrl) {
@@ -401,12 +418,88 @@ function DeviceTutor({
     <section className="panel">
       <h2>Optional device tutor</h2>
       <p>
-        Uses your browser’s built-in language model. Answers can be inaccurate.
+        Choose a model that runs on this device. Answers can be inaccurate.
         Check them against the lessons. AI replies never change scores.
       </p>
-      {state === "checking" ? (
+      <div className="row">
+        {["Built-in model", "Open model"].map((title, i) => (
+          <button
+            key={title}
+            aria-pressed={local === !!i}
+            disabled={pending || erasing}
+            onClick={() => {
+              if (local !== !!i) {
+                void engine.release();
+                selectLocal(!!i);
+                setHistory([]);
+                setRemoved("");
+                warn("");
+              }
+            }}
+          >
+            {title}
+          </button>
+        ))}
+      </div>
+      {local && (
+        <>
+          <p>
+            WebLLM runs Qwen3 using WebGPU. Asking your first question downloads
+            model files from Hugging Face and MLC’s GitHub repository. Allow
+            several hundred MB to over 1 GB of data, plus working memory. Your
+            chat stays here.
+          </p>
+          <label>
+            Model size
+            <select
+              value={size}
+              disabled={pending || erasing}
+              onChange={(e) => {
+                void engine.release();
+                selectSize(e.target.value as Size);
+                setHistory([]);
+                warn("");
+                setRemoved("");
+              }}
+            >
+              <option value="Compact">Compact · Qwen3 0.6B</option>
+              <option value="Standard">Standard · Qwen3 1.7B</option>
+            </select>
+          </label>
+          <div className="row">
+            <button
+              disabled={pending || erasing}
+              onClick={async () => {
+                setErasing(true);
+                try {
+                  await engine.release();
+                  await erase(size);
+                  setRemoved("Removed cached model files.");
+                } catch {
+                  setRemoved("Couldn’t clear model files. Check site storage.");
+                } finally {
+                  setErasing(false);
+                }
+              }}
+            >
+              Remove saved model
+            </button>
+            <a href="/reference/llm-0.2.89/license.txt">WebLLM license</a>
+          </div>
+          {removed && <small role="status">{removed}</small>}
+        </>
+      )}
+      {local && !supported ? (
+        <>
+          <p>
+            This browser doesn’t expose WebGPU. Try another browser or use
+            offline practice.
+          </p>
+          <button onClick={leave}>Use offline lessons</button>
+        </>
+      ) : !local && state === "checking" ? (
         <p role="status">Checking this browser…</p>
-      ) : state === "unavailable" ? (
+      ) : !local && state === "unavailable" ? (
         <>
           <p role="status">
             This browser doesn’t offer a compatible Japanese model. The offline
@@ -504,7 +597,7 @@ function DeviceTutor({
                 Matching lessons · {refs.map((r) => r.title).join(", ")}
               </small>
             )}
-            {state !== "available" && (
+            {!local && state !== "available" && (
               <p>
                 Your browser may need a large model download and free disk
                 space. Start on Wi-Fi.
@@ -526,10 +619,17 @@ function DeviceTutor({
                   </button>
                 </>
               ) : (
-                <button disabled={!question.trim()} className="primary">
-                  {state === "available"
-                    ? "Ask on device"
-                    : "Load model and ask"}
+                <button
+                  disabled={!question.trim() || erasing}
+                  className="primary"
+                >
+                  {local
+                    ? engine.engine
+                      ? "Ask downloaded tutor"
+                      : "Load Qwen3 and ask"
+                    : state === "available"
+                      ? "Ask on device"
+                      : "Load model and ask"}
                 </button>
               )}
               <button type="button" onClick={clear}>

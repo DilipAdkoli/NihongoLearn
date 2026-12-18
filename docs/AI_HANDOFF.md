@@ -3,7 +3,13 @@
 **Last updated:** 2026-12-18 (Asia/Kolkata)
 **Repository:** DilipAdkoli/NihongoLearn
 **Work branch:** `codex/nihongolearn`
-**Release branch:** `main` (older, do not assume it has branch features)
+**Release branch:** `main` · check the production deployment against the commit before reporting a release
+
+## Prepare the browser release with a personalized practice coach and local tutor (December 18)
+
+- Sensei now builds five-question sets from repeated misses, delayed recall and new material. An editable prompt can carry the selected lesson evidence into on-device tutoring. Choose the built-in browser API or explicitly load Qwen3 via WebLLM on compatible devices. The optional runtime stays outside the initial offline download. Added homepage shortcuts, an account link in Settings, sentence credits during practice, another browser engine option and an offline dark-theme check for all 23 tools.
+- Changed src/studio/{Coach,coaching,localModel,Sensei,HomeTools.web,Practice,Revision,catalog}, src/LibraryScreens.tsx, public/service-worker.js, scripts/{prepare-reference,check-web}, browser tests, tests/coaching.test.ts, package files and README. npm ci, typecheck, all 143 tests, format and the 364-asset export passed. The full 30 Chromium journeys and five Firefox journeys passed before the last credit display and test isolation adjustment. Both WebKit cloud journeys passed after isolating the storage fixture from service worker interception. Repeating Chromium on the exact final build. All 250 exported MP3s decoded to non-silent audio. Both GitHub jobs and the Vercel preview passed on 774d8b4, including an enabled API response.
+- Model integration loaded the real local runtime and used a test double for inference. Actual model quality, native-speaker review and physical-device testing remain unverified. The lesson bands are estimates. Next verify the new preview, publish to the approved main branch, check the public site, exercise live storage using disposable test records and confirm the deployment hash. No recurring task was created.
 
 ## Opt-in accounts and private group quizzes (December 18)
 

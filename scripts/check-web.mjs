@@ -4,7 +4,7 @@ import { spawn } from "node:child_process";
 import { once } from "node:events";
 import fs from "node:fs";
 import { createServer } from "node:net";
-import { chromium } from "playwright";
+import { chromium, firefox, webkit } from "playwright";
 
 // Tests within a group can build on each other's study progress.
 const groups = [
@@ -24,6 +24,8 @@ const groups = [
   ["beginner"],
   ["downloads"],
   ["rooms"],
+  ["coach"],
+  ["catalog"],
   ["account"],
   ["course"],
 ];
@@ -49,6 +51,11 @@ const server = spawn(
 async function run(group) {
   const context = await browser.newContext({
     viewport: { width: 390, height: 844 },
+    // Do not let a service worker intercept the two tests that replace the
+    // hosted endpoint with the production handler and an in-memory store.
+    serviceWorkers: group.some((name) => name === "account" || name === "rooms")
+      ? "block"
+      : "allow",
   });
   try {
     const p = await context.newPage();
@@ -130,13 +137,21 @@ try {
     assert.equal(lesson.status, 200);
     assert.match(lesson.body, /register-offline.js/);
   }
-  browser = await chromium.launch({
-    executablePath: process.env.CHROMIUM_EXECUTABLE_PATH || undefined,
-    args: [
-      "--use-fake-device-for-media-stream",
-      "--use-fake-ui-for-media-stream",
-    ],
-  });
+  const engine = process.env.STUDY_BROWSER ?? "chromium";
+  assert.ok(["chromium", "firefox", "webkit"].includes(engine));
+  console.log("Engine · " + engine);
+  browser =
+    engine === "firefox"
+      ? await firefox.launch()
+      : engine === "webkit"
+        ? await webkit.launch()
+        : await chromium.launch({
+            executablePath: process.env.CHROMIUM_EXECUTABLE_PATH || undefined,
+            args: [
+              "--use-fake-device-for-media-stream",
+              "--use-fake-ui-for-media-stream",
+            ],
+          });
   const selected = groups.filter(
     (group) => !tasks.length || group.some((name) => tasks.includes(name)),
   );

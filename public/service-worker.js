@@ -15,13 +15,19 @@ self.addEventListener("install", (event) => {
       const cache = await caches.open(activeCache);
       await cache.addAll(
         catalog.assets
-          .filter((path) => !path.startsWith("reference/ocr-"))
+          .filter(
+            (path) =>
+              !path.startsWith("reference/ocr-") &&
+              !path.startsWith("reference/llm-"),
+          )
           .map((path) => new URL(path, self.registration.scope)),
       );
-      // Carry forward optional scanner assets from the same versioned path.
+      // Retain requested scanner and tutor runtime assets across compatible updates.
       // Low storage should never prevent the core lessons from installing.
-      for (const path of catalog.assets.filter((path) =>
-        path.startsWith("reference/ocr-"),
+      for (const path of catalog.assets.filter(
+        (path) =>
+          path.startsWith("reference/ocr-") ||
+          path.startsWith("reference/llm-"),
       )) {
         try {
           const url = new URL(path, self.registration.scope);
@@ -140,7 +146,8 @@ self.addEventListener("fetch", (event) => {
       if (!cached) {
         const response = await fetch(request);
         if (
-          url.pathname.startsWith("/reference/ocr-") &&
+          (url.pathname.startsWith("/reference/ocr-") ||
+            url.pathname.startsWith("/reference/llm-")) &&
           !url.search &&
           response.status === 200 &&
           !response.redirected &&

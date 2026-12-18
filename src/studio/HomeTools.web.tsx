@@ -8,7 +8,7 @@ export function HomeTools() {
   const pinned = favoriteTools(favorites);
   const shortcuts = pinned.length
     ? pinned.slice(0, 5)
-    : favoriteTools(["stories", "kanji", "words", "exam", "decks"]);
+    : favoriteTools(["course", "sensei", "words", "rooms", "account"]);
   return (
     <nav
       aria-label="Study shortcuts"

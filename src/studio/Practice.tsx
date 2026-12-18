@@ -11,6 +11,25 @@ import {
 } from "./cards";
 import { Voice } from "./ui";
 
+function SentenceSources({ items }: { items: Card[] }) {
+  const credits = [
+    ...new Set(
+      items.flatMap((c) => (c.note?.startsWith("Tatoeba #") ? [c.note] : [])),
+    ),
+  ];
+  if (!credits.length) return null;
+  return (
+    <details>
+      <summary>Sentence credits · Tatoeba</summary>
+      {credits.map((credit) => (
+        <p key={credit}>
+          <small>{credit}</small>
+        </p>
+      ))}
+      <a href="https://creativecommons.org/licenses/by/2.0/fr/">CC BY 2.0 FR</a>
+    </details>
+  );
+}
 type Round = { cards: Card[]; mode: Mode; limit: number };
 type Props = { pool: Card[]; onClose: () => void; initialMode?: Mode };
 
@@ -214,6 +233,7 @@ function RoundView({
             <strong lang="ja">{c.front}</strong> {c.reading} · {c.back}
           </div>
         ))}
+        <SentenceSources items={missed} />
         <div className="row">
           {missed.length > 0 && (
             <button
@@ -243,6 +263,17 @@ function RoundView({
         aria-label="Round progress"
         value={progress}
         max={cards.length}
+      />
+      <SentenceSources
+        items={
+          pairing
+            ? cards
+            : mode === "Choose" || mode === "Listen"
+              ? questions[index].options
+              : mode === "True or false"
+                ? [card, questions[index].claim]
+                : [card]
+        }
       />
       {pairing ? (
         <>

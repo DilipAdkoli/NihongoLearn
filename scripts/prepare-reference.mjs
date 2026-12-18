@@ -143,3 +143,16 @@ await copyFile("node_modules/zod/LICENSE", output + "/zod-license.txt");
 
 import { buildCourse } from "./build-course.mjs";
 await buildCourse(index, output);
+
+// WebLLM stays out of the initial app and is loaded only on request.
+const models = output + "/llm-0.2.89";
+await mkdir(models, { recursive: true });
+await copyFile(
+  "node_modules/@mlc-ai/web-llm/lib/index.js",
+  models + "/runtime.js",
+);
+await copyFile("node_modules/@mlc-ai/web-llm/LICENSE", models + "/license.txt");
+await writeFile(
+  models + "/start.js",
+  'import { MLCEngine, deleteModelAllInfoInCache } from "./runtime.js";\nglobalThis.nihongoWebLLM={MLCEngine,deleteModelAllInfoInCache};\n',
+);

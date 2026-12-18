@@ -1496,6 +1496,9 @@ export function Settings() {
                   Move answers, cards, writing, notes and tests to another
                   browser. The progress-only options below exclude study tools.
                 </Text>
+                <Link href="/studio?tool=account" style={s.rowTitle}>
+                  Sign in and sync progress ›
+                </Link>
                 <Link href="/studio?tool=backup" style={s.rowTitle}>
                   Open browser backup ›
                 </Link>

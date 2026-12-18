@@ -61,6 +61,7 @@ function Retry({
         </p>
       )}
       <h2>{item.prompt}</h2>
+      {item.feedback.startsWith("Tatoeba #") && <small>{item.feedback}</small>}
       {item.audio && (
         <>
           <Voice text={item.audio} />

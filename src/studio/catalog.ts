@@ -29,7 +29,7 @@ export const catalog = [
     label: "Sensei",
     symbol: "先",
     summary:
-      "Search grammar examples, revisit weak skills and try optional on-device AI.",
+      "Practise five personalized questions, explore grammar and try optional on-device AI.",
     keywords: "grammar explain questions corrections AI tutor",
   },
   {

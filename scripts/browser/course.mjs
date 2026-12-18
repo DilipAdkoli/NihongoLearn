@@ -54,6 +54,7 @@ export default async function course({
     .waitFor();
   await choose("Listening round");
   await choose("Start 10 cards");
+  await txt("Sentence credits · Tatoeba").waitFor();
   await check();
   await go("/studio?tool=course&band=N4&area=Kanji");
   await txt("Trace character").first().waitFor();

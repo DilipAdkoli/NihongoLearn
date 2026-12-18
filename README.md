@@ -2,7 +2,7 @@
 
 > **Coding agents:** Read [AGENTS.md](AGENTS.md) and the current [AI development handoff](docs/AI_HANDOFF.md) before making changes. Update the handoff with each implemented feature.
 
-> **Development preview.** Learn kana and everyday Japanese, hear bundled pronunciations, and review your progress locally on Android or in a browser.
+> **[Open NihongoLearn](https://nihongolearn-pi.vercel.app/)** to start a lesson, [study by level](https://nihongolearn-pi.vercel.app/studio?tool=course) or [explore all 23 tools](https://nihongolearn-pi.vercel.app/studio). Progress stays local unless you choose to sync.
 
 ## Run the app
 
@@ -30,7 +30,7 @@ When a newer offline build downloads, use **Update app** in the header to reload
 
 Run `npm start` for Expo Go with SDK 58. Android stores study data in SQLite. The web version uses browser local storage and shares updates across tabs open to the same local URL. Run `npm run typecheck` and `npm test` for the learning and persistence checks.
 
-For the browser checks, run `npm run export:web`, install Chromium once with `npx playwright install chromium`, then run `npm run check:web`. Provide a Japanese font such as Noto Sans CJK JP for the printed OCR samples. Set `CHROMIUM_EXECUTABLE_PATH` to use a local Chromium binary. Each group runs against the exported app in a fresh profile with a simulated microphone and no access to your regular study data. To run a specific group, use e.g. `npm run check:web -- offline`. The AI connector test uses an explicit stub.
+For the browser checks, run `npm run export:web`, install Chromium once with `npx playwright install chromium`, then run `npm run check:web`. Set the STUDY_BROWSER environment variable to firefox or webkit for another installed Playwright engine. The catalog journey checks every tool offline in dark mode. Provide a Japanese font such as Noto Sans CJK JP for the printed OCR samples. Set `CHROMIUM_EXECUTABLE_PATH` to use a local Chromium binary. Each group runs against the exported app in a fresh profile with a simulated microphone and no access to your regular study data. To run a specific group, use e.g. `npm run check:web -- offline`. The AI connector test uses an explicit stub.
 
 To try a prebuilt copy, download `NihongoLearn-web` from **Artifacts** on the latest successful App checks run for `codex/nihongolearn`. Unzip it, open the folder containing `index.html` in VS Code, and run `node serve.mjs` in its terminal. Open the local URL it prints. [Web builds](https://github.com/DilipAdkoli/NihongoLearn/actions/workflows/checks.yml?query=branch%3Acodex%2Fnihongolearn)
 
@@ -38,11 +38,12 @@ The Android test APK workflow builds an ARM64 APK with the JavaScript and audio 
 
 ## Browser study tools
 
-The current browser build is on [the development branch](https://github.com/DilipAdkoli/NihongoLearn/tree/codex/nihongolearn). Open [the study desk](https://nihongolearn-git-codex-nihongolearn-nrfex.vercel.app/) with access to the Vercel preview. Choose an activity in **Tools** to filter the catalog. Use the star beside a title to pin a favorite. Overview shows your five most recent favorites and Tools lists them all. Bookmark the same hostname to keep using this browser’s progress. Select **Update app** when an offline update is ready.
+Use [the public study desk](https://nihongolearn-pi.vercel.app/studio). The [development branch](https://github.com/DilipAdkoli/NihongoLearn/tree/codex/nihongolearn) can also be tested on its protected preview. Each site has separate local progress. Move older preview progress with Browser backup. Choose an activity in **Tools** to filter the catalog. Use the star beside a title to pin a favorite. Overview shows your five most recent favorites and Tools lists them all. Bookmark the same hostname to keep using this browser’s progress. Select **Update app** when an offline update is ready.
 
 | Goal | Open in Tools | What you can do |
 | --- | --- | --- |
 | Get started | Personal plan | Choose a time budget, focus and pace. Start a focus or break timer, export an optional calendar reminder and view weekly activity. |
+| Adapt practice | Sensei → Coach | Retry repeated misses and delayed recall in five-question rounds. Prepare an editable prompt for your device tutor. A second opt-in model option runs Qwen3 using WebLLM and WebGPU. |
 | Study by level | Level course | 100 grammar gaps, 22,346 common word entries, graded kanji and 15,126 Tatoeba examples for reading and listening. Search, save, shuffle and retry each set. The bands estimate written difficulty, not official test coverage. |
 | Merge devices | Account & sync | Generate a private code, sign in elsewhere and explicitly merge an encrypted backup. The account code is the only recovery method. Signing out leaves local progress in place. |
 | Play with friends | Study rooms | Play five questions on one phone, share a challenge link or invite friends to a private leaderboard and study board. Nicknames and scores are informal. |
@@ -74,6 +75,10 @@ In **Kanji explorer**, open **Find by drawing or component** to draw a character
 Open **Tools** to explore stroke order, browse kanji by grade or approximate JLPT band, look up word senses, make decks, and practice saved cards. Use **My decks** to import tab-separated Japanese, reading and English fields. The reading is optional for two-column imports. Browser speech uses available Japanese voices.
 
 **Personal plan** adapts the next session to your focus, time budget, review queue and recent mistakes. See your activity calendar and download a weekly report. **JLPT practice** includes 80 original draft questions across N5–N1, a short placement check, section practice, optional timers, flagging, automatic submission, scores and retries. These are unofficial exercises. A practice result cannot predict an official score. Plans, decks and test sessions are local to this browser and site.
+
+### Optional browser tutor
+
+Sensei works with offline lessons, a five-question adaptive coach and an optional device language model. The open model choice uses the [WebLLM](https://github.com/mlc-ai/web-llm) runtime (Apache 2.0) and Qwen3 0.6B or 1.7B. Model weights and WebAssembly are downloaded on request from Hugging Face and MLC's GitHub repository. Use a supported WebGPU browser and allow sufficient storage and memory. Generated text can contain mistakes. Scoring uses lesson keys only.
 
 ### Optional hosted tools
 

@@ -51,6 +51,7 @@
   "devDependencies": {
     "@johnmorrisdotca/jisho": "2.12.0",
     "@madcat/kanjivg": "5.0.0",
+    "@mlc-ai/web-llm": "0.2.89",
     "@tesseract.js-data/jpn": "1.0.0",
     "@tesseract.js-data/jpn_vert": "1.0.0",
     "@types/node": "^24.19.2",
