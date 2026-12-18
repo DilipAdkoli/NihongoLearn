@@ -14,7 +14,7 @@ import { Journal } from "./Journal";
 import { Transfer } from "./Transfer";
 import { Sensei } from "./Sensei";
 import { catalog } from "./catalog";
-import { useState } from "react";
+import { DirectoryView, FavoriteButton } from "./DirectoryView";
 import { Challenges } from "./Challenges";
 import { Guided } from "./Guided";
 import { Revision } from "./Revision";
@@ -48,16 +48,6 @@ const tools = catalog.map((t) => ({ ...t, View: views[t.id] }));
 export default function Studio() {
   const params = useLocalSearchParams<{ tool?: string }>();
   const { data } = useStudy();
-  const [query, search] = useState("");
-  const terms = query.trim().toLowerCase().split(/\s+/);
-  const visible = tools.filter((tool) =>
-    terms.every((term) =>
-      [tool.label, tool.summary, tool.keywords, tool.symbol]
-        .join(" ")
-        .toLowerCase()
-        .includes(term),
-    ),
-  );
   const active = tools.find((t) => t.id === params.tool);
   return (
     <main
@@ -80,46 +70,11 @@ export default function Studio() {
             </Link>
           </div>
         )}
-        <h1>{active?.label ?? "Study tools"}</h1>
-        {active ? (
-          <active.View />
-        ) : (
-          <>
-            <input
-              type="search"
-              placeholder="Find a tool or skill…"
-              aria-label="Find a tool"
-              value={query}
-              maxLength={100}
-              onChange={(e) => search(e.target.value)}
-            />
-            {!visible.length && (
-              <p role="status">
-                No matching tool.{" "}
-                <Link href="/learn" asChild>
-                  <a>Search all lessons</a>
-                </Link>
-              </p>
-            )}
-            <div className="grid">
-              {visible.map((tool) => (
-                <Link
-                  key={tool.id}
-                  href={{ pathname: "/studio", params: { tool: tool.id } }}
-                  asChild
-                >
-                  <a className="panel tool">
-                    <span className="seal" lang="ja">
-                      {tool.symbol}
-                    </span>
-                    <h2>{tool.label}</h2>
-                    <span className="sub">{tool.summary}</span>
-                  </a>
-                </Link>
-              ))}
-            </div>
-          </>
-        )}
+        <div className="row spread">
+          <h1>{active?.label ?? "Study tools"}</h1>
+          {active && <FavoriteButton id={active.id} label={active.label} />}
+        </div>
+        {active ? <active.View /> : <DirectoryView />}
       </div>
     </main>
   );

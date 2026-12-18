@@ -21,6 +21,18 @@ export default async function lookup({ go, p, txt, choose, assert, check }) {
   await input.fill("nonda");
   await modal.getByText("のんだ · Plain past").waitFor();
   await modal.getByText("飲む", { exact: true }).first().waitFor();
+  // Closing then reopening in one turn leaves a native close event in the queue.
+  await modal.evaluate(async (element) => {
+    const closed = new Promise((resolve) =>
+      element.addEventListener("close", resolve, { once: true }),
+    );
+    element.close();
+    window.dispatchEvent(new KeyboardEvent("keydown", { key: "/" }));
+    await closed;
+    await new Promise((resolve) => requestAnimationFrame(() => resolve()));
+  });
+  await input.fill("gakkou");
+  await modal.getByText("学校", { exact: true }).first().waitFor();
   await p.setViewportSize({ width: 320, height: 700 });
   await check();
   await choose("Close");

@@ -296,14 +296,64 @@
   }
 }
 
+.nl.home-tools {
+  display: flex;
+  align-items: center;
+  gap: 0 19px;
+  flex-wrap: wrap;
+  margin: 11px 0 0;
+}
+.nl.home-tools a {
+  display: flex;
+  align-items: center;
+  min-height: 44px;
+  font:
+    14px DMSansBold,
+    sans-serif;
+  text-decoration: none;
+}
+.nl.home-tools a:hover {
+  text-decoration: underline;
+}
+.nl .tool-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 280px), 1fr));
+  gap: 14px;
+}
+.nl .tool-box {
+  position: relative;
+  min-width: 0;
+}
+.nl button.favorite-action {
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  background: transparent;
+  border: 1px solid transparent;
+  color: var(--sub);
+}
+.nl .tool-box .favorite-action {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+}
+.nl button.favorite-action[aria-pressed="true"] {
+  color: var(--clay);
+  background: var(--warn);
+}
+.nl .tool-box a.tool:hover {
+  transform: none;
+  background: var(--paper);
+}
 .nl .tool {
+  height: 100%;
+
   text-decoration: none;
   min-height: 175px;
   transition: transform 0.15s;
 }
 .nl .tool:hover {
   border-color: var(--accent);
-  transform: translateY(-2px);
 }
 .nl .seal {
   display: grid;
@@ -315,7 +365,7 @@
   background: var(--tint);
   color: var(--accent);
 }
-.nl .tool:nth-child(3n + 2) .seal {
+.nl .tool-box:nth-child(3n + 2) .seal {
   background: var(--warn);
   color: var(--clay);
 }
@@ -651,4 +701,34 @@ dialog.nl.quick-lookup::backdrop {
 }
 .nl .forecast-day progress {
   min-width: 0;
+}
+
+@media (max-width: 620px) {
+  .nl .tool-list {
+    gap: 10px;
+  }
+  .nl .tool-box .panel.tool {
+    display: grid;
+    grid-template-columns: 42px 1fr;
+    align-items: center;
+    gap: 4px 12px;
+    min-height: 0;
+    padding: 14px;
+  }
+  .nl .tool .seal {
+    width: 42px;
+    height: 42px;
+  }
+  .nl .tool h2 {
+    font-size: 21px;
+    padding-right: 43px;
+  }
+  .nl .tool .sub {
+    grid-column: 2;
+    font-size: 14px;
+  }
+  .nl .tool-box .favorite-action {
+    right: 7px;
+    top: 13px;
+  }
 }

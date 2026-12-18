@@ -5,6 +5,12 @@
 **Work branch:** `codex/nihongolearn`
 **Release branch:** `main` (older, do not assume it has branch features)
 
+## Filter study activities and pin favorites to Overview (December 18)
+
+- Added activity filters, favorites, home shortcuts, compact mobile rows and portable favorite lists. Fixed an intermittent dictionary issue where a delayed close event could clear a newly opened search. Changed app/index.tsx, src/studio/{directory,DirectoryView,HomeTools,HomeTools.web,Studio.web,QuickLookup.web,portable,Transfer,studio.css}, tests/directory.test.ts, scripts/check-web.mjs, scripts/browser/{directory,beginner,lookup,visual}.mjs and README.md.
+- npm ci, typecheck, 135 tests, format and export passed. All 24 Playwright journeys passed against the exported build in two batches. Added checks for a full offline beginner lesson including ten answers, progression to the K row after reload, activity filtering, favoriting and unpinning, and closing and reopening the dictionary in a single event loop turn. Reviewed mobile and desktop screenshots. No physical-device, real microphone or model testing. The previous branch head d0b2342 passed Vercel and both GitHub jobs.
+- Next, add optional advance downloads for offline photo scanning and verify the service worker cache and installed app shortcuts. Keep the published production site unchanged.
+
 ## Read short stories with a daily word and topic quizzes (December 18)
 
 - Story library adds 12 original four-line stories, line translations, 72 context cards and 84 comprehension and missing-word exercises. All stories open in Reading & subtitles, including dictionary annotations and dictation. Matching prompt IDs let a correct answer in the reader resolve a story miss. A local-date rotation covers each word once per 72 days. The topic URL tracks story navigation across reloads.

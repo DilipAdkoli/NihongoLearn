@@ -22,6 +22,7 @@ function Summary({
     ["answers", study.attempts.length],
     ["saved words", study.savedWords.length],
     ["items seen", study.seen.length],
+    ["favorite tools", studio.favorites?.length ?? 0],
     ["custom cards", studio.cards?.length ?? 0],
     ["kanji notes", Object.keys(studio.mnemonics ?? {}).length],
     ["imported texts", studio.books?.length ?? 0],

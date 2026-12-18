@@ -38,7 +38,7 @@ The Android test APK workflow builds an ARM64 APK with the JavaScript and audio 
 
 ## Browser study tools
 
-The current browser build is on [the development branch](https://github.com/DilipAdkoli/NihongoLearn/tree/codex/nihongolearn). Open [the study desk](https://nihongolearn-git-codex-nihongolearn-nrfex.vercel.app/) with access to the Vercel preview. Bookmark the same hostname to keep using this browser’s progress. Select **Update app** when an offline update is ready.
+The current browser build is on [the development branch](https://github.com/DilipAdkoli/NihongoLearn/tree/codex/nihongolearn). Open [the study desk](https://nihongolearn-git-codex-nihongolearn-nrfex.vercel.app/) with access to the Vercel preview. Choose an activity in **Tools** to filter the catalog. Use the star beside a title to pin a favorite. Overview shows your five most recent favorites and Tools lists them all. Bookmark the same hostname to keep using this browser’s progress. Select **Update app** when an offline update is ready.
 
 | Goal | Open in Tools | What you can do |
 | --- | --- | --- |

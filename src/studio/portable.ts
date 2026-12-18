@@ -1,3 +1,4 @@
+import { catalog } from "./catalog.ts";
 import { packSchema } from "./packData.ts";
 import { z } from "zod";
 import { parseBackup } from "../backup.ts";
@@ -88,6 +89,10 @@ const card = z.object({
 });
 const tools = z
   .object({
+    favorites: z
+      .array(z.enum(catalog.map((t) => t.id)))
+      .max(catalog.length)
+      .refine((a) => new Set(a).size === a.length),
     profile: z.object({
       name: z.string().max(32),
       focus: z.enum([
@@ -156,6 +161,10 @@ export function parseTools(input: unknown): ToolData {
 }
 export function mergeTools(local: ToolData, incoming: ToolData): ToolData {
   const chosen = { ...incoming, ...local };
+  if (incoming.favorites)
+    chosen.favorites = [
+      ...new Set([...(local.favorites ?? []), ...incoming.favorites]),
+    ];
   if (incoming.papers) {
     const current = local.papers ?? [];
     const keys = new Set(current.map((p) => p.id));

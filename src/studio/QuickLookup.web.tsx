@@ -161,10 +161,11 @@ export function QuickLookup() {
   const modal = useRef<HTMLDialogElement>(null);
   const opener = useRef<HTMLButtonElement>(null);
   const pointer = useRef("");
-  const [initial, show] = useState<string>();
+  const serial = useRef(0);
+  const [initial, show] = useState<{ query: string; id: number }>();
   function open(value: string) {
     if (!modal.current || modal.current.open) return;
-    show(queryText(value));
+    show({ query: queryText(value), id: ++serial.current });
     modal.current.showModal();
   }
   useEffect(() => {
@@ -232,7 +233,9 @@ export function QuickLookup() {
         onClick={(e) => {
           if (e.target === e.currentTarget) modal.current?.close();
         }}
-        onClose={() => {
+        onClose={(event) => {
+          // A native close event can arrive after the next shortcut has reopened this dialog.
+          if (event.currentTarget.open) return;
           show(undefined);
           opener.current?.focus({ preventScroll: true });
         }}
@@ -242,7 +245,9 @@ export function QuickLookup() {
             <h2 id="lookup-heading">Quick dictionary</h2>
             <button onClick={() => modal.current?.close()}>Close</button>
           </div>
-          {initial !== undefined && <Results initial={initial} />}
+          {initial !== undefined && (
+            <Results key={initial.id} initial={initial.query} />
+          )}
         </div>
       </dialog>
     </>
