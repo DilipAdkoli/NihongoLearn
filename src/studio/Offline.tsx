@@ -112,6 +112,13 @@ export function Offline() {
           <div className="inset stack">
             <span>Lessons · {details.shell ? "Saved" : "Incomplete"}</span>
             <span>Bundled audio · {details.audio} clips</span>
+            <span>
+              Japanese guide · {details.guide ? "Saved" : "Incomplete"}
+            </span>
+            <small>
+              Listening exercises use a Japanese voice on your device. The
+              optional LibriVox books stream online.
+            </small>
             <span>Dictionary · {details.words ? "Saved" : "Incomplete"}</span>
             <span>
               Kanji and stroke guides ·{" "}

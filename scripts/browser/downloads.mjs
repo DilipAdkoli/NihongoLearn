@@ -4,6 +4,7 @@ export default async function downloads(ctx) {
   await go("/settings");
   await txt("Manage offline downloads ›").click();
   await txt("0 of 7 files saved").waitFor({ timeout: 30000 });
+  await txt("Japanese guide · Saved").waitFor();
   await txt("Dictionary · Saved").waitFor();
   await txt("Kanji and stroke guides · Saved").waitFor();
   await p.getByText(/Bundled audio · [1-9]\d+ clips/).waitFor();

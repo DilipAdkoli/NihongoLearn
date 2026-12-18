@@ -248,6 +248,9 @@ export function Course() {
           each level. Your latest result counts.
         </small>
         <div className="row">
+          <ToolLink tool="guide" params={{ band: level }}>
+            Study the {level} guide
+          </ToolLink>
           <ToolLink tool="path" params={{ band: level }}>
             Guided units
           </ToolLink>

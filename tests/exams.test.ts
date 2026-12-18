@@ -6,10 +6,12 @@ import {
   evaluate,
   makePaper,
   bank,
+  extended,
+  longPaper,
   daysTo,
 } from "../src/studio/examScoring.ts";
 test("all five bands have unique answer keys, sections and listening scripts", () => {
-  assert.equal(bank.size, questions.length);
+  assert.equal(bank.size, questions.length + extended.length);
   for (const level of levels) {
     assert.equal(paperItems(level, "Mixed").length, 16);
     for (const section of sections) {
@@ -39,4 +41,33 @@ test("a timed placement survives a JSON round trip, counts omissions and suggest
     10,
   );
   assert.equal(daysTo("2027-01-01", new Date(2026, 11, 31, 23, 59)), 1);
+});
+
+test("Extended forms have distinct questions with balanced skills and complete answer keys", () => {
+  assert.equal(bank.size, 500);
+  for (const l of levels) {
+    const a = longPaper(l, "A"),
+      b = longPaper(l, "B"),
+      both = longPaper(l, "Both");
+    assert.equal(new Set([...a, ...b]).size, 84);
+    assert.deepEqual(new Set(both), new Set([...a, ...b]));
+    for (const ids of [a, b]) {
+      assert.equal(ids.length, 42);
+      assert.deepEqual(
+        sections.map(
+          (s) => ids.filter((id) => bank.get(id)?.section === s).length,
+        ),
+        [22, 12, 4, 4],
+      );
+      const mock = makePaper(l, l, ids, 45, 1);
+      for (const id of ids) {
+        const q = bank.get(id)!;
+        assert.ok(q.reason && q.prompt && q.choices.includes(q.answer));
+        assert.equal(new Set(q.choices).size, q.choices.length);
+        if (q.section === "Grammar") assert.ok(q.prompt.includes("（　）"));
+        mock.selections[id] = q.answer;
+      }
+      assert.equal(evaluate(mock).correct.length, 42);
+    }
+  }
 });

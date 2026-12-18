@@ -45,6 +45,16 @@ export function DirectoryView() {
   const visible = findTools(query, group, favorites);
   return (
     <>
+      <Link href={{ pathname: "/studio", params: { tool: "guide" } }} asChild>
+        <a className="guide-banner">
+          <span>
+            <strong>Japanese guide</strong>
+            <br />
+            Learn from zero through N5–N1 in short chapters.
+          </span>
+          <span aria-hidden="true">→</span>
+        </a>
+      </Link>
       <div className="row spread">
         <div className="grow">
           <input

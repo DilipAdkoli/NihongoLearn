@@ -5,6 +5,9 @@ import {
   type Level,
   type Section,
 } from "./examBank.ts";
+import { passageQuestions } from "./passages.ts";
+import { sets } from "./examSets.ts";
+import type { Question } from "./examBank.ts";
 import { shuffled } from "./cards.ts";
 export type Paper = {
   id: string;
@@ -18,7 +21,39 @@ export type Paper = {
   transcripts: string[];
   index: number;
 };
-export const bank = new Map(questions.map((q) => [q.id, q]));
+export const extended: Question[] = levels.flatMap((level) => {
+  const map = (section: Section, rows: typeof sets.N5.words) =>
+    rows.map(([key, prompt, choices, reason]): Question => ({
+      id: "exam:guide:" + level + ":" + section + ":" + key,
+      level,
+      section,
+      prompt,
+      choices,
+      answer: choices[0],
+      reason,
+    }));
+  return [
+    ...map("Vocabulary", sets[level].words),
+    ...map("Grammar", sets[level].grammar),
+    ...passageQuestions.filter((q) => q.level === level),
+  ];
+});
+export const bank = new Map([...questions, ...extended].map((q) => [q.id, q]));
+export function longPaper(level: Level, form: "A" | "B" | "Both") {
+  return sections.flatMap((section) => {
+    const group = extended.filter(
+      (q) => q.level === level && q.section === section,
+    );
+    const half = group.length / 2;
+    return (
+      form === "Both"
+        ? group
+        : form === "A"
+          ? group.slice(0, half)
+          : group.slice(half)
+    ).map((q) => q.id);
+  });
+}
 export function makePaper(
   id: string,
   name: string,

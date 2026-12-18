@@ -2,7 +2,17 @@
 
 > **Coding agents:** Read [AGENTS.md](AGENTS.md) and the current [AI development handoff](docs/AI_HANDOFF.md) before making changes. Update the handoff with each implemented feature.
 
-> **[Open NihongoLearn](https://nihongolearn-pi.vercel.app/)** to start a lesson, [study by level](https://nihongolearn-pi.vercel.app/studio?tool=course) or [explore all 23 tools](https://nihongolearn-pi.vercel.app/studio). Progress stays local unless you choose to sync.
+> **[Open NihongoLearn](https://nihongolearn-pi.vercel.app/)** to start a lesson, [follow the Japanese guide](https://nihongolearn-pi.vercel.app/studio?tool=guide) or [explore all 24 tools](https://nihongolearn-pi.vercel.app/studio). Progress stays local unless you choose to sync.
+
+## Start studying
+
+1. Start with [From zero](https://nihongolearn-pi.vercel.app/studio?tool=guide&band=Start). Say each example out loud before you check yourself. The first six chapters introduce sounds, reading and sentence structure. Practise one row of hiragana or katakana alongside each lesson.
+2. Choose **N5** or another band. Use the first unfinished chapter or select a specific one. Work through grammar, vocabulary and kanji. Cover the examples before answering. The chapter button resumes from the latest answers. The study band and furigana setting are preferences on this device.
+3. Open **Fill in the word** and type the original word from a bilingual sentence. Use **Word hint** if you get stuck. Other valid phrasings can differ from the target. Try **Audio sentences** without opening the transcript first. These examples are grouped by a target word and may contain more advanced vocabulary.
+4. Work through **Reading** and **Listening**, then open the summary and glossary after answering. The optional **Audiobooks** player streams 173 chapters from three LibriVox recordings by ekzemplaro. It needs internet access. The guide texts and quizzes work offline after setup. Synthesized speech needs a Japanese voice.
+5. Try a 16-question check, a 42-question paper or both extended papers together. Repeat missed prompts from **Review mistakes**. Use **Conversation** and **Writing journal** to turn new words into your own sentences.
+
+These are unofficial practice bands and original exercises. The guide does not establish readiness for a particular JLPT score. The materials have not had a full independent native-speaker review.
 
 ## Run the app
 
@@ -44,6 +54,7 @@ Use [the public study desk](https://nihongolearn-pi.vercel.app/studio). The [dev
 | --- | --- | --- |
 | Get started | Personal plan | Choose a time budget, focus and pace. Start a focus or break timer, export an optional calendar reminder and view weekly activity. |
 | Adapt practice | Sensei → Coach | Retry repeated misses and delayed recall in five-question rounds. Prepare an editable prompt for your device tutor. A second opt-in model option runs Qwen3 using WebLLM and WebGPU. |
+| Follow a course | Japanese guide | 660 chapters from the first vowels through N1, with 24 starter lessons, 526 grammar points, 7,811 word entries, 2,383 kanji, 40 graded passages and 12,615 sentence listening prompts. Some examples also appear in Level course. |
 | Study by level | Level course | 100 grammar gaps, 22,346 common word entries, graded kanji and 15,126 Tatoeba examples for reading and listening. Search, save, shuffle and retry each set. The bands estimate written difficulty, not official test coverage. |
 | Merge devices | Account & sync | Generate a private code, sign in elsewhere and explicitly merge an encrypted backup. The account code is the only recovery method. Signing out leaves local progress in place. |
 | Play with friends | Study rooms | Play five questions on one phone, share a challenge link or invite friends to a private leaderboard and study board. Nicknames and scores are informal. |
@@ -74,7 +85,7 @@ In **Kanji explorer**, open **Find by drawing or component** to draw a character
 
 Open **Tools** to explore stroke order, browse kanji by grade or approximate JLPT band, look up word senses, make decks, and practice saved cards. Use **My decks** to import tab-separated Japanese, reading and English fields. The reading is optional for two-column imports. Browser speech uses available Japanese voices.
 
-**Personal plan** adapts the next session to your focus, time budget, review queue and recent mistakes. See your activity calendar and download a weekly report. **JLPT practice** includes 80 original draft questions across N5–N1, a short placement check, section practice, optional timers, flagging, automatic submission, scores and retries. These are unofficial exercises. A practice result cannot predict an official score. Plans, decks and test sessions are local to this browser and site.
+**Personal plan** adapts the next session to your focus, time budget, review queue and recent mistakes. See your activity calendar and download a weekly report. **JLPT practice** includes 500 questions across N5–N1 (16 quick questions and two longer 42-question papers per band), a short placement check, section practice, optional timers, flagging, automatic submission, scores and retries. These are unofficial exercises. A practice result cannot predict an official score. Plans, decks and test sessions are local to this browser and site.
 
 ### Optional browser tutor
 
@@ -83,6 +94,10 @@ Sensei works with offline lessons, a five-question adaptive coach and an optiona
 ### Optional hosted tools
 
 The static site works without a server. Hosted sync and room sharing use the Node function in `api/vault.mjs` and a private Vercel Blob store connected via the server-only `BLOB_READ_WRITE_TOKEN`. Keep this value out of client environment variables. Preview and production have separate record namespaces. Account and room codes are independent random secrets. They grant full access to their respective copies. Save them securely. A code cannot be recovered by email. Personal progress is uploaded only on explicit creation or sync. Records are encrypted in the browser and conditional writes guard against stale updates. This is a small-group service with per-record size caps, per-instance rate limiting and limited capacity. The shared room expires after 30 days without writes. Deleting online data does not erase browser storage. Download a file backup before important merges.
+
+[OpenJLPT](https://github.com/evanclan/OpenJLPT/tree/0d1d3410bec90bd4098a7c72de820543cb4f707c) provides grammar, examples, vocabulary, character data and material for the extended practice questions. It incorporates Jonathan Waller’s JLPT lists, JMdict and KANJIDIC2 (EDRDG), and Tatoeba. The guide reorders and subsets these records, adjusts the introductory reading of 私 and constructs exercises. The adapted data, including the generated exam sets, is distributed under [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). See [source credits](https://nihongolearn-pi.vercel.app/reference/openjlpt.txt) and [license](https://nihongolearn-pi.vercel.app/reference/openjlpt-license.txt). Tatoeba sentences link to their contributors. Keep IDs and released options stable across upgrades so saved papers remain readable.
+
+The optional player links to [こころ](https://librivox.org/kokoro-by-soseki-natsume/), [雁](https://librivox.org/gan-by-ogai-mori/) and [硝子戸の中](https://librivox.org/garasudono-uchi-by-natsume-soseki/) on LibriVox. Read along with Aozora Bunko. These external texts and recordings are not bundled.
 
 The level course uses common words and sentence links from JMdict / JMdict_e_examp via [Jisho](https://github.com/johnmorrisdotca/jisho) under CC BY-SA 4.0. Individual [Tatoeba](https://tatoeba.org/) examples retain their per-sentence credits and [CC BY 2.0 FR](https://creativecommons.org/licenses/by/2.0/fr/) terms. The export includes source notices in `/reference/jisho-notices.txt`. Written difficulty estimates use [Jonathan Waller’s lists](https://www.tanos.co.uk/jlpt/) (CC BY), with frequency or length for kana.
 

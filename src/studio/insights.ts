@@ -6,6 +6,13 @@ const scripts = new Map(
   kana.map((k) => [k.id, k.script === "hiragana" ? "Hiragana" : "Katakana"]),
 );
 const categories: Record<string, string> = {
+  intro: "Japanese guide",
+  entry: "Guide words",
+  hand: "Guide words",
+  rule: "Guide grammar",
+  glyph: "Guide kanji",
+  gap: "Sentence gaps",
+  clip: "Guide listening",
   kanji: "Kanji",
   "kanji-recall": "Kanji",
   "kanji-reading": "Kanji",
@@ -41,6 +48,12 @@ const categories: Record<string, string> = {
   context: "Stories",
 };
 export const activities: Record<string, string> = {
+  "Japanese guide": "/studio?tool=guide&band=Start",
+  "Guide words": "/studio?tool=guide&area=Words",
+  "Guide grammar": "/studio?tool=guide&area=Grammar",
+  "Guide kanji": "/studio?tool=guide&area=Kanji",
+  "Sentence gaps": "/studio?tool=guide&area=Fill%20in%20the%20word",
+  "Guide listening": "/studio?tool=guide&area=Audio%20sentences",
   Hiragana: "/hiragana-path",
   Katakana: "/katakana-path",
   Kanji: "/studio?tool=kanji",

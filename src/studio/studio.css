@@ -732,3 +732,44 @@ dialog.nl.quick-lookup::backdrop {
     top: 13px;
   }
 }
+
+.nl .guide-banner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 16px 20px;
+  color: var(--accent);
+  background: var(--tint);
+  border-radius: 15px;
+  text-decoration: none;
+}
+.nl .guide-banner strong {
+  font-size: 20px;
+}
+.nl .guide-banner span:last-child {
+  font-size: 26px;
+}
+.nl .guide-item {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  text-align: left;
+  gap: 6px;
+  min-width: 0;
+  padding: 14px;
+  white-space: normal;
+}
+.nl .guide-item > * {
+  max-width: 100%;
+  overflow-wrap: anywhere;
+}
+.nl .guide-item strong {
+  font-size: calc(19px * var(--jp, 1));
+}
+.nl .guide-item span {
+  color: var(--sub);
+  font-size: 15px;
+}
+.nl rt {
+  font-size: 0.56em;
+}

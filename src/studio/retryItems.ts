@@ -6,7 +6,8 @@ import { units } from "./tracks.ts";
 import { paradigms, forms, explain, formOrder } from "./inflections.ts";
 import { scenarios } from "./scenarios.ts";
 import { culture } from "./culture.ts";
-import { questions } from "./examBank.ts";
+import { bank } from "./examScoring.ts";
+import { guideReviews, type GuideData } from "./guide.ts";
 import { parseDocument } from "./immersion.ts";
 import { reading } from "../reading.ts";
 import { kana } from "../learning.ts";
@@ -25,6 +26,7 @@ export type Retry = {
   choices?: readonly string[];
   audio?: string;
   strict?: boolean;
+  alternatives?: string[];
 };
 export type Candidate = Retry & {
   at: number;
@@ -34,7 +36,7 @@ export type Candidate = Retry & {
   due: number;
 };
 export const studioId =
-  /^(?:pattern|term|line|lex|character|verb|unit|roleplay|exam|story|culture|script-card|dictation|custom|pack|context):/;
+  /^(?:intro|rule|entry|hand|glyph|clip|gap|pattern|term|line|lex|character|verb|unit|roleplay|exam|story|culture|script-card|dictation|custom|pack|context):/;
 function addText(
   map: Map<string, Retry>,
   id: string,
@@ -103,7 +105,7 @@ function makeIndex() {
         feedback: t.feedback,
       });
     }
-  for (const q of questions) {
+  for (const q of bank.values()) {
     const item: Retry = {
       id: q.id,
       prompt: q.prompt,
@@ -156,9 +158,22 @@ export function studioItems(
   glyphs: Glyph[],
   packs: Pack[] = [],
   corpus?: Corpus,
+  guide?: GuideData,
 ) {
   const index = new Map<string, Retry>();
   for (const q of courseReviews(ids, corpus)) index.set(q.id, q);
+  const targets = new Set(Array.from(ids, (id) => id.replace(/^hand:/, "")));
+  for (const q of guideReviews(targets, guide)) {
+    if (ids.has(q.id)) index.set(q.id, q);
+    const id = "hand:" + q.id;
+    if (ids.has(id))
+      index.set(id, {
+        ...q,
+        id,
+        choices: undefined,
+        prompt: "Type the reading in kana.",
+      });
+  }
   staticItems ??= makeIndex();
   for (const id of ids) {
     const item = staticItems.get(id);
@@ -210,7 +225,10 @@ export function retryMatches(item: Retry, input: string) {
     );
   const typed = norm(input);
   return (
-    !!typed && [item.answer, item.kana].some((v) => !!v && norm(v) === typed)
+    !!typed &&
+    [item.answer, item.kana, ...(item.alternatives ?? [])].some(
+      (v) => !!v && norm(v) === typed,
+    )
   );
 }
 export function revision(
@@ -221,6 +239,7 @@ export function revision(
   glyphs: Glyph[],
   packs: Pack[] = [],
   corpus?: Corpus,
+  guide?: GuideData,
 ) {
   const attempts = data.attempts.filter((a) => studioId.test(a.kanaId));
   const latest = lastTries(attempts);
@@ -231,6 +250,7 @@ export function revision(
     glyphs,
     packs,
     corpus,
+    guide,
   );
   const typed = new Set(
     attempts.filter((a) => a.mode === "recall").map((a) => a.kanaId),

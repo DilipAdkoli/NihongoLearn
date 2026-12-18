@@ -14,6 +14,7 @@ export function inventory(paths: readonly string[]) {
     saved,
     missing: scannerFiles.filter((path) => !all.has(path)),
     audio: [...all].filter((s) => s.endsWith(".mp3")).length,
+    guide: all.has("/reference/guide.json"),
     words: all.has("/reference/words.json"),
     writing:
       all.has("/reference/kanji.json") && all.has("/reference/diagrams.json"),

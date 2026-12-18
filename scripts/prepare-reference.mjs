@@ -143,6 +143,8 @@ await copyFile("node_modules/zod/LICENSE", output + "/zod-license.txt");
 
 import { buildCourse } from "./build-course.mjs";
 await buildCourse(index, output);
+import { buildGuide } from "./build-guide.mjs";
+await buildGuide(output);
 
 // WebLLM stays out of the initial app and is loaded only on request.
 const models = output + "/llm-0.2.89";

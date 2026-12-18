@@ -27,7 +27,9 @@ import { Workshop } from "./Workshop";
 import { Course } from "./Course";
 import { Account } from "./Account";
 import { Rooms } from "./Rooms";
+import { Guide } from "./Guide";
 const views = {
+  guide: Guide,
   rooms: Rooms,
   account: Account,
   course: Course,

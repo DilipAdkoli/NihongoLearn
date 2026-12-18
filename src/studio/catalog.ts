@@ -171,6 +171,15 @@ export const catalog = [
     keywords: "transfer restore save browser data JSON cross-device",
   },
   {
+    id: "guide",
+    label: "Japanese guide",
+    symbol: "道",
+    summary:
+      "Start from zero and work through N5 to N1 with lessons, examples, reading and listening.",
+    keywords:
+      "Japanese textbook standalone lessons JLPT grammar kanji vocabulary beginner audio audiobooks N4 N3 N2",
+  },
+  {
     id: "course",
     label: "Level course",
     symbol: "学",

@@ -1,14 +1,9 @@
 import { useState, useEffect, useRef } from "react";
 import { useLocalSearchParams } from "expo-router";
-import {
-  levels,
-  questions,
-  sections,
-  type Level,
-  type Section,
-} from "./examBank";
+import { levels, sections, type Level, type Section } from "./examBank";
 import {
   bank,
+  longPaper,
   daysTo,
   evaluate,
   makePaper,
@@ -39,7 +34,9 @@ export function Exams() {
   const lock = useRef(false);
   const voice = useSpeech();
   const latest = lastTries(data.attempts);
-  const scope = questions.filter((q) => q.level === activeLevel);
+  const scope = Array.from(bank.values()).filter(
+    (q) => q.level === activeLevel,
+  );
   const mistakes = scope.filter((q) => latest.get(q.id)?.correct === false);
   const days = examDate ? daysTo(examDate, new Date()) : undefined;
   const remaining = paper?.deadline
@@ -400,17 +397,16 @@ export function Exams() {
       </section>
     );
   }
-  const chosen = scope.filter(
-    (q) => section === "Mixed" || q.section === section,
-  );
+  const chosen = paperItems(activeLevel, section);
   const unresolved = scope.filter((q) => !latest.get(q.id)?.correct);
   return (
     <div className="stack">
       <div className="panel">
         <p>
-          Short, unofficial practice sets with explanations after submission.
-          Scores are the number of correct answers. Listening uses your
-          browser’s Japanese voice, with transcripts available.
+          Choose a quick check or a longer practice paper. These unofficial
+          tests explain each answer after submission. Scores are the number of
+          correct answers. Listening uses your browser’s Japanese voice, with
+          transcripts available.
         </p>
         <div className="row">
           {levels.map((l) => (
@@ -444,7 +440,7 @@ export function Exams() {
               value={minutes}
               onChange={(e) => setMinutes(+e.target.value)}
             >
-              {[0, 3, 5, 10, 20].map((n) => (
+              {[0, 3, 5, 10, 20, 30, 45, 60, 90, 120, 150].map((n) => (
                 <option value={n} key={n}>
                   {n ? n + " minutes" : "Untimed"}
                 </option>
@@ -484,10 +480,47 @@ export function Exams() {
             </button>
           )}
         </div>
+        <div className="inset stack">
+          <h3>Extended practice · {activeLevel}</h3>
+          <p>
+            Each paper has 22 vocabulary questions, 12 grammar gaps and four
+            passages with two questions each. Both papers use all four skills
+            and the time limit above.
+          </p>
+          <div className="row">
+            {(["A", "B", "Both"] as const).map((form) => (
+              <button
+                key={form}
+                onClick={() =>
+                  begin(
+                    activeLevel + " · Extended " + form,
+                    longPaper(activeLevel, form),
+                  )
+                }
+              >
+                {form === "Both"
+                  ? "Both papers (84)"
+                  : "Paper " + form + " (42)"}
+              </button>
+            ))}
+          </div>
+          <small>
+            Language items adapted from{" "}
+            <a href="https://github.com/evanclan/OpenJLPT">OpenJLPT</a>,
+            including EDRDG, Jonathan Waller and Tatoeba.{" "}
+            <a href="/reference/openjlpt.txt">Sources</a> ·{" "}
+            <a href="https://creativecommons.org/licenses/by-sa/4.0/">
+              CC BY-SA 4.0
+            </a>
+          </small>
+        </div>
         {error && <p role="alert">{error}</p>}
       </div>
       <div className="panel">
         <h2>{activeLevel} study plan</h2>
+        <ToolLink tool="guide" params={{ band: activeLevel }}>
+          Study the {activeLevel} guide
+        </ToolLink>
         <ToolLink tool="path" params={{ band: activeLevel }}>
           Learn {activeLevel} words and patterns
         </ToolLink>
@@ -524,7 +557,10 @@ export function Exams() {
               </span>
               <button
                 onClick={() =>
-                  begin(activeLevel + " · " + s, paperItems(activeLevel, s))
+                  begin(
+                    activeLevel + " · " + s,
+                    group.map((q) => q.id),
+                  )
                 }
               >
                 Practice {s.toLowerCase()}

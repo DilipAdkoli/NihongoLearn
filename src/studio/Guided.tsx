@@ -356,6 +356,9 @@ export function Guided() {
         </p>
         <div className="row spread">
           <h2>{level} path</h2>
+          <ToolLink tool="guide" params={{ band: level }}>
+            Study the {level} guide
+          </ToolLink>
           <ToolLink tool="course" params={{ band: level }}>
             Open {level} course
           </ToolLink>

@@ -1,3 +1,4 @@
+import type { GuideData } from "./guide";
 import type { Corpus } from "./course";
 import type { Pack } from "./packData";
 import { useState, useMemo } from "react";
@@ -159,6 +160,10 @@ export function Revision() {
   const [cards] = useStored<Card[]>("cards", empty);
   const [words, wordsStatus] = useData<Word[]>("words");
   const hasCourse = data.attempts.some((a) => /^(?:term|line):/.test(a.kanaId));
+  const hasGuide = data.attempts.some((a) =>
+    /^(?:hand|entry|rule|glyph|clip|gap):/.test(a.kanaId),
+  );
+  const [guide, guideStatus] = useData<GuideData>("guide", hasGuide);
   const [corpus, courseStatus] = useData<Corpus>("course", hasCourse);
   const [glyphs, kanjiStatus] = useData<Glyph[]>("kanji");
   const [filter, select] = useState("");
@@ -167,8 +172,18 @@ export function Revision() {
   const [wrong, miss] = useState<Candidate[]>([]);
   const [take, limit] = useState(15);
   const all = useMemo(
-    () => revision(data, now, cards, words ?? [], glyphs ?? [], packs, corpus),
-    [data, now, cards, words, glyphs, packs, corpus],
+    () =>
+      revision(
+        data,
+        now,
+        cards,
+        words ?? [],
+        glyphs ?? [],
+        packs,
+        corpus,
+        guide,
+      ),
+    [data, now, cards, words, glyphs, packs, corpus, guide],
   );
   const skills = [...new Set(all.map((i) => i.skill))];
   const active = skills.includes(filter) ? filter : "";
@@ -251,6 +266,7 @@ export function Revision() {
         </div>
         {!words && wordsStatus}
         {!glyphs && kanjiStatus}
+        {hasGuide && !guide && guideStatus}
         {hasCourse && !corpus && courseStatus}
         {due.length ? (
           <button className="primary" onClick={() => start(due)}>

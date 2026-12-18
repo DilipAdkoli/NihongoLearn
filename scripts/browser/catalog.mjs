@@ -15,7 +15,7 @@ export default async function catalog({ go, p, txt, check, assert }) {
     .evaluateAll((links) =>
       links.map((a) => [a.getAttribute("href"), a.getAttribute("aria-label")]),
     );
-  assert.equal(catalog.length, 23);
+  assert.equal(catalog.length, 24);
   for (const [route, title] of catalog) {
     await go(route);
     await p

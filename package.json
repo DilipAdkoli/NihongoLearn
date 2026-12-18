@@ -57,6 +57,7 @@
     "@types/node": "^24.19.2",
     "@types/react": "~19.3.0",
     "kanji-data": "1.1.0",
+    "openjlpt": "https://codeload.github.com/evanclan/OpenJLPT/tar.gz/0d1d3410bec90bd4098a7c72de820543cb4f707c",
     "playwright": "1.62.1",
     "prettier": "^3.10.1",
     "tesseract.js": "7.0.0",
