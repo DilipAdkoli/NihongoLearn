@@ -23,6 +23,7 @@
   "dependencies": {
     "@expo-google-fonts/dm-sans": "0.4.2",
     "@expo-google-fonts/dm-serif-text": "0.4.1",
+    "@vercel/blob": "2.9.0",
     "expo": "~58.0.26",
     "expo-asset": "~58.0.21",
     "expo-audio": "~58.0.12",
@@ -48,6 +49,7 @@
     "zod": "4.1.13"
   },
   "devDependencies": {
+    "@johnmorrisdotca/jisho": "2.12.0",
     "@madcat/kanjivg": "5.0.0",
     "@tesseract.js-data/jpn": "1.0.0",
     "@tesseract.js-data/jpn_vert": "1.0.0",

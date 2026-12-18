@@ -1,3 +1,4 @@
+import type { Corpus } from "./course";
 import type { Pack } from "./packData";
 import { useState, useMemo } from "react";
 import { Link } from "expo-router";
@@ -156,6 +157,8 @@ export function Revision() {
   const [packs] = useStored<Pack[]>("packs", emptyPacks);
   const [cards] = useStored<Card[]>("cards", empty);
   const [words, wordsStatus] = useData<Word[]>("words");
+  const hasCourse = data.attempts.some((a) => /^(?:term|line):/.test(a.kanaId));
+  const [corpus, courseStatus] = useData<Corpus>("course", hasCourse);
   const [glyphs, kanjiStatus] = useData<Glyph[]>("kanji");
   const [filter, select] = useState("");
   const [round, play] = useState<Candidate[]>([]);
@@ -163,8 +166,8 @@ export function Revision() {
   const [wrong, miss] = useState<Candidate[]>([]);
   const [take, limit] = useState(15);
   const all = useMemo(
-    () => revision(data, now, cards, words ?? [], glyphs ?? [], packs),
-    [data, now, cards, words, glyphs, packs],
+    () => revision(data, now, cards, words ?? [], glyphs ?? [], packs, corpus),
+    [data, now, cards, words, glyphs, packs, corpus],
   );
   const skills = [...new Set(all.map((i) => i.skill))];
   const active = skills.includes(filter) ? filter : "";
@@ -247,6 +250,7 @@ export function Revision() {
         </div>
         {!words && wordsStatus}
         {!glyphs && kanjiStatus}
+        {hasCourse && !corpus && courseStatus}
         {due.length ? (
           <button className="primary" onClick={() => start(due)}>
             Review {Math.min(due.length, 10)} now

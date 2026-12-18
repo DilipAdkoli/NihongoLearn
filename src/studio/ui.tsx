@@ -75,11 +75,12 @@ export function AddCard({
   );
 }
 
-export function useData<T>(file: string) {
+export function useData<T>(file: string, enabled = true) {
   const [value, setValue] = useState<T>();
   const [failed, setFailed] = useState(false);
   const [retry, setRetry] = useState(0);
   useEffect(() => {
+    if (!enabled) return;
     const ctrl = new AbortController();
     setFailed(false);
     fetch("/reference/" + file + ".json", { signal: ctrl.signal })
@@ -94,7 +95,7 @@ export function useData<T>(file: string) {
         if (!ctrl.signal.aborted) setFailed(true);
       });
     return () => ctrl.abort();
-  }, [file, retry]);
+  }, [file, retry, enabled]);
   return [
     value,
     failed ? (

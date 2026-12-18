@@ -5,6 +5,12 @@
 **Work branch:** `codex/nihongolearn`
 **Release branch:** `main` (older, do not assume it has branch features)
 
+## Study levels with vocabulary and sentence practice (December 18)
+
+- Added Level course and linked it to the five guided paths, word lookup, kanji tracing, custom decks, listening, progress and spaced review. Includes 100 new typed grammar gaps and local preparation of 22,346 common terms and 15,126 example sentences with Tatoeba credits. The labels are study estimates. All answers remain local by default.
+- Touched scripts/build-course.mjs and prepare-reference, src/studio course, patterns, directory, UI and review files, tests/course.test.ts, scripts/browser/course.mjs, check-web, README and dependency files. Added the Jisho data package and the server-only Vercel Blob SDK for the approved sync work. npm ci, typecheck, 139 tests, formatting, web export (361 assets), and the new Chromium course journey passed. The journey audits every generated item for identity, required fields and sentence credit. Full browser suite pending for this change.
+- The owner approved private storage within the included allowance and publishing the tested site to production on December 18. A private store is connected. Next implement opt-in encrypted progress sync, invitation rooms and tutor personalization, then verify the combined release before publishing. Generated exercises and audio still need human review.
+
 ## Prepare an offline browser before travelling (December 18)
 
 - Offline downloads is the twentieth browser tool. It checks the active app cache for lessons, dictionary data, 250 audio clips and stroke guides, checks for updates and offers advance downloads for the seven optional Japanese scanner files. Pause, resume or remove the optional files without touching study data. The worker carries matching versioned scanner files across updates. The install manifest now includes shortcuts to the daily plan, review, dictionary and scanner. The Settings screen and scanner link to the new tool.

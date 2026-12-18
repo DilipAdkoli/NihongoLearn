@@ -140,3 +140,6 @@ await copyFile(
   output + "/wanakana-license.txt",
 );
 await copyFile("node_modules/zod/LICENSE", output + "/zod-license.txt");
+
+import { buildCourse } from "./build-course.mjs";
+await buildCourse(index, output);

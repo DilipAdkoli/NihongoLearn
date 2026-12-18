@@ -170,4 +170,12 @@ export const catalog = [
       "Move progress, decks, writing, reading notes and tests between browsers.",
     keywords: "transfer restore save browser data JSON cross-device",
   },
+  {
+    id: "course",
+    label: "Level course",
+    symbol: "学",
+    summary:
+      "Work through graded vocabulary, kanji, grammar gaps and real example sentences.",
+    keywords: "JLPT N5 N4 N3 N2 N1 levels listening vocabulary reading Tatoeba",
+  },
 ] as const;

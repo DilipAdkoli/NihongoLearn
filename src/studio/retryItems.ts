@@ -1,3 +1,4 @@
+import { courseReviews, type Corpus } from "./course.ts";
 import { stories } from "./stories.ts";
 import { packExercises, type Pack } from "./packData.ts";
 import { lastTries, clean, type Card } from "./cards.ts";
@@ -33,7 +34,7 @@ export type Candidate = Retry & {
   due: number;
 };
 export const studioId =
-  /^(?:lex|character|verb|unit|roleplay|exam|story|culture|script-card|dictation|custom|pack|context):/;
+  /^(?:pattern|term|line|lex|character|verb|unit|roleplay|exam|story|culture|script-card|dictation|custom|pack|context):/;
 function addText(
   map: Map<string, Retry>,
   id: string,
@@ -154,8 +155,10 @@ export function studioItems(
   words: Word[],
   glyphs: Glyph[],
   packs: Pack[] = [],
+  corpus?: Corpus,
 ) {
   const index = new Map<string, Retry>();
+  for (const q of courseReviews(ids, corpus)) index.set(q.id, q);
   staticItems ??= makeIndex();
   for (const id of ids) {
     const item = staticItems.get(id);
@@ -217,6 +220,7 @@ export function revision(
   words: Word[],
   glyphs: Glyph[],
   packs: Pack[] = [],
+  corpus?: Corpus,
 ) {
   const attempts = data.attempts.filter((a) => studioId.test(a.kanaId));
   const latest = lastTries(attempts);
@@ -226,6 +230,7 @@ export function revision(
     words,
     glyphs,
     packs,
+    corpus,
   );
   const typed = new Set(
     attempts.filter((a) => a.mode === "recall").map((a) => a.kanaId),

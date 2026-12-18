@@ -24,7 +24,9 @@ import { Stories } from "./Stories";
 import { Memory } from "./Memory";
 import { Offline } from "./Offline";
 import { Workshop } from "./Workshop";
+import { Course } from "./Course";
 const views = {
+  course: Course,
   offline: Offline,
   stories: Stories,
   retention: Memory,
