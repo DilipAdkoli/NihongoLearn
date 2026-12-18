@@ -1,3 +1,4 @@
+import { readHistory, appendHistory } from "./browserHistory.ts";
 import { readDailyGoal, type DailyGoal } from "./dailyGoal.ts";
 import {
   readJapaneseTextSize,
@@ -14,7 +15,11 @@ const seenPrefix = namespace + "seen:";
 const wordPrefix = namespace + "word:";
 const attemptPrefix = namespace + "attempt:";
 
-function readStudy(): StudyData {
+const historySignal = namespace + "history";
+let useDatabase = false;
+let version = 0;
+
+function readStudy(history: Attempt[] = []): StudyData {
   const storage = globalThis.localStorage;
   const seen: string[] = [];
   const savedWords: string[] = [];
@@ -32,6 +37,10 @@ function readStudy(): StudyData {
     }
   }
 
+  if (attempts.length) {
+    const known = new Set(attempts.map((a) => a.id));
+    for (const a of history) if (!known.has(a.id)) attempts.push(a);
+  } else for (const a of history) attempts.push(a);
   seen.sort();
   attempts.sort((a, b) => a.at - b.at || a.id.localeCompare(b.id));
   return {
@@ -52,32 +61,50 @@ function readStudy(): StudyData {
 }
 
 export async function loadStudy(): Promise<StudyData> {
-  return readStudy();
+  try {
+    if (!globalThis.indexedDB) throw Error("No IndexedDB");
+    const records = await readHistory();
+    useDatabase = true;
+    return readStudy(records);
+  } catch (error) {
+    // Never silently hide history if a previously available database cannot open.
+    if (useDatabase || globalThis.localStorage.getItem(historySignal) !== null)
+      throw error;
+    return readStudy();
+  }
 }
 
 export function subscribeStudyChanges(listener: (study: StudyData) => void) {
   let refresh: number | undefined;
+  let active = true;
+  function schedule() {
+    if (!active || refresh !== undefined) return;
+    refresh = window.setTimeout(async () => {
+      const observed = version;
+      try {
+        const study = await loadStudy();
+        if (active && observed === version) listener(study);
+      } catch {
+        /* Keep this tab’s state if storage becomes unavailable. */
+      } finally {
+        refresh = undefined;
+        if (observed !== version) schedule();
+      }
+    }, 16);
+  }
   function changed(event: StorageEvent) {
     if (
-      event.storageArea !== window.localStorage ||
-      (event.key !== null && !event.key.startsWith(namespace)) ||
-      refresh !== undefined
-    )
-      return;
-    refresh = window.setTimeout(() => {
-      refresh = undefined;
-      let study: StudyData;
-      try {
-        study = readStudy();
-      } catch {
-        return;
-      }
-      listener(study);
-    }, 16);
+      event.storageArea === window.localStorage &&
+      (event.key === null || event.key.startsWith(namespace))
+    ) {
+      version++;
+      schedule();
+    }
   }
 
   window.addEventListener("storage", changed);
   return () => {
+    active = false;
     window.removeEventListener("storage", changed);
     window.clearTimeout(refresh);
   };
@@ -88,9 +115,38 @@ export async function markSeen(id: string): Promise<void> {
 }
 
 export async function recordAttempt(attempt: Attempt): Promise<void> {
-  const key = attemptPrefix + attempt.id;
-  if (globalThis.localStorage.getItem(key) === null) {
-    globalThis.localStorage.setItem(key, JSON.stringify(attempt));
+  await recordAttempts([attempt]);
+}
+
+// Existing answers keep their original keys. Do not delete or migrate learner data.
+export async function recordAttempts(
+  records: readonly Attempt[],
+): Promise<void> {
+  const storage = globalThis.localStorage;
+  const incoming = records.filter(
+    (a) => storage.getItem(attemptPrefix + a.id) === null,
+  );
+  if (!incoming.length) return;
+  if (!useDatabase) {
+    for (const a of incoming)
+      storage.setItem(attemptPrefix + a.id, JSON.stringify(a));
+    return;
+  }
+  let wrote = false;
+  try {
+    for (let i = 0; i < incoming.length; i += 1000) {
+      await appendHistory(incoming.slice(i, i + 1000));
+      wrote = true;
+      version++;
+    }
+  } finally {
+    // A single small notification per batch wakes existing study tabs.
+    if (wrote)
+      try {
+        storage.setItem(historySignal, Date.now() + "-" + Math.random());
+      } catch {
+        /* The database write is already durable. */
+      }
   }
 }
 

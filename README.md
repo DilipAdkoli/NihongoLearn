@@ -38,7 +38,7 @@ npm.cmd run preview:web
 In Chrome or Edge, use the browser’s **Install NihongoLearn** action to open the exported build as a standalone app.
 When a newer offline build downloads, use **Update app** in the header to reload that tab.
 
-Run `npm start` for Expo Go with SDK 58. Android stores study data in SQLite. The web version uses browser local storage and shares updates across tabs open to the same local URL. Run `npm run typecheck` and `npm test` for the learning and persistence checks.
+Run `npm start` for Expo Go with SDK 58. Android stores study data in SQLite. The web version stores new answers in IndexedDB, reads existing answers in local storage and shares updates across tabs on the same origin. Preferences, saved words and study tools use local storage. When IndexedDB is unavailable on first use, answers fall back to local storage with a smaller quota. Use Browser backup regularly. Run `npm run typecheck` and `npm test` for the learning and persistence checks.
 
 For the browser checks, run `npm run export:web`, install Chromium once with `npx playwright install chromium`, then run `npm run check:web`. Set the STUDY_BROWSER environment variable to firefox or webkit for another installed Playwright engine. The catalog journey checks every tool offline in dark mode. Provide a Japanese font such as Noto Sans CJK JP for the printed OCR samples. Set `CHROMIUM_EXECUTABLE_PATH` to use a local Chromium binary. Each group runs against the exported app in a fresh profile with a simulated microphone and no access to your regular study data. To run a specific group, use e.g. `npm run check:web -- offline`. The AI connector test uses an explicit stub.
 

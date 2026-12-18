@@ -5,6 +5,13 @@
 **Work branch:** `codex/nihongolearn`
 **Release branch:** `main` · check the production deployment against the commit before reporting a release
 
+## Large answer histories for browser learners (December 18)
+
+- Verified b0a1bc1 on the protected preview and production main at nihongolearn-pi.vercel.app. Both GitHub jobs passed. The public guide, reference, notices, studio bundle and worker matched the tested export 9115b0ffae1d8fb926ba. The three LibriVox books served audio ranges in samples from the beginning, middle and end.
+- An isolated Chromium volume test ran out of localStorage after 23,938 of 33,100 exercise responses. New attempts now use IndexedDB on supporting browsers. Existing answers stay intact in localStorage, cross-tab changes use a small notification, and backup merges batch inserts. Updated src/browserHistory.ts, src/storage.web.ts, src/study.tsx, README, scripts/check-web.mjs and scripts/browser/history.mjs. The original native path is unchanged.
+- npm ci with this lockfile, typecheck, 148 unit tests, format check, web export and all 32 Chromium journeys passed. The new history journey imports a synthetic answer for every exercise, preserves a legacy answer, checks another tab, reloads, exports 33,100 distinct answers, saves one more attempt and verifies the score on reload. This stress test uses offline browser backup. Cloud record limits and private browsing quotas remain separate. Device storage can still be cleared. Keep backups.
+- Next verify the new production hash and core files. Continue human review of advanced items and spoken Japanese. The learner approved tested releases within this session and no recurring work.
+
 ## Standalone Japanese guide and extended practice (December 18)
 
 - Added a homepage and Tools entry at /studio?tool=guide. There are 24 first lessons, six beginner chapters and 654 mixed N5–N1 chapters covering 526 grammar patterns with 1,526 examples, 7,811 word entries and 2,383 kanji. Guide lessons include searchable worked examples, optional ruby, speech, typed reading, saving to decks, and 40 new reading and listening texts with 80 comprehension questions. The optional player links to 173 chapters by ekzemplaro on LibriVox. Only the player and external texts need a connection after the core download, subject to device voice availability.

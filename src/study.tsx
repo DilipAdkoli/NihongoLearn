@@ -107,8 +107,14 @@ export function StudyProvider({ children }: PropsWithChildren) {
         for (const id of backup.savedWords) {
           await storage.setWordSaved(id, true);
         }
-        for (const attempt of backup.attempts) {
-          if (!answers.has(attempt.id)) await storage.recordAttempt(attempt);
+        const incoming = backup.attempts.filter((a) => !answers.has(a.id));
+        if (
+          "recordAttempts" in storage &&
+          typeof storage.recordAttempts === "function"
+        ) {
+          await storage.recordAttempts(incoming);
+        } else {
+          for (const attempt of incoming) await storage.recordAttempt(attempt);
         }
       } finally {
         const persisted = await storage.loadStudy();
