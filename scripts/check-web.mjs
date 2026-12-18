@@ -23,6 +23,8 @@ const groups = [
   ["directory"],
   ["beginner"],
   ["downloads"],
+  ["rooms"],
+  ["account"],
   ["course"],
 ];
 const tasks = process.argv.slice(2);

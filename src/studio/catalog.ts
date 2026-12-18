@@ -178,4 +178,21 @@ export const catalog = [
       "Work through graded vocabulary, kanji, grammar gaps and real example sentences.",
     keywords: "JLPT N5 N4 N3 N2 N1 levels listening vocabulary reading Tatoeba",
   },
+  {
+    id: "account",
+    label: "Account & sync",
+    symbol: "雲",
+    summary:
+      "Sign in with a private code and merge encrypted progress between your devices.",
+    keywords: "cloud backup restore personal transfer login synchronize",
+  },
+  {
+    id: "rooms",
+    label: "Study rooms",
+    symbol: "友",
+    summary:
+      "Play a friend on one phone, send a quiz link or compare scores in a private room.",
+    keywords:
+      "community multiplayer games matches friends challenge class group",
+  },
 ] as const;

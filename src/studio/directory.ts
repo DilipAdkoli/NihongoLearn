@@ -3,8 +3,8 @@ export type ToolId = (typeof catalog)[number]["id"];
 export const sections = {
   Study: ["path", "course", "sensei", "decks", "kanji", "words", "forms"],
   "Read & speak": ["stories", "reader", "scan", "voice", "speak", "journal"],
-  Practice: ["challenges", "exam", "revision", "workshop"],
-  "My progress": ["plan", "retention", "backup", "offline"],
+  Practice: ["challenges", "rooms", "exam", "revision", "workshop"],
+  "My progress": ["plan", "retention", "backup", "account", "offline"],
 } as const satisfies Record<string, readonly ToolId[]>;
 export const categories = Object.keys(sections) as (keyof typeof sections)[];
 export function favoriteTools(favorites: readonly string[]) {

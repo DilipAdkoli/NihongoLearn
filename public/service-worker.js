@@ -122,6 +122,7 @@ self.addEventListener("fetch", (event) => {
   const url = new URL(request.url);
   if (
     request.method !== "GET" ||
+    url.pathname.startsWith("/api/") ||
     url.origin !== self.location.origin ||
     !url.href.startsWith(self.registration.scope)
   )

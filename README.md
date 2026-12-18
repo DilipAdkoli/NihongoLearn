@@ -44,6 +44,8 @@ The current browser build is on [the development branch](https://github.com/Dili
 | --- | --- | --- |
 | Get started | Personal plan | Choose a time budget, focus and pace. Start a focus or break timer, export an optional calendar reminder and view weekly activity. |
 | Study by level | Level course | 100 grammar gaps, 22,346 common word entries, graded kanji and 15,126 Tatoeba examples for reading and listening. Search, save, shuffle and retry each set. The bands estimate written difficulty, not official test coverage. |
+| Merge devices | Account & sync | Generate a private code, sign in elsewhere and explicitly merge an encrypted backup. The account code is the only recovery method. Signing out leaves local progress in place. |
+| Play with friends | Study rooms | Play five questions on one phone, share a challenge link or invite friends to a private leaderboard and study board. Nicknames and scores are informal. |
 | Work through a level | Level paths and JLPT practice | Learn 25 sentence patterns and 100 word cards across five sample bands. Assemble sentences, type them, try timed sections and download a personal record. |
 | Review | Review mistakes and Challenges | Redo missed prompts and scheduled typed recall. Resume daily and weekly sets or try the one-minute sprint. Study 24 culture and etiquette questions. |
 | Ask a grammar question | Sensei | Search 77 examples offline and test your answer. The optional device model needs a compatible browser. The model may be unavailable or inaccurate and never awards scores. |
@@ -72,6 +74,10 @@ In **Kanji explorer**, open **Find by drawing or component** to draw a character
 Open **Tools** to explore stroke order, browse kanji by grade or approximate JLPT band, look up word senses, make decks, and practice saved cards. Use **My decks** to import tab-separated Japanese, reading and English fields. The reading is optional for two-column imports. Browser speech uses available Japanese voices.
 
 **Personal plan** adapts the next session to your focus, time budget, review queue and recent mistakes. See your activity calendar and download a weekly report. **JLPT practice** includes 80 original draft questions across N5–N1, a short placement check, section practice, optional timers, flagging, automatic submission, scores and retries. These are unofficial exercises. A practice result cannot predict an official score. Plans, decks and test sessions are local to this browser and site.
+
+### Optional hosted tools
+
+The static site works without a server. Hosted sync and room sharing use the Node function in `api/vault.mjs` and a private Vercel Blob store connected via the server-only `BLOB_READ_WRITE_TOKEN`. Keep this value out of client environment variables. Preview and production have separate record namespaces. Account and room codes are independent random secrets. They grant full access to their respective copies. Save them securely. A code cannot be recovered by email. Personal progress is uploaded only on explicit creation or sync. Records are encrypted in the browser and conditional writes guard against stale updates. This is a small-group service with per-record size caps, per-instance rate limiting and limited capacity. The shared room expires after 30 days without writes. Deleting online data does not erase browser storage. Download a file backup before important merges.
 
 The level course uses common words and sentence links from JMdict / JMdict_e_examp via [Jisho](https://github.com/johnmorrisdotca/jisho) under CC BY-SA 4.0. Individual [Tatoeba](https://tatoeba.org/) examples retain their per-sentence credits and [CC BY 2.0 FR](https://creativecommons.org/licenses/by/2.0/fr/) terms. The export includes source notices in `/reference/jisho-notices.txt`. Written difficulty estimates use [Jonathan Waller’s lists](https://www.tanos.co.uk/jlpt/) (CC BY), with frequency or length for kana.
 

@@ -1,3 +1,4 @@
+import { ToolLink } from "./ui";
 import { useState } from "react";
 import { useStudy } from "../study";
 import { download, studioPrefix } from "./browser";
@@ -130,6 +131,7 @@ export function Transfer() {
     <div className="stack">
       <section className="panel">
         <h2>On this browser</h2>
+        <ToolLink tool="account">Sync with a private account</ToolLink>
         <Summary study={data} studio={local} />
         <p>
           Your work is saved in this browser on this site. To move it to another

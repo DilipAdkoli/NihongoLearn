@@ -213,6 +213,7 @@ export function Challenges() {
   const dates: Period[] = ["Daily", "Weekly"];
   return (
     <div className="stack">
+      <ToolLink tool="rooms">Play with friends</ToolLink>
       <div className="grid">
         {dates.map((period) => {
           const { key, items } = quest(period, new Date(now));

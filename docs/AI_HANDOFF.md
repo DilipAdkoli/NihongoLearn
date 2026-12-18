@@ -5,6 +5,12 @@
 **Work branch:** `codex/nihongolearn`
 **Release branch:** `main` (older, do not assume it has branch features)
 
+## Opt-in accounts and private group quizzes (December 18)
+
+- Added account creation by random recovery code, sign-in, encrypted cross-browser merge, sign-out and online deletion. Study rooms support six quiz topics, two players sharing a device, shareable score links and private group quizzes with a leaderboard and a study board. Store writes use a separate derived proof and conditional updates. The service worker skips API paths. Local-only study remains the default.
+- Added api/vault.mjs, src/studio/{Account,Rooms,combine,vault,matches}, navigation links, tests/vault.test.ts and three browser test files. Updated the worker, format command, test runner and README. npm ci on this lockfile, typecheck, all 142 tests, format and export passed. Two Chromium journeys exercised the real handler with ephemeral in-memory storage, including sign-in, delete, encrypted merge, stale saves, room creation, joining, posting and link play. Commit c7d8eca passed both GitHub checks and its Vercel preview was READY.
+- Production publication is approved. Next check the hosted function, finish on-device tutor options and run all journeys. Live Blob writes still need verification. The service is intended for small groups. Anyone with a code controls that record. Score identity is trust-based, throttling is per function instance and record caps are checked at creation. Keep file backups. No paid plan was enabled.
+
 ## Study levels with vocabulary and sentence practice (December 18)
 
 - Added Level course and linked it to the five guided paths, word lookup, kanji tracing, custom decks, listening, progress and spaced review. Includes 100 new typed grammar gaps and local preparation of 22,346 common terms and 15,126 example sentences with Tatoeba credits. The labels are study estimates. All answers remain local by default.
